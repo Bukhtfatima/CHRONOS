@@ -1,0 +1,340 @@
+/* Review and Approval – review() in docs/chronos.html */
+
+.review-header__badge {
+  display: inline-flex;
+}
+
+/* Two-column areas: draft + side column, conflict report + correction requests */
+.review-grid {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  align-items: start;
+}
+
+.review-grid--main {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.review-grid--lower {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+
+.review-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.review-draft__hint {
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+  margin-top: 3px;
+}
+
+/* Muted helper text */
+.review-note {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.review-link {
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+}
+
+.review-link:hover {
+  text-decoration: underline;
+}
+
+.review-back {
+  margin-top: var(--space-4);
+  font-size: var(--fs-md);
+}
+
+.review-card-state {
+  margin-top: var(--space-4);
+}
+
+/* ---- Edit entry ---- */
+.review-edit__fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.review-edit__note {
+  margin-top: var(--space-4);
+}
+
+/* Green / red result box of the conflict pre-check */
+.review-check {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm-plus);
+  line-height: 1.45;
+}
+
+.review-check__icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.review-check--ok {
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.review-check--ok .review-check__icon {
+  color: var(--success-icon);
+}
+
+.review-check--bad {
+  background: var(--danger-bg);
+  color: var(--red-ink);
+}
+
+.review-check--bad .review-check__icon {
+  color: var(--red-icon);
+}
+
+.review-check__list {
+  margin-top: var(--space-1);
+  padding-left: var(--space-4);
+}
+
+.review-edit__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--space-4);
+}
+
+.review-edit__save {
+  flex: 1;
+}
+
+/* ---- Decision ---- */
+.review-decision .card__sub {
+  line-height: 1.5;
+}
+
+.review-decision__buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.review-decision__button {
+  flex: 1;
+}
+
+.review-decision__note {
+  margin-top: 10px;
+}
+
+div.review-decision__note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review-decision__state {
+  margin-top: var(--space-4);
+}
+
+.review-decision__publish {
+  margin-top: 10px;
+}
+
+.review-decision__hint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.review-quote {
+  margin: 0;
+  padding: 10px 13px;
+  border-left: 3px solid var(--red-border);
+  background: var(--danger-bg);
+  border-radius: var(--radius-nav);
+  font-size: var(--fs-md);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Conflict report (.act rows) ---- */
+.review-conflicts {
+  list-style: none;
+}
+
+.review-conflicts__item {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+}
+
+.review-conflicts__list {
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+  color: var(--red-ink);
+  font-size: var(--fs-sm-plus);
+  line-height: 1.5;
+}
+
+/* ---- Teacher correction requests (.req rows) ---- */
+.review-reqs-body {
+  border-radius: var(--radius-md);
+}
+
+.review-reqs {
+  list-style: none;
+  margin-top: 6px;
+}
+
+.review-req {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.review-req:first-child {
+  border-top: 0;
+}
+
+.review-req__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-req__top b {
+  font-size: var(--fs-md);
+}
+
+.review-req__text {
+  color: var(--text-secondary);
+  font-size: var(--fs-md-minus);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.review-req__entry {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin-top: 3px;
+}
+
+.review-req__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: 10px;
+}
+
+.review-req__field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* .mini input from the design */
+.review-req__remark.input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm-plus);
+}
+
+.review-req__field .field__error {
+  font-size: var(--fs-sm);
+}
+
+/* ---- Change history ---- */
+.review-history {
+  margin-top: var(--space-5);
+}
+
+.review-history .card__header {
+  margin-bottom: 14px;
+}
+
+/* ---- Responsive: stack the columns on narrower screens ---- */
+@media (max-width: 1100px) {
+  .review-grid--main,
+  .review-grid--lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .review-req__actions {
+    flex-wrap: wrap;
+  }
+
+  .review-req__field {
+    flex-basis: 100%;
+  }
+}
+
+/* ---- Edit entry card receives focus after selecting from a list ---- */
+.review-edit-card:focus {
+  outline: none;
+}
+
+.review-edit-card:focus-visible {
+  box-shadow: var(--ring-focus);
+}
+
+/* ---- All entries / examination schedule ---- */
+.review-entries,
+.review-versions {
+  margin-top: var(--space-5);
+}
+
+.review-entries .card__header,
+.review-versions .card__header {
+  margin-bottom: 14px;
+}
+
+.review-status {
+  font-weight: var(--fw-bold);
+}
+
+.review-status--ok {
+  color: var(--green-solid);
+}
+
+.review-status--conflict {
+  color: var(--red-ink);
+}
+
+/* ---- All timetable versions ---- */
+.review-versions__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.review-versions__actions .review-link,
+.review-versions__actions .review-note {
+  min-width: 64px;
+}
+
+.review-refresh-error {
+  margin-bottom: var(--space-5);
+}

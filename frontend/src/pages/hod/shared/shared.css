@@ -1,0 +1,28 @@
+/* Small pieces shared by the Department Head pages */
+
+.hod-show-more {
+  margin-top: var(--space-2);
+}
+
+/* A button that looks like an inline link (e.g. a conflict that selects its entry) */
+.hod-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.hod-link-button:hover {
+  color: var(--brand);
+}
+
+.hod-link-button:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ring-focus);
+}

@@ -1,0 +1,67 @@
+/* Card – .card rules from docs/chronos.html */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  min-width: 0;
+}
+
+.card--pad-sm {
+  padding: var(--space-4) var(--space-6);
+}
+
+.card--subtle {
+  background: var(--surface-subtle);
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.card__header--gap-sm {
+  margin-bottom: 6px;
+}
+
+.card__header--gap-md {
+  margin-bottom: var(--space-4);
+}
+
+.card__heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card__title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+}
+
+.card__title--sm {
+  font-size: var(--fs-lg);
+}
+
+.card__sub {
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+  margin-top: 3px;
+}
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}

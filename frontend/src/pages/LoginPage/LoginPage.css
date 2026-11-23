@@ -1,0 +1,321 @@
+/* Login page – .lg-left / .lg-right / .lcard / .stu rules from docs/chronos.html */
+.login {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---- Left: dark introduction ---- */
+.login__intro {
+  width: 50%;
+  background: var(--side);
+  color: var(--surface);
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-brand);
+  font-size: var(--fs-xl);
+  color: var(--surface);
+}
+
+.login__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  color: var(--surface);
+}
+
+.login__headline {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-hero);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 150px;
+}
+
+.login__lead {
+  color: var(--text-on-dark-subtle);
+  font-size: var(--fs-xl);
+  margin-top: var(--space-4);
+  max-width: 470px;
+  line-height: 1.5;
+}
+
+.login__features {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.login__feature {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  max-width: 520px;
+}
+
+.login__feature-icon {
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--side-raised);
+  display: grid;
+  place-items: center;
+  color: var(--brand-border);
+}
+
+.login__feature b {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  display: block;
+}
+
+.login__feature-text {
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  display: block;
+  margin-top: 3px;
+}
+
+.login__footer {
+  margin-top: auto;
+  padding-top: var(--space-10);
+  color: var(--muted);
+  font-size: var(--fs-sm-plus);
+  line-height: 1.7;
+}
+
+/* ---- Right: sign-in card ---- */
+.login__panel {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-4);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-9);
+  box-shadow: var(--shadow-card-raised);
+}
+
+.login__title {
+  font-size: var(--fs-h2-lg);
+  letter-spacing: 0;
+}
+
+.login__subtitle {
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.login__alert {
+  margin-top: 20px;
+}
+
+.login__notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 11px 13px;
+  border-radius: var(--radius-lg);
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.login__notice svg {
+  margin-top: 1px;
+}
+
+.login__fields {
+  border: 0;
+  min-width: 0;
+  transition: opacity var(--transition-base);
+}
+
+.login__fields:disabled {
+  opacity: 0.55;
+}
+
+.login__first .field__label {
+  margin-top: 20px;
+}
+
+/* "Keep me signed in on this device" (.chk) */
+.login__remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: var(--space-4);
+  font-size: var(--fs-md-minus);
+  color: var(--text-strong);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.login__remember input {
+  appearance: none;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--text-placeholder);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.login__remember input:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.login__remember input:checked::after {
+  content: '';
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--surface);
+  border-bottom: 2px solid var(--surface);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.login__remember input:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+.login__submit {
+  margin-top: 20px;
+}
+
+.login__help {
+  font-size: var(--fs-sm-plus);
+  color: var(--muted);
+  text-align: center;
+  margin-top: 14px;
+}
+
+.login__divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.login__roles-intro {
+  font-size: var(--fs-sm-plus);
+  color: var(--muted);
+}
+
+.login__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+}
+
+/* "Student? View timetables →" link card (.stu) */
+.login__student {
+  margin-top: var(--space-6);
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px dashed var(--brand-border);
+  border-radius: var(--radius-xl);
+  padding: 14px var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.login__student:hover {
+  text-decoration: none;
+  border-color: var(--brand);
+  background: var(--surface-subtle);
+}
+
+.login__student:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+.login__student > svg {
+  color: var(--brand);
+}
+
+.login__student b {
+  display: block;
+}
+
+.login__student-text {
+  color: var(--muted);
+  font-size: var(--fs-sm-plus);
+}
+
+.login__student-cta {
+  margin-left: auto;
+  color: var(--brand);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+/* ---- Small screens: stack the panels, intro becomes a short header ---- */
+@media (max-width: 900px) {
+  .login {
+    flex-direction: column;
+  }
+
+  .login__intro,
+  .login__panel {
+    width: 100%;
+  }
+
+  .login__intro {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .login__headline {
+    margin-top: var(--space-8);
+    font-size: var(--fs-h1);
+  }
+
+  .login__features,
+  .login__footer {
+    display: none;
+  }
+
+  .login__card {
+    padding: var(--space-6);
+  }
+}

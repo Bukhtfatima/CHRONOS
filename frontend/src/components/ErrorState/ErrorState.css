@@ -1,0 +1,28 @@
+/* ErrorState – .alert rules from docs/chronos.html */
+.error-state {
+  display: flex;
+  gap: 10px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--red-ink);
+  border-radius: var(--radius-lg);
+  padding: 11px 13px;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.error-state__icon {
+  margin-top: 1px;
+}
+
+.error-state__body {
+  min-width: 0;
+}
+
+.error-state__title {
+  font-weight: var(--fw-bold);
+}
+
+.error-state__retry {
+  margin-top: 10px;
+}

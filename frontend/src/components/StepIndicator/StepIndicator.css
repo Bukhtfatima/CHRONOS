@@ -1,0 +1,52 @@
+/* Steps – .steps / .step rules from docs/chronos.html */
+.steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) 34px;
+  align-items: center;
+}
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--fs-md);
+}
+
+.step__number {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  display: grid;
+  place-items: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-md-minus);
+}
+
+.step--done .step__number {
+  background: var(--green-solid);
+  color: var(--surface);
+}
+
+.step--current .step__number {
+  background: var(--brand);
+  color: var(--surface);
+}
+
+.step--upcoming .step__number {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-input);
+}
+
+.step__title {
+  font-weight: var(--fw-semibold);
+}
+
+.step__description {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}

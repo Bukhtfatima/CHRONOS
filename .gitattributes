@@ -1,0 +1,7 @@
+# Store text files with LF line endings in the repository (same on Windows and Linux).
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.pdf binary
+*.xlsx binary
+*.png binary

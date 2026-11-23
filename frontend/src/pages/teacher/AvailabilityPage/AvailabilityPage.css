@@ -1,0 +1,228 @@
+/* Availability and Requests – availability() in docs/chronos.html */
+
+/* My availability (left) + Request a correction (420px, right) */
+.avail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.avail-state {
+  margin-top: var(--space-4);
+}
+
+.avail-note {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+}
+
+/* "18 of 20 slots available" */
+.avail-count {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+/* ---- Grid: 100px time column + 5 days, gap 8px ---- */
+.avail-grid-scroll {
+  overflow-x: auto;
+  /* Room for the focus ring of the outer cells. */
+  padding: 3px;
+  margin: -3px;
+}
+
+.avail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 520px;
+}
+
+.avail-grid__row {
+  display: grid;
+  grid-template-columns: 100px repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.avail-grid__day {
+  text-align: center;
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+  font-size: var(--fs-base);
+}
+
+.avail-grid__time {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm-plus);
+}
+
+.av-slot {
+  width: 100%;
+  height: 54px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.av-slot--yes {
+  background: var(--avail-yes-bg);
+  border: 1px solid var(--avail-yes-border);
+  color: var(--avail-yes-ink);
+}
+
+.av-slot--no {
+  background: var(--avail-no-bg);
+  border: 1px solid var(--avail-no-border);
+  color: var(--avail-no-ink);
+}
+
+.av-slot--yes:hover:not(:disabled) {
+  border-color: var(--brand-accent);
+}
+
+.av-slot--no:hover:not(:disabled) {
+  border-color: var(--border-input);
+}
+
+.av-slot:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.av-slot:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* ---- Submit + legend ---- */
+.avail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.avail-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--fs-md-minus);
+  color: var(--text-secondary);
+}
+
+.avail-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avail-legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.avail-legend__swatch--yes {
+  background: var(--avail-yes-bg);
+  border: 1px solid var(--avail-yes-border);
+}
+
+.avail-legend__swatch--no {
+  background: var(--avail-no-bg);
+  border: 1px solid var(--avail-no-border);
+}
+
+.avail-unsaved {
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+}
+
+.avail-error {
+  margin-top: 10px;
+  color: var(--red-ink);
+  font-size: var(--fs-md-minus);
+}
+
+/* ---- My requests (.req rows) ---- */
+.avail-requests {
+  margin-top: var(--space-5);
+}
+
+.avail-reqs {
+  list-style: none;
+  margin-top: 6px;
+}
+
+.avail-req {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.avail-req:first-child {
+  border-top: 0;
+}
+
+/* Focus moves here after "Show older requests". */
+.avail-req:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.avail-req__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avail-req__title {
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+
+.avail-req__meta {
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+  margin-top: 3px;
+}
+
+.avail-req__text {
+  color: var(--text-secondary);
+  font-size: var(--fs-md-minus);
+  margin-top: 3px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Plain .req p line, as in the design; only the label is bold. */
+.avail-req__remark b {
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+}
+
+.avail-reqs__more {
+  margin-top: var(--space-2);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1000px) {
+  .avail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .avail-req__top {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,48 @@
+/* LoadingSpinner – ring based on .spin in docs/chronos.html, in brand colours */
+.spinner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--fs-md-minus);
+}
+
+.spinner--block {
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+}
+
+.spinner--inline {
+  display: inline-flex;
+  gap: var(--space-2);
+  vertical-align: middle;
+}
+
+.spinner__ring {
+  --spinner-size: 24px;
+  --spinner-border: 2.5px;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--spinner-border) solid var(--brand-soft);
+  border-top-color: var(--brand);
+  border-radius: var(--radius-round);
+  animation: chronos-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner--sm .spinner__ring {
+  --spinner-size: 16px;
+}
+
+.spinner--lg .spinner__ring {
+  --spinner-size: 36px;
+  --spinner-border: 3.5px;
+}
+
+@keyframes chronos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

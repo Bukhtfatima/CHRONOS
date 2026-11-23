@@ -1,0 +1,277 @@
+/* Public viewer – .topbar rules from docs/chronos.html */
+.public {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.public__topbar {
+  height: var(--topbar-height);
+  background: var(--side);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-10);
+}
+
+.public__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-brand);
+  font-size: var(--fs-xl);
+  color: var(--surface);
+}
+
+.public__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+}
+
+.public__brand-sub {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  color: var(--text-on-dark-muted);
+  font-size: var(--fs-base);
+  margin-left: 10px;
+}
+
+.public__topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.public__signin {
+  color: var(--surface);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+
+.public__signin:focus-visible {
+  outline-color: var(--surface);
+}
+
+.public__main {
+  padding: var(--space-8) var(--space-10) var(--space-10);
+}
+
+/* ---- Filters card (padding 18px 22px, columns 1fr 1fr 1.2fr) ---- */
+.card.pub-filters {
+  padding: var(--space-5) var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-5);
+  align-items: end;
+}
+
+.pub-filters__field {
+  min-width: 0;
+}
+
+.pub-filters .field__label {
+  margin-top: 0;
+}
+
+/* ---- Timetable + side column (1fr 300px) ---- */
+.public__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  align-items: start;
+}
+
+.public__side {
+  min-width: 0;
+}
+
+/* ---- Course chip (.slot.cN, min-height 0, padding 3px 8px) ---- */
+.pub-chip {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.pub-chip--c1 {
+  background: var(--course-1-bg);
+  color: var(--course-1-ink);
+}
+
+.pub-chip--c2 {
+  background: var(--course-2-bg);
+  color: var(--course-2-ink);
+}
+
+.pub-chip--c3 {
+  background: var(--course-3-bg);
+  color: var(--course-3-ink);
+}
+
+.pub-chip--c4 {
+  background: var(--course-4-bg);
+  color: var(--course-4-ink);
+}
+
+.pub-chip--c5 {
+  background: var(--course-5-bg);
+  color: var(--course-5-ink);
+}
+
+.pub-chip--c6 {
+  background: var(--course-6-bg);
+  color: var(--course-6-ink);
+}
+
+/* ---- Courses this semester ---- */
+.pub-courses,
+.pub-notes__list,
+.pub-exams__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pub-courses__row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.pub-courses__text {
+  min-width: 0;
+  font-size: var(--fs-md-minus);
+}
+
+.pub-courses__text b {
+  font-weight: var(--fw-semibold);
+}
+
+.pub-courses__teacher {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Good to know (.chk) ---- */
+.pub-notes {
+  margin-top: var(--space-5);
+}
+
+.pub-notes__item {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: var(--fs-md-minus);
+  color: var(--text-strong);
+  margin-top: 9px;
+}
+
+.pub-notes__tick {
+  flex-shrink: 0;
+  color: var(--green-solid);
+}
+
+/* ---- Examination dates (under the exam grid) ---- */
+.pub-exams {
+  margin-top: var(--space-6);
+}
+
+.pub-exams__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.pub-exams__row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--fs-md-minus);
+}
+
+.pub-exams__date {
+  flex: 0 0 120px;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.pub-exams__time {
+  flex: 0 0 100px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pub-exams__course {
+  min-width: 0;
+}
+
+.pub-exams__course b {
+  font-weight: var(--fw-semibold);
+}
+
+.pub-exams__meta {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 1000px) {
+  .public__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card.pub-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pub-filters__field:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .public__topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .public__brand-sub,
+  .public__topbar-right .pill {
+    display: none;
+  }
+
+  .public__main {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+
+  .card.pub-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-exams__row {
+    flex-wrap: wrap;
+  }
+
+  .pub-exams__date,
+  .pub-exams__time {
+    flex-basis: auto;
+  }
+}

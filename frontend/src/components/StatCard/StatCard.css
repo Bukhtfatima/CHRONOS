@@ -1,0 +1,108 @@
+/* StatCard – .stat / .sic rules from docs/chronos.html */
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--space-5) 20px;
+  min-width: 0;
+}
+
+.stat__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat__label {
+  color: var(--text-secondary);
+  font-size: var(--fs-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stat__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-nav);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.stat__icon--amber {
+  background: var(--amber-bg);
+  color: var(--amber-icon);
+}
+
+.stat__icon--green {
+  background: var(--green-bg);
+  color: var(--green-solid);
+}
+
+.stat__icon--red {
+  background: var(--red-bg);
+  color: var(--red-ink);
+}
+
+.stat__icon--blue {
+  background: var(--blue-bg);
+  color: var(--blue-ink);
+}
+
+.stat__icon--gray {
+  background: var(--gray-bg);
+  color: var(--gray-ink);
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  margin: var(--space-2) 0 var(--space-1);
+}
+
+.stat__sub {
+  color: var(--muted);
+  font-size: var(--fs-sm-plus);
+}
+
+/* Compact tile (Generate page): value first, label underneath as .s */
+.stat--compact {
+  padding: 14px var(--space-4);
+}
+
+.stat--compact .stat__value {
+  font-size: var(--fs-stat-sm);
+  margin: 0;
+  order: 1;
+}
+
+.stat--compact .stat__label {
+  order: 2;
+  color: var(--muted);
+  font-size: var(--fs-sm-plus);
+}
+
+/* Clickable stat card (dashboard) */
+.stat--link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.stat--link:hover {
+  text-decoration: none;
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-card-raised);
+}
+
+.stat--link:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}

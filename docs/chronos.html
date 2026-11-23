@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CHRONOS – Frontend Designs</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f3f4f6; --brand:#3b3fd8; --side:#111827; }
+body { font-family: 'Inter', sans-serif; color: var(--ink); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 14px; }
+.disp { font-family: 'Inter Display', 'Inter', sans-serif; }
+.screen { width: 1440px; min-height: 900px; display: flex; background: var(--bg); position: relative; }
+.screen + .screen { margin-top: 40px; }
+
+/* sidebar */
+.side { width: 248px; flex: 0 0 248px; background: var(--side); color: #e5e7eb; padding: 24px 16px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 11px; font-family: 'Inter Display'; font-weight: 700; letter-spacing: .14em; font-size: 16px; color: #fff; padding: 0 8px; }
+.logo { width: 36px; height: 36px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
+.rolelbl { font-size: 11.5px; letter-spacing: .1em; color: #9ca3af; font-weight: 600; margin: 26px 8px 14px; text-transform: uppercase; }
+.nav a { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 8px; color: #d1d5db; font-size: 14px; margin-bottom: 4px; }
+.nav a.on { background: var(--brand); color: #fff; font-weight: 600; }
+.user { margin-top: auto; display: flex; align-items: center; gap: 11px; padding: 0 6px; }
+.av { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.user b { font-size: 13.5px; color: #fff; display: block; } .user span { font-size: 12px; color: #9ca3af; }
+
+/* main */
+.main { flex: 1; padding: 32px 36px 40px; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+.head h1 { font-family: 'Inter Display'; font-size: 30px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 12px; }
+.head p { color: var(--muted); margin-top: 5px; font-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9px; font-weight: 600; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); white-space: nowrap; }
+.btn.pri { background: var(--brand); color: #fff; border-color: var(--brand); }
+.btn.green { background: #15803d; color: #fff; border-color: #15803d; }
+.btn.red { color: #b91c1c; border-color: #fca5a5; background: #fff; }
+.btn.sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 7px; }
+.btn.full { width: 100%; justify-content: center; height: 44px; }
+.btn.ghost { background: #e5e7eb; color: #6b7280; border-color: #e5e7eb; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.card h2 { font-family: 'Inter Display'; font-size: 18px; font-weight: 700; }
+.card .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.grid { display: grid; gap: 18px; }
+.pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.p-amber { background: #fef3c7; color: #92400e; } .p-green { background: #dcfce7; color: #166534; } .p-red { background: #fee2e2; color: #b91c1c; } .p-blue { background: #e0e7ff; color: #3730a3; } .p-gray { background: #f3f4f6; color: #4b5563; }
+.banner { border-radius: 10px; padding: 12px 18px; font-size: 14px; margin-bottom: 20px; }
+.b-blue { background: #e0e7ff; color: #3730a3; } .b-green { background: #dcfce7; color: #166534; }
+label.f { display: block; font-size: 13.5px; font-weight: 600; margin: 16px 0 7px; }
+.input { height: 42px; border: 1px solid #d1d5db; border-radius: 9px; display: flex; align-items: center; padding: 0 13px; font-size: 14px; background: #fff; justify-content: space-between; }
+.input.ph { color: #9ca3af; }
+.ta { height: 70px; align-items: flex-start; padding-top: 10px; }
+.chev::after { content: '⌄'; color: #6b7280; font-size: 15px; margin-top: -6px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.t th { text-align: left; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; font-weight: 600; padding: 11px 14px; background: #f9fafb; border-bottom: 1px solid var(--line); }
+table.t td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.t tr:last-child td { border-bottom: 0; }
+.tbox { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+
+/* timetable */
+.tt { display: grid; grid-template-columns: 92px repeat(5, 1fr); gap: 7px; font-size: 12px; }
+.tt .dh { text-align: center; font-weight: 600; color: #374151; padding: 4px 0 6px; font-size: 13px; }
+.tt .tm { color: #4b5563; padding-top: 10px; font-size: 12.5px; }
+.slot { border-radius: 9px; padding: 8px 9px; min-height: 76px; line-height: 1.3; }
+.slot b { display: block; font-size: 12px; }
+.slot .n { font-weight: 600; font-size: 12px; }
+.slot .r { font-size: 11px; opacity: .8; margin-top: 2px; }
+.slot .tch { font-size: 11px; opacity: .85; }
+.slot.free { border: 1.5px dashed #d1d5db; background: #fff; color: #9ca3af; display: grid; place-items: center; font-size: 11.5px; }
+.slot.sel { outline: 2.5px solid var(--brand); outline-offset: -1px; }
+.brk { grid-column: 1 / -1; background: #f3f4f6; border-radius: 8px; text-align: center; padding: 7px; color: #4b5563; font-size: 12.5px; }
+.c1 { background: #eef0ff; color: #3730a3; } .c2 { background: #fff4e0; color: #9a3412; } .c3 { background: #e6fbfd; color: #0e7490; }
+.c4 { background: #e9faef; color: #166534; } .c5 { background: #fdeef6; color: #9d174d; } .c6 { background: #f3edff; color: #6b21a8; }
+
+/* stats */
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.stat .k { color: #4b5563; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; }
+.stat .v { font-family: 'Inter Display'; font-size: 32px; font-weight: 700; margin: 8px 0 4px; }
+.stat .s { color: var(--muted); font-size: 12.5px; }
+.sic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; }
+.list-item { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; gap: 11px; margin-top: 10px; }
+.list-item b { font-size: 13.5px; font-weight: 600; display: block; } .list-item span { color: var(--muted); font-size: 12.5px; }
+.qa { background: #f3f4f6; border-radius: 9px; padding: 11px 14px; display: flex; gap: 10px; align-items: center; margin-top: 9px; font-size: 13.5px; }
+.act { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.act span { color: var(--muted); font-size: 12.5px; }
+.chk { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; color: #374151; margin-top: 9px; }
+.ok { color: #15803d; font-weight: 700; }
+.tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.tabs div { padding: 0 2px 13px; font-weight: 600; color: #4b5563; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.tabs div.on { color: var(--brand); border-bottom: 2.5px solid var(--brand); }
+.tabs i { font-style: normal; background: #f3f4f6; border-radius: 999px; padding: 1px 8px; font-size: 12px; color: #4b5563; }
+.tabs .on i { background: #e0e7ff; color: #3730a3; }
+.seg { display: flex; background: #f3f4f6; border-radius: 10px; padding: 4px; }
+.seg div { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-weight: 600; color: #4b5563; }
+.seg div.on { background: var(--brand); color: #fff; }
+.steps { display: flex; gap: 34px; align-items: center; }
+.step { display: flex; gap: 10px; align-items: center; font-size: 13.5px; }
+.step i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; }
+.step span { display: block; color: var(--muted); font-size: 12px; }
+.req { padding: 14px 0; border-top: 1px solid var(--line); }
+.req:first-of-type { border-top: 0; }
+.req .top { display: flex; justify-content: space-between; align-items: center; }
+.req b { font-size: 13.5px; } .req p { color: #4b5563; font-size: 13px; margin-top: 3px; }
+.mini { height: 34px; border: 1px solid #d1d5db; border-radius: 7px; display: flex; align-items: center; padding: 0 10px; font-size: 12.5px; color: #9ca3af; flex: 1; }
+.av-slot { height: 54px; border-radius: 9px; display: grid; place-items: center; font-weight: 600; font-size: 13.5px; }
+.av-y { background: #eef0ff; border: 1px solid #c7d2fe; color: #3730a3; } .av-n { background: #f3f4f6; border: 1px solid #e5e7eb; color: #4b5563; }
+
+/* login */
+.lg-left { width: 50%; background: var(--side); color: #fff; padding: 56px 64px; display: flex; flex-direction: column; }
+.lg-left h1 { font-family: 'Inter Display'; font-weight: 700; font-size: 46px; line-height: 1.1; letter-spacing: -.02em; margin-top: 150px; }
+.lg-sub { color: #cbd5e1; font-size: 16px; margin-top: 16px; max-width: 470px; line-height: 1.5; }
+.feat { display: flex; gap: 16px; margin-top: 26px; max-width: 520px; }
+.feat .ic { flex: 0 0 38px; height: 38px; border-radius: 9px; background: #1f2937; display: grid; place-items: center; }
+.feat b { font-size: 15px; font-weight: 600; display: block; } .feat span { color: #9ca3af; font-size: 13.5px; line-height: 1.45; display: block; margin-top: 3px; }
+.lg-foot { margin-top: auto; color: #6b7280; font-size: 12.5px; line-height: 1.7; }
+.lg-right { width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.state { position: absolute; top: 20px; right: 24px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; background: #e5e7eb; padding: 5px 10px; border-radius: 999px; }
+.lcard { width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 36px; box-shadow: 0 8px 24px rgba(17,24,39,.05); }
+.lcard h2 { font-family: 'Inter Display'; font-size: 26px; font-weight: 700; }
+.alert { display: flex; gap: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 10px; padding: 11px 13px; font-size: 13.5px; margin-top: 20px; line-height: 1.4; }
+.err { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239,68,68,.12); }
+.stu { margin-top: 22px; width: 420px; background: #fff; border: 1px dashed #c7d2fe; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 13.5px; }
+.spin { width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; }
+
+/* public */
+.topbar { height: 68px; background: var(--side); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+.cover { width: 1440px; height: 900px; background: var(--side); color: #fff; padding: 80px 96px; display: flex; flex-direction: column; }
+</style></head><body><div id="app"></div>
+<script>
+const I = {
+  clock: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  grid: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+  bolt: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>`,
+  check: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>`,
+  db: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>`,
+  up: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>`,
+  down: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>`,
+  cal: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>`,
+  msg: c => `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>`,
+  warn: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>`,
+  tick: c => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`,
+  file: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>`,
+  plus: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  search: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
+  edit: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>`,
+  trash: c => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
+  eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>',
+};
+const C = { 'SE-361': ['Software Construction', 'Dr. Rabia Abro', 'c1'], 'CS-363': ['Database Systems', 'Engr. Imran Chandio', 'c2'], 'SE-365': ['Web Engineering', 'Dr. Sana Memon', 'c3'], 'SE-362': ['Project Management', 'Ms. Hina Soomro', 'c4'], 'CS-364': ['Computer Networks', 'Mr. Zeeshan Leghari', 'c5'], 'HU-366': ['Technical Writing', 'Ms. Nida Rajput', 'c6'] };
+const TIMES = ['08:30 – 10:00', '10:00 – 11:30', '12:00 – 13:30', '13:30 – 15:00'];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const TT = [
+  [['SE-361', 'Lab 2'], ['CS-363', 'Room 112'], ['SE-365', 'Room 204'], ['SE-362', 'Room 204'], ['CS-364', 'Room 112']],
+  [['CS-364', 'Room 112'], ['SE-361', 'Lab 2'], ['CS-363', 'Room 112'], ['HU-366', 'Room 301'], ['SE-365', 'Room 204']],
+  [['SE-365', 'Room 204'], ['SE-362', 'Room 204'], ['SE-361', 'Lab 2'], ['CS-364', 'Room 112'], null],
+  [['HU-366', 'Room 301'], null, ['SE-362', 'Room 204'], ['CS-363', 'Room 112'], ['SE-361', 'Lab 2']],
+];
+function timetable(o = {}) {
+  let h = `<div class="tt"><div></div>${DAYS.map(d => `<div class="dh">${d}</div>`).join('')}`;
+  TT.forEach((row, ri) => {
+    if (ri === 2) h += `<div class="brk">11:30 – 12:00 · Break</div>`;
+    h += `<div class="tm">${TIMES[ri]}</div>`;
+    row.forEach((c, di) => {
+      const show = c && (!o.only || c[0] === o.only);
+      if (!show) { h += `<div class="slot free">${o.freeLabel === false ? '' : 'Free'}</div>`; return; }
+      const [name, t, cls] = C[c[0]];
+      const sel = o.sel && o.sel[0] === ri && o.sel[1] === di ? ' sel' : '';
+      h += `<div class="slot ${cls}${sel}"><b>${c[0]}</b><div class="n">${name}</div>${o.teacher ? `<div class="tch">${t}</div>` : ''}<div class="r">${c[1]}</div></div>`;
+    });
+  });
+  return h + '</div>';
+}
+const NAV = {
+  dh: { label: 'Department Head', user: ['FS', 'Dr. Farhan Shaikh'], items: [['grid', 'Dashboard'], ['bolt', 'Generate Timetable'], ['check', 'Review and Approval']] },
+  ad: { label: 'Administrator', user: ['AO', 'Admin Office'], items: [['db', 'Academic Data'], ['up', 'Excel Import']] },
+  te: { label: 'Teacher', user: ['RA', 'Dr. Rabia Abro'], items: [['cal', 'My Timetable'], ['msg', 'Availability and Requests']] },
+};
+function side(role, on) {
+  const r = NAV[role];
+  return `<div class="side"><div class="brand"><div class="logo">${I.clock}</div>CHRONOS</div><div class="rolelbl">${r.label}</div>
+  <div class="nav">${r.items.map(([ic, t]) => `<a class="${t === on ? 'on' : ''}">${I[ic](t === on ? '#fff' : '#9ca3af')}${t}</a>`).join('')}</div>
+  <div class="user"><div class="av">${r.user[0]}</div><div><b>${r.user[1]}</b><span>Sign out</span></div></div></div>`;
+}
+const shell = (role, on, body) => `<div class="screen">${side(role, on)}<div class="main">${body}</div></div>`;
+
+// ---------- LOGIN ----------
+function login(state) {
+  const featIc = p => `<div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
+  const left = `<div class="lg-left"><div class="brand" style="padding:0"><div class="logo" style="width:40px;height:40px">${I.clock}</div>CHRONOS</div>
+    <h1>Timetables that<br>schedule themselves.</h1><p class="lg-sub">Smart examination and class timetable management for university departments.</p>
+    <div class="feat" style="margin-top:40px">${featIc('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}<div><b>Conflict-free by design</b><span>Student, teacher, classroom and time-slot clashes are caught before anything is published.</span></div></div>
+    <div class="feat">${featIc('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/>')}<div><b>Import once, schedule anywhere</b><span>Upload academic data from Excel and see validation feedback row by row.</span></div></div>
+    <div class="feat">${featIc('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/>')}<div><b>You stay in control</b><span>Review, edit single entries, approve or reject, then publish for teachers and students.</span></div></div>
+    <div class="lg-foot">University of Sindh · Faculty of Engineering and Technology<br>BS Software Engineering · Software Construction and Development</div></div>`;
+  const s = { def: ['Default', 'name@university.edu', 'Enter your password', ''], err: ['Invalid login', 'hod.cs@usindh.edu.pk', '••••••••', 'err'], load: ['Signing in', 'hod.cs@usindh.edu.pk', '••••••••••', ''] }[state];
+  const filled = state !== 'def';
+  return `<div class="screen" style="height:900px">${left}<div class="lg-right"><div class="state">State: ${s[0]}</div>
+    <div class="lcard"><h2>Sign in</h2><p style="color:#6b7280;margin-top:6px;line-height:1.5">Use your university account to open your dashboard.</p>
+    ${state === 'err' ? `<div class="alert">${I.warn('#b91c1c')}<div><b>Incorrect email or password.</b><br>Please check your details and try again.</div></div>` : ''}
+    <div style="${state === 'load' ? 'opacity:.55' : ''}">
+      <label class="f" style="margin-top:20px">Email</label><div class="input ${filled ? '' : 'ph'} ${s[3]}">${s[1]}</div>
+      <label class="f">Password</label><div class="input ${filled ? '' : 'ph'} ${s[3]}">${s[2]}${I.eye}</div>
+      <div class="chk" style="margin-top:16px;align-items:center"><span style="width:16px;height:16px;border:1.5px solid #9ca3af;border-radius:4px"></span>Keep me signed in on this device</div></div>
+    <div class="btn pri full" style="margin-top:20px;${state === 'load' ? 'background:#6366f1' : ''}">${state === 'load' ? '<div class="spin"></div>Signing in…' : 'Sign in'}</div>
+    <p style="font-size:12.5px;color:#6b7280;text-align:center;margin-top:14px">Forgot your password? Contact your department administrator.</p>
+    <div style="border-top:1px solid #e5e7eb;margin:22px 0 12px"></div><p style="font-size:12.5px;color:#6b7280">Your dashboard opens automatically for your role</p>
+    <p style="font-size:12px;color:#4b5563;margin-top:8px">● Administrator &nbsp;&nbsp; ● Department Head &nbsp;&nbsp; ● Teacher</p></div>
+    <div class="stu">${I.cal('#3b3fd8')}<div><b style="display:block">Student?</b><span style="color:#6b7280;font-size:12.5px">View published timetables. No login needed.</span></div><span style="margin-left:auto;color:#3b3fd8;font-weight:600">View timetables →</span></div>
+  </div></div>`;
+}
+
+// ---------- DH DASHBOARD ----------
+function dashboard() {
+  const st = (k, v, s, ic, bg) => `<div class="stat"><div class="k">${k}<div class="sic" style="background:${bg}">${ic}</div></div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  return shell('dh', 'Dashboard', `
+  <div class="head"><div><h1>Dashboard</h1><p>Software Engineering · Semester 6 · Fall 2026</p></div><div class="btn pri">${I.bolt('#fff')}Generate timetable</div></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    ${st('Pending approval', 1, 'Class timetable v4 draft', I.clock.replace(/#fff/g, '#b45309').replace('19', '16').replace('19', '16'), '#fef3c7')}
+    ${st('Published', 2, 'Class and examination', I.check('#15803d'), '#dcfce7')}
+    ${st('Unresolved conflicts', 2, 'In the examination draft', I.warn('#b91c1c'), '#fee2e2')}
+    ${st('Teacher requests', 3, 'Correction requests to review', I.msg('#3730a3'), '#e0e7ff')}
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 300px;margin-top:18px">
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px"><div><h2>Class timetable · Semester 6</h2><div class="sub">Version 3 · Published to teachers and students</div></div><span class="pill p-green">Published</span></div>${timetable()}</div>
+    <div>
+      <div class="card"><h2>Needs your attention</h2>
+        <div class="list-item">${I.clock.replace(/#fff/g, '#b45309').replace('19', '16').replace('19', '16')}<div><b>Class timetable v4 is waiting for approval</b><span>Generated today · 0 hard conflicts</span></div></div>
+        <div class="list-item">${I.warn('#b91c1c')}<div><b>Examination draft has 2 unresolved conflicts</b><span>Student overlap between CS-363 and SE-365</span></div></div>
+        <div class="list-item">${I.msg('#3730a3')}<div><b>3 teacher correction requests</b><span>Newest from Dr. Rabia Abro</span></div></div></div>
+      <div class="card" style="margin-top:18px"><h2>Quick actions</h2>
+        <div class="qa">${I.cal('#3730a3')}Generate class timetable</div><div class="qa">${I.file('#3730a3')}Generate examination timetable</div>
+        <div class="qa">${I.check('#3730a3')}Review pending timetable</div><div class="qa">${I.down('#3730a3')}Download latest as Excel or PDF</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><h2>Recent activity</h2><span style="color:#3b3fd8;font-weight:600;font-size:13.5px">View full change history</span></div>
+    <div class="act"><div><b>Dr. Farhan Shaikh</b> published Class timetable v3 for Semester 6.</div><span>Today · 10:42</span></div>
+    <div class="act"><div><b>Dr. Farhan Shaikh</b> moved SE-362 from Room 112 to Room 204 (single entry edit).</div><span>Yesterday · 16:05</span></div>
+    <div class="act"><div><b>Dr. Farhan Shaikh</b> rejected Examination timetable v1: "Two papers overlap for batch 2023".</div><span>Yesterday · 11:20</span></div>
+    <div class="act"><div><b>Admin Office</b> imported academic data from semester6_data.xlsx (95 of 100 rows).</div><span>Mon · 09:15</span></div></div>`);
+}
+
+// ---------- GENERATE ----------
+function generate() {
+  const rows = [['Mon', 0, 0], ['Mon', 1, 0], ['Mon', 2, 0], ['Mon', 3, 0], ['Tue', 0, 1], ['Tue', 1, 1], ['Tue', 2, 1], ['Wed', 0, 2]];
+  const st = (v, k) => `<div class="stat" style="padding:14px 16px"><div class="v" style="font-size:26px;margin:0">${v}</div><div class="s">${k}</div></div>`;
+  return shell('dh', 'Generate Timetable', `
+  <div class="head"><div><h1>Generate Timetable</h1><p>Choose what to schedule. CHRONOS builds a draft and checks it for conflicts before you review it.</p></div></div>
+  <div class="grid" style="grid-template-columns:400px 1fr;align-items:start">
+    <div class="card"><h2>Settings</h2>
+      <label class="f" style="margin-top:20px">Timetable type</label><div class="seg"><div class="on">Regular class</div><div>Examination</div></div>
+      <label class="f">Department</label><div class="input chev">Software Engineering</div>
+      <label class="f">Semester</label><div class="input chev">Semester 6</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label class="f">Start date</label><div class="input">01 Sep 2026 ${I.cal('#6b7280')}</div></div><div><label class="f">End date</label><div class="input">15 Jan 2027 ${I.cal('#6b7280')}</div></div></div>
+      <div style="background:#f3f4f6;border-radius:10px;padding:14px 16px;margin-top:18px"><b style="font-size:13.5px">Rules always enforced</b>
+        ${['A student never has two exams or classes at once', 'A teacher is never in two places at once', 'A room hosts one activity per time slot', 'Room capacity covers the enrolled students', 'Teacher availability is respected'].map(t => `<div class="chk">${I.tick('#15803d')}${t}</div>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">${st(120, 'Students')}${st(6, 'Courses')}${st(6, 'Teachers')}${st(6, 'Rooms')}</div>
+      <div class="btn pri full" style="margin-top:18px">${I.bolt('#fff')}Generate timetable</div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px"><h2>Regular class timetable</h2><span class="pill p-amber">Draft v4</span></div>
+      <div class="sub">Software Engineering · Semester 6 · Mon – Fri weekly · 01 Sep 2026 – 15 Jan 2027</div>
+      <div style="display:flex;gap:10px;margin:16px 0"><div class="btn">${I.down('#111827')}Excel</div><div class="btn">${I.down('#111827')}PDF</div><div class="btn pri">Send to review</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${['Student', 'Teacher', 'Classroom', 'Time slot', 'Capacity'].map(t => `<span class="pill p-green">${t} · 0 conflicts</span>`).join('')}</div>
+      <div class="tbox"><table class="t"><tr><th>Day</th><th>Time</th><th>Course</th><th>Teacher</th><th>Room</th><th>Status</th></tr>
+        ${rows.map(([d, ti, di]) => { const c = TT[ti][di]; return `<tr><td><b>${d}</b></td><td style="white-space:nowrap">${TIMES[ti]}</td><td><b>${c[0]} ${C[c[0]][0]}</b></td><td>${C[c[0]][1]}</td><td style="white-space:nowrap">${c[1]}</td><td class="ok">OK</td></tr>`; }).join('')}
+        <tr><td colspan="6" style="color:#6b7280">Showing 8 of 18 entries</td></tr></table></div>
+      <p style="color:#4b5563;font-size:13px;margin:14px 0">Select any row on the review page to edit that single entry without regenerating the timetable.</p>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:13px 16px;display:flex;gap:10px;color:#065f46;font-size:13.5px">${I.check('#047857')}<div><b>No conflicts found.</b> Every entry passed student, teacher, classroom, time-slot and capacity checks.</div></div>
+    </div></div>`);
+}
+
+// ---------- REVIEW ----------
+function review() {
+  const step = (n, t, s, col) => `<div class="step"><i style="background:${col[0]};color:${col[1]};${col[2] || ''}">${n}</i><div><b>${t}</b><span>${s}</span></div></div>`;
+  const req = (n, txt) => `<div class="req"><div class="top"><b>${n}</b><span class="pill p-amber">Pending</span></div><p>${txt}</p>
+    <div style="display:flex;gap:8px;margin-top:10px"><div class="mini">Add a response remark…</div><div class="btn sm green">Accept</div><div class="btn sm red">Reject</div></div></div>`;
+  return shell('dh', 'Review and Approval', `
+  <div class="head"><div><h1>Review and Approval <span class="pill p-amber">Pending approval</span></h1><p>Class timetable · Software Engineering · Semester 6 · Version 4</p></div>
+    <div style="display:flex;gap:10px"><div class="btn">${I.down('#111827')}Download Excel</div><div class="btn">${I.down('#111827')}Download PDF</div></div></div>
+  <div class="card" style="padding:16px 22px"><div class="steps">${step(1, 'Generated', 'Draft v4 · 0 hard conflicts', ['#15803d', '#fff'])}${step(2, 'Decision', 'Waiting for Department Head', ['#3b3fd8', '#fff'])}${step(3, 'Published', 'After approval only', ['#fff', '#4b5563', 'border:1.5px solid #d1d5db'])}</div></div>
+  <div class="grid" style="grid-template-columns:1fr 320px;margin-top:18px;align-items:start">
+    <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:16px"><h2>Draft timetable</h2><span class="sub">The highlighted entry is open for editing on the right.</span></div>${timetable({ sel: [2, 1] })}</div>
+    <div>
+      <div class="card"><h2>Edit entry</h2><div class="sub">SE-362 Project Management</div>
+        <label class="f">Day</label><div class="input chev">Tuesday</div><label class="f">Time</label><div class="input chev">12:00 – 13:30</div>
+        <label class="f">Room</label><div class="input chev">Room 204 (60 seats)</div><label class="f">Teacher</label><div class="input chev">Ms. Hina Soomro</div>
+        <div style="background:#ecfdf5;border-radius:9px;padding:11px 13px;margin-top:16px;font-size:12.5px;color:#065f46;display:flex;gap:8px">${I.tick('#047857')}<div>No conflicts. Saving updates only this entry and records the old and new values in the change history.</div></div>
+        <div style="display:flex;gap:10px;margin-top:16px"><div class="btn pri" style="flex:1;justify-content:center">Save changes</div><div class="btn">Cancel</div></div></div>
+      <div class="card" style="margin-top:18px"><h2>Decision</h2><p class="sub" style="line-height:1.5">Approve this draft or reject it with a reason. Only a Department Head can decide.</p>
+        <label class="f">Rejection reason <span style="color:#6b7280;font-weight:400">(required to reject)</span></label><div class="input ph ta">e.g. Two papers overlap for batch 2023</div>
+        <div style="display:flex;gap:10px;margin-top:14px"><div class="btn green" style="flex:1;justify-content:center">Approve</div><div class="btn red" style="flex:1;justify-content:center">Reject</div></div>
+        <div class="btn ghost full" style="margin-top:10px">Publish to teachers and students</div><p style="font-size:12px;color:#6b7280;margin-top:7px">Publishing unlocks after approval.</p></div>
+    </div></div>
+  <div class="grid" style="grid-template-columns:1fr 1.35fr;margin-top:18px;align-items:start">
+    <div class="card"><h2>Conflict report</h2>${['Student', 'Teacher', 'Classroom', 'Time-slot', 'Capacity'].map(t => `<div class="act" style="align-items:center"><div>${t} conflicts</div><span class="pill p-green">0 found</span></div>`).join('')}</div>
+    <div class="card"><h2>Teacher correction requests</h2><div style="margin-top:6px">
+      ${req('Dr. Rabia Abro', 'Please move SE-361 on Tuesday to another day; the Tuesday 10:00 slot clashes with a faculty meeting.')}
+      ${req('Mr. Zeeshan Leghari', 'CS-364 on Friday needs a lab room for the practical session.')}
+      ${req('Ms. Hina Soomro', 'Thursday afternoon is no longer available; availability was updated.')}</div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h2 style="margin-bottom:14px">Change history</h2><div class="tbox"><table class="t"><tr><th>When</th><th>User</th><th>Role</th><th>Entry</th><th>Field</th><th>Old → New</th></tr>
+    <tr><td>Today · 09:30</td><td>Dr. Farhan Shaikh</td><td>Department Head</td><td>Timetable v4</td><td>Status</td><td>None → Draft generated</td></tr>
+    <tr><td>Yesterday · 16:05</td><td>Dr. Farhan Shaikh</td><td>Department Head</td><td>SE-362 · Tue 12:00</td><td>Room</td><td>Room 112 → Room 204</td></tr>
+    <tr><td>Yesterday · 15:40</td><td>Dr. Farhan Shaikh</td><td>Department Head</td><td>HU-366 · Mon 13:30</td><td>Time</td><td>12:00 – 13:30 → 13:30 – 15:00</td></tr>
+    <tr><td>Mon · 10:42</td><td>Dr. Farhan Shaikh</td><td>Department Head</td><td>Timetable v3</td><td>Status</td><td>Approved → Published</td></tr></table></div></div>`);
+}
+
+// ---------- ACADEMIC DATA ----------
+function academic() {
+  const names = ['Ayesha Siddiqui', 'Hamza Khoso', 'Mehwish Jatoi', 'Bilal Panhwar', 'Zainab Mangi'];
+  return shell('ad', 'Academic Data', `
+  <div class="head"><div><h1>Academic Data</h1><p>Everything CHRONOS needs to build a valid timetable.</p></div><div style="display:flex;gap:10px"><div class="btn">${I.up('#111827')}Import from Excel</div><div class="btn pri">${I.plus('#fff')}Add record</div></div></div>
+  <div class="banner b-blue" style="display:flex;justify-content:space-between"><div><b>Last import:</b> semester6_data.xlsx · 95 of 100 rows saved · Mon 09:15</div><b>View import history</b></div>
+  <div class="card">
+    <div class="tabs">${[['Students', 120, 1], ['Teachers', 6], ['Courses', 6], ['Enrollments', 720], ['Departments', 3], ['Rooms', 6], ['Availability', 6]].map(([t, n, on]) => `<div class="${on ? 'on' : ''}">${t}<i>${n}</i></div>`).join('')}</div>
+    <div style="display:flex;gap:14px;margin-bottom:16px"><div class="input ph" style="flex:1;justify-content:flex-start;gap:10px">${I.search('#6b7280')}Search by name or ID</div><div class="input chev" style="width:240px">All departments</div></div>
+    <div class="tbox"><table class="t"><tr><th>Student ID</th><th>Roll Number</th><th>Name</th><th>Department</th><th>Semester</th><th>Actions</th></tr>
+      ${names.map((n, i) => `<tr><td>S-000${i + 1}</td><td>2023-SE-00${i + 1}</td><td>${n}</td><td>Software Engineering</td><td>Semester 6</td><td style="display:flex;gap:16px">${I.edit('#4b5563')}${I.trash('#dc2626')}</td></tr>`).join('')}</table></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><span style="color:#4b5563;font-size:13px">Showing 5 of 120 students</span><div style="display:flex;gap:8px"><div class="btn">Previous</div><div class="btn">Next</div></div></div>
+  </div>`);
+}
+
+// ---------- EXCEL IMPORT ----------
+function excel() {
+  const step = (n, t, done) => `<div class="step"><i style="background:${done ? '#15803d' : '#3b3fd8'};color:#fff">${n}</i><b>${t}</b></div>`;
+  const sheets = [['Students', 'Student ID, Roll Number, Name, Department, Semester'], ['Teachers', 'Teacher ID, Name, Department, Designation'], ['Courses', 'Course Code, Course Title, Department, Semester'], ['Enrollments', 'Student ID, Course Code'], ['Classrooms', 'Room ID, Room Name, Capacity, Room Type'], ['Availability', 'Teacher ID, Day, Start Time, End Time']];
+  const fix = [[14, 'Students', 'Roll Number', 'Required field is empty'], [27, 'Enrollments', 'Course Code', 'CS-399 does not exist in Courses'], [41, 'Classrooms', 'Capacity', '"forty" is not a valid number'], [58, 'Availability', 'Start Time', 'Use HH:MM format (found 8.30)'], [73, 'Students', 'Student ID', 'Duplicate of row 12']];
+  const hist = [['semester6_data.xlsx', 'Mon · 09:15', 'Needs fixes', '#b45309', 100, 95, 5], ['teachers_update.xlsx', 'Last Fri · 14:20', 'Completed', '#15803d', 6, 6, 0], ['rooms_2026.xlsx', 'Last Thu · 11:05', 'Completed', '#15803d', 6, 6, 0], ['students_batch2.xlsx', 'Last Wed · 10:30', 'Rejected', '#b91c1c', 0, 0, 0]];
+  const box = (v, k, bg, col) => `<div style="background:${bg};border-radius:10px;padding:14px 16px"><div class="disp" style="font-size:28px;font-weight:700;color:${col}">${v}</div><div style="font-size:12.5px;color:${col}">${k}</div></div>`;
+  return shell('ad', 'Excel Import', `
+  <div class="head"><div><h1>Excel Import</h1><p>Upload academic data in bulk. Every row is validated before anything is saved.</p></div></div>
+  <div class="card" style="padding:16px 22px"><div class="steps">${step(1, 'Download template', 1)}${step(2, 'Upload file', 1)}${step(3, 'Validate', 1)}${step(4, 'Confirm import')}</div></div>
+  <div class="grid" style="grid-template-columns:420px 1fr;margin-top:18px;align-items:start">
+    <div class="card"><h2>1 · Download the template</h2><div class="sub">One workbook with six sheets. Fill it in without renaming any column.</div>
+      <div class="btn pri full" style="margin:16px 0 6px">${I.down('#fff')}Download chronos_template.xlsx</div>
+      ${sheets.map(([a, b]) => `<div style="padding:11px 0;border-bottom:1px solid #e5e7eb"><b style="font-size:13.5px">${a}</b><div class="sub" style="margin-top:2px">${b}</div></div>`).join('')}
+      <div style="background:#f3f4f6;border-radius:10px;padding:14px 16px;margin-top:16px"><b style="font-size:13px">Checked on every upload</b>${['All required columns are present', 'Required fields are not empty', 'IDs are valid and unique', 'Course codes and teacher IDs already exist', 'Capacity, dates and times use valid formats'].map(t => `<div class="chk">${I.tick('#15803d')}${t}</div>`).join('')}</div></div>
+    <div>
+      <div class="card"><h2>2 · Upload your file</h2>
+        <div style="border:1.5px dashed #d1d5db;border-radius:12px;padding:26px;text-align:center;margin-top:14px;background:#fafafa"><div style="width:38px;height:38px;border-radius:50%;background:#e0e7ff;display:grid;place-items:center;margin:0 auto 10px">${I.up('#3730a3')}</div><b>Choose an Excel file to import</b><div class="sub" style="margin-top:6px">.xlsx only · up to 10 MB · must follow the template</div></div>
+        <div class="list-item" style="align-items:center">${I.file('#15803d')}<div><b>semester6_data.xlsx</b><span>Uploaded · 6 sheets read</span></div><span class="pill p-amber" style="margin-left:auto">Needs attention</span></div></div>
+      <div class="card" style="margin-top:18px"><h2>3 · Validation summary</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">${box(100, 'Total rows', '#f3f4f6', '#111827')}${box(95, 'Valid rows', '#ecfdf5', '#166534')}${box(5, 'Invalid rows', '#fef2f2', '#b91c1c')}</div>
+        <div style="height:7px;border-radius:9px;background:#fee2e2;margin:14px 0"><div style="width:95%;height:7px;border-radius:9px;background:#15803d"></div></div>
+        <b style="font-size:13px">Rows to fix</b><div class="tbox" style="margin-top:8px"><table class="t"><tr><th>Row</th><th>Sheet</th><th>Column</th><th>Problem</th></tr>${fix.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>
+        <div style="display:flex;gap:10px;margin-top:16px"><div class="btn pri">Import 95 valid rows</div><div class="btn">Upload corrected file</div></div><p class="sub" style="margin-top:8px">The 5 invalid rows are skipped and never saved.</p></div>
+    </div></div>
+  <div class="card" style="margin-top:18px"><h2 style="margin-bottom:14px">Import history</h2><div class="tbox"><table class="t"><tr><th>File</th><th>Uploaded by</th><th>Date</th><th>Status</th><th>Total</th><th>Saved</th><th>Failed</th></tr>
+    ${hist.map(h => `<tr><td><b>${h[0]}</b></td><td>Admin Office</td><td>${h[1]}</td><td style="color:${h[3]};font-weight:600">${h[2]}</td><td>${h[4]}</td><td>${h[5]}</td><td>${h[6]}</td></tr>`).join('')}</table></div></div>`);
+}
+
+// ---------- TEACHER ----------
+function myTimetable() {
+  const mine = [['Mon', 0], ['Tue', 1], ['Wed', 2], ['Fri', 3]];
+  const st = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  return shell('te', 'My Timetable', `
+  <div class="head"><div><h1>My Timetable</h1><p>Software Engineering · Semester 6 · Fall 2026</p></div><div class="btn pri">${I.msg('#fff')}Request a correction</div></div>
+  <div class="banner b-green"><b>Latest published version: v3.</b> Approved and published by the Department Head on Mon 10:42.</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">${st('Next class', 'Mon 08:30', 'SE-361 · Lab 2')}${st('Classes this week', 4, 'All in Semester 6')}${st('Open requests', 1, 'Tuesday 10:00 correction · Pending')}</div>
+  <div class="grid" style="grid-template-columns:1fr 340px;margin-top:18px;align-items:start">
+    <div class="card"><h2 style="margin-bottom:16px">This week</h2>${timetable({ only: 'SE-361', freeLabel: false })}</div>
+    <div class="card"><h2>My classes</h2>${mine.map(([d, t]) => `<div class="list-item" style="align-items:center"><span class="pill p-blue" style="font-size:14px;padding:6px 10px">${d}</span><div><b>SE-361 Software Construction</b><span>${TIMES[t]} · Lab 2</span></div></div>`).join('')}</div>
+  </div>`);
+}
+function availability() {
+  const busy = { '2-3': 1, '3-3': 1 };
+  let g = `<div style="display:grid;grid-template-columns:100px repeat(5,1fr);gap:8px;align-items:center"><div></div>${DAYS.map(d => `<div class="dh" style="text-align:center;font-weight:600;color:#374151">${d}</div>`).join('')}`;
+  TIMES.forEach((t, r) => { g += `<div style="color:#4b5563;font-size:12.5px">${t}</div>`; DAYS.forEach((d, c) => { const b = busy[r + '-' + c]; g += `<div class="av-slot ${b ? 'av-n' : 'av-y'}">${b ? 'Busy' : 'Available'}</div>`; }); });
+  g += '</div>';
+  const rq = (t, meta, body, pill) => `<div class="req"><div class="top"><b style="font-size:14.5px">${t}</b>${pill}</div><p style="color:#6b7280">${meta}</p><p>${body}</p></div>`;
+  return shell('te', 'Availability and Requests', `
+  <div class="head"><div><h1>Availability and Requests</h1><p>Tell the Department Head when you can teach and ask for corrections to your timetable.</p></div></div>
+  <div class="grid" style="grid-template-columns:1fr 420px;align-items:start">
+    <div class="card"><h2>My availability</h2><div class="sub">Select a slot to switch it between available and busy. The scheduler never places you in a busy slot.</div>
+      <div style="margin:12px 0 16px"><span class="pill p-blue">18 of 20 slots available</span></div>${g}
+      <div style="display:flex;align-items:center;gap:16px;margin-top:18px"><div class="btn pri">Submit availability</div><span style="font-size:13px;color:#4b5563">▢ Available &nbsp;&nbsp; ▢ Busy</span></div></div>
+    <div class="card"><h2>Request a correction</h2><div class="sub">The Department Head reviews every request.</div>
+      <label class="f">Timetable entry</label><div class="input chev">SE-361 · Monday 08:30 – 10:00</div>
+      <label class="f">What needs to change?</label><div class="input chev">Day or time</div>
+      <label class="f">Reason</label><div class="input ph ta" style="height:100px">Tell the Department Head why this change is needed</div>
+      <div class="btn pri full" style="margin-top:16px">Send request</div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h2>My requests</h2><div style="margin-top:6px">
+    ${rq('Move SE-361 from Tuesday 10:00', 'Day or time · Sent Fri 15:10', 'The 10:00 slot clashes with a faculty meeting.', '<span class="pill p-amber">Pending</span>')}
+    ${rq('Use Lab 2 for SE-361 on Wednesday', 'Room · Sent last Mon 09:40', 'Applied in timetable version 3.', '<span class="pill p-green">Accepted</span>')}
+    ${rq('Swap SE-361 Friday with Thursday', 'Day or time · Sent 2 weeks ago', 'Reason given: no free Thursday slot for this student group.', '<span class="pill p-red">Rejected</span>')}</div></div>`);
+}
+
+// ---------- PUBLIC STUDENT VIEW ----------
+function publicView() {
+  return `<div class="screen" style="flex-direction:column">
+  <div class="topbar"><div class="brand" style="padding:0"><div class="logo">${I.clock}</div>CHRONOS <span style="font-family:Inter;font-weight:500;letter-spacing:0;color:#9ca3af;font-size:14px;margin-left:10px">Published Timetables</span></div>
+    <div style="display:flex;align-items:center;gap:16px"><span class="pill" style="background:#1f2937;color:#d1d5db">Public · no login required</span><span style="color:#fff;font-weight:600;font-size:13.5px">Staff sign in →</span></div></div>
+  <div style="padding:32px 40px 40px">
+    <div class="head"><div><h1>Find your timetable</h1><p>Only timetables approved and published by the Department Head appear here.</p></div><div class="btn pri">${I.down('#fff')}Download PDF</div></div>
+    <div class="card" style="padding:18px 22px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:18px;align-items:end">
+      <div><label class="f" style="margin-top:0">Department</label><div class="input chev">Software Engineering</div></div>
+      <div><label class="f" style="margin-top:0">Semester</label><div class="input chev">Semester 6</div></div>
+      <div><label class="f" style="margin-top:0">Timetable type</label><div class="seg"><div class="on">Regular class</div><div>Examination</div></div></div></div>
+    <div class="grid" style="grid-template-columns:1fr 300px;margin-top:18px;align-items:start">
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px"><div><h2>Class timetable · Software Engineering · Semester 6</h2><div class="sub">Version 3 · Published Mon 10:42 · Read-only</div></div><span class="pill p-green">Published</span></div>${timetable({ teacher: true })}</div>
+      <div>
+        <div class="card"><h2>Courses this semester</h2>${Object.entries(C).map(([k, v]) => `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f3f4f6"><span class="slot ${v[2]}" style="min-height:0;padding:3px 8px;font-weight:700;font-size:11.5px">${k}</span><div style="font-size:13px"><b style="font-weight:600">${v[0]}</b><div style="color:#6b7280;font-size:12px">${v[1]}</div></div></div>`).join('')}</div>
+        <div class="card" style="margin-top:18px;background:#f9fafb"><h2 style="font-size:15px">Good to know</h2>
+          <div class="chk">${I.tick('#15803d')}Always shows the latest published version</div><div class="chk">${I.tick('#15803d')}Drafts and rejected timetables are never shown</div><div class="chk">${I.tick('#15803d')}Questions? Contact your department office</div></div>
+      </div></div>
+  </div></div>`;
+}
+
+// ---------- COVER ----------
+function cover() {
+  const list = [['Login', 'Default, invalid login and signing-in states', 'All users'], ['Dashboard', 'Department Head home page', 'Department Head'], ['Generate Timetable', 'Class or examination draft with conflict checks', 'Department Head'], ['Review and Approval', 'Edit entry, decide, publish, correction requests', 'Department Head'], ['Academic Data', 'Students, teachers, courses, enrollments, rooms', 'Administrator'], ['Excel Import', 'Template, upload, validation and history', 'Administrator'], ['My Timetable', 'Published timetable for the teacher', 'Teacher'], ['Availability and Requests', 'Availability grid and correction requests', 'Teacher'], ['Public Student Timetable', 'Read-only published timetables, no login', 'Students (public)']];
+  return `<div class="cover"><div class="brand" style="padding:0;font-size:18px"><div class="logo" style="width:44px;height:44px">${I.clock}</div>CHRONOS</div>
+    <h1 class="disp" style="font-size:52px;margin-top:60px;letter-spacing:-.02em">Frontend Designs</h1>
+    <p style="color:#cbd5e1;font-size:18px;margin-top:10px">Smart Examination and Class Timetable Management System</p>
+    <div style="margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;max-width:1150px">${list.map((l, i) => `<div style="display:flex;gap:16px;padding:10px 0;border-bottom:1px solid #1f2937"><span style="color:#818cf8;font-weight:700;width:26px">${String(i + 1).padStart(2, '0')}</span><div><b style="font-size:15.5px">${l[0]}</b> <span style="color:#9ca3af;font-size:12.5px;margin-left:6px">${l[2]}</span><div style="color:#9ca3af;font-size:13px;margin-top:2px">${l[1]}</div></div></div>`).join('')}</div>
+    <div style="margin-top:auto;color:#6b7280;font-size:13.5px;line-height:1.7">University of Sindh · Faculty of Engineering and Technology · BS Software Engineering, Semester 6<br>Software Construction and Development · Bukht (44) · Amna (30) · Nisha (125)</div></div>`;
+}
+
+const SCREENS = { cover, 'login-default': () => login('def'), 'login-error': () => login('err'), 'login-loading': () => login('load'), dashboard, generate, review, academic, excel, 'my-timetable': myTimetable, availability, public: publicView };
+const want = new URLSearchParams(location.search).get('s');
+document.getElementById('app').innerHTML = (want ? [want] : Object.keys(SCREENS)).map(k => SCREENS[k]()).join('');
+</script></body></html>

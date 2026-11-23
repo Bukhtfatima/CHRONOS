@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest';
+import { buildLookups } from './academicUtils';
+import { AVAILABILITY_TAB, ENROLLMENTS_TAB, ROOMS_TAB, STUDENTS_TAB, TEACHERS_TAB } from './tabs';
+
+const lookups = buildLookups(
+  [{ department_id: 1, department_name: 'Software Engineering' }],
+  [
+    {
+      course_id: 1,
+      department_id: 1,
+      course_code: 'SE-361',
+      course_title: 'Software Construction',
+      semester: 6,
+    },
+  ],
+  [
+    {
+      teacher_id: 'T-001',
+      user_id: 3,
+      department_id: 1,
+      designation: 'Associate Professor',
+      name: 'Dr. Rabia Abro',
+    },
+  ],
+);
+
+describe('tab configs', () => {
+  it('render student cells as in the design', () => {
+    const row = {
+      student_id: 'S-0001',
+      roll_number: '2023-SE-001',
+      name: 'Ayesha Siddiqui',
+      department_id: 1,
+      program: 'BS Software Engineering',
+      semester: 6,
+    };
+    expect(STUDENTS_TAB.columns.map((c) => c.value(row, lookups))).toEqual([
+      'S-0001',
+      '2023-SE-001',
+      'Ayesha Siddiqui',
+      'Software Engineering',
+      'Semester 6',
+    ]);
+    expect(STUDENTS_TAB.recordLabel(row, lookups)).toBe('Ayesha Siddiqui');
+  });
+
+  it('convert form strings to API numbers and keep ids out of updates', () => {
+    const values = STUDENTS_TAB.toFormValues({
+      student_id: 'S-0001',
+      roll_number: '2023-SE-001',
+      name: 'Ayesha Siddiqui',
+      department_id: 1,
+      program: 'BS Software Engineering',
+      semester: 6,
+    });
+    expect(values.semester).toBe('6');
+    expect(STUDENTS_TAB.toCreateBody({ ...values, semester: '7' })).toMatchObject({
+      student_id: 'S-0001',
+      department_id: 1,
+      semester: 7,
+    });
+    expect(STUDENTS_TAB.toUpdateBody(values)).not.toHaveProperty('student_id');
+    expect(
+      ROOMS_TAB.toCreateBody({
+        room_id: 'R-401',
+        room_name: 'Room 401',
+        capacity: '60',
+        room_type: 'LAB',
+      }),
+    ).toEqual({ room_id: 'R-401', room_name: 'Room 401', capacity: 60, room_type: 'LAB' });
+  });
+
+  it('send a teacher email on edit only when one was entered', () => {
+    const values = {
+      teacher_id: 'T-001',
+      name: 'Dr. Rabia Abro',
+      email: '',
+      department_id: '1',
+      designation: 'Professor',
+    };
+    expect(TEACHERS_TAB.toUpdateBody(values)).not.toHaveProperty('email');
+    expect(TEACHERS_TAB.toUpdateBody({ ...values, email: 'rabia@usindh.edu.pk' })).toHaveProperty(
+      'email',
+      'rabia@usindh.edu.pk',
+    );
+  });
+
+  it('show names instead of ids for enrollments and availability', () => {
+    const enrollment = { enrollment_id: 1, student_id: 'S-0001', course_id: 1 };
+    expect(ENROLLMENTS_TAB.columns.map((c) => c.value(enrollment, lookups))).toEqual([
+      'S-0001',
+      'SE-361 Software Construction',
+    ]);
+    const period = {
+      availability_id: 1,
+      teacher_id: 'T-001',
+      day: 'MONDAY' as const,
+      start_time: '08:30',
+      end_time: '10:00',
+    };
+    expect(AVAILABILITY_TAB.columns.map((c) => c.value(period, lookups))).toEqual([
+      'Dr. Rabia Abro',
+      'Monday',
+      '08:30 – 10:00',
+    ]);
+  });
+});

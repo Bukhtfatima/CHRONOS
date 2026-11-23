@@ -1,0 +1,115 @@
+/* Toasts – colours from the "No conflicts found" box, .alert and .b-blue in docs/chronos.html */
+.toast-stack {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 2 * var(--space-4)));
+  pointer-events: none;
+}
+
+.toast-region {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast-region:not(:empty) + .toast-region:not(:empty) {
+  margin-top: 10px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 380px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  box-shadow: var(--shadow-toast);
+  pointer-events: auto;
+  animation: toast-in var(--transition-base);
+}
+
+.toast__icon {
+  margin-top: 1px;
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast__title {
+  font-weight: var(--fw-semibold);
+}
+
+.toast__message {
+  margin-top: 2px;
+}
+
+.toast__dismiss {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: -2px -6px 0 0;
+  border-radius: var(--radius-xs);
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast);
+}
+
+.toast__dismiss:hover {
+  opacity: 1;
+}
+
+.toast__dismiss:focus-visible {
+  opacity: 1;
+  outline-offset: 0;
+}
+
+/* Success: green "No conflicts found" box */
+.toast--success {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-ink);
+}
+
+.toast--success .toast__icon {
+  color: var(--success-icon);
+}
+
+/* Error: .alert */
+.toast--error {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--red-ink);
+}
+
+/* Info: .banner.b-blue */
+.toast--info {
+  background: var(--blue-bg);
+  border-color: var(--blue-bg);
+  color: var(--blue-ink);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 520px) {
+  .toast-stack {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

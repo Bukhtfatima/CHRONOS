@@ -1,0 +1,121 @@
+/* Buttons – .btn rules from docs/chronos.html */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--button-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-base);
+  line-height: 1;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+.btn--secondary:hover:not(:disabled):not(.btn--loading) {
+  background: var(--surface-subtle);
+}
+
+.btn--primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface);
+}
+
+.btn--primary:hover:not(:disabled):not(.btn--loading) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.btn--primary.btn--loading {
+  background: var(--brand-loading);
+  border-color: var(--brand-loading);
+}
+
+.btn--success {
+  background: var(--green-solid);
+  border-color: var(--green-solid);
+  color: var(--surface);
+}
+
+.btn--success:hover:not(:disabled):not(.btn--loading) {
+  background: var(--green-solid-hover);
+  border-color: var(--green-solid-hover);
+}
+
+.btn--danger {
+  background: var(--surface);
+  border-color: var(--red-border);
+  color: var(--red-ink);
+}
+
+.btn--danger:hover:not(:disabled):not(.btn--loading) {
+  background: var(--danger-bg);
+}
+
+.btn--ghost {
+  background: var(--line);
+  border-color: var(--line);
+  /* --muted on --line is only 3.9:1; --text-secondary passes 4.5:1. */
+  color: var(--text-secondary);
+}
+
+.btn--sm {
+  height: var(--button-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--fs-md-minus);
+  border-radius: var(--radius-sm);
+}
+
+.btn--full {
+  width: 100%;
+  height: var(--button-height-lg);
+}
+
+.btn:disabled:not(.btn--loading) {
+  opacity: 0.6;
+}
+
+/* Busy: clicks are ignored, but the button stays focusable (aria-disabled). */
+.btn--loading {
+  cursor: progress;
+}
+
+.btn--ghost:disabled {
+  opacity: 1;
+}
+
+/* Spinner (.spin) shown while loading */
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--surface);
+  border-radius: var(--radius-round);
+  animation: btn-spin 0.8s linear infinite;
+}
+
+.btn--secondary .btn__spinner,
+.btn--danger .btn__spinner {
+  border-color: rgba(17, 24, 39, 0.15);
+  border-top-color: currentColor;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

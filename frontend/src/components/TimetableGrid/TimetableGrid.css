@@ -1,0 +1,177 @@
+/* Weekly timetable grid – .tt, .slot, .brk and .c1 – .c6 from docs/chronos.html */
+
+/* Horizontal scroll on narrow screens. */
+.tt-scroll {
+  overflow-x: auto;
+}
+
+.tt {
+  --tt-time-col: 92px;
+  --tt-gap: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tt-gap);
+  font-size: var(--fs-sm);
+  min-width: calc(var(--tt-time-col) + var(--tt-days, 5) * 116px);
+}
+
+/* Every row uses the same column template, so columns line up like one CSS grid. */
+.tt__row {
+  display: grid;
+  grid-template-columns: var(--tt-time-col) repeat(var(--tt-days, 5), minmax(0, 1fr));
+  gap: var(--tt-gap);
+}
+
+.tt__dh {
+  text-align: center;
+  font-weight: var(--fw-semibold);
+  color: var(--text-strong);
+  padding: var(--space-1) 0 6px;
+  font-size: var(--fs-md-minus);
+}
+
+.tt__tm {
+  color: var(--text-secondary);
+  padding-top: 10px;
+  font-size: var(--fs-sm-plus);
+}
+
+.tt__brk {
+  grid-column: 1 / -1;
+  background: var(--bg);
+  border-radius: var(--radius-nav);
+  text-align: center;
+  padding: 7px;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm-plus);
+}
+
+.tt__cell {
+  display: flex;
+  min-width: 0;
+}
+
+.tt-slot {
+  flex: 1;
+  display: block;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) 9px;
+  min-height: 76px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.tt-slot__code {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.tt-slot__name {
+  display: block;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+}
+
+.tt-slot__teacher {
+  display: block;
+  font-size: var(--fs-2xs);
+  /* No opacity (design uses .85/.8): faded ink drops below 4.5:1 on the cyan and green slots. */
+  font-weight: var(--fw-regular);
+}
+
+.tt-slot__room {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-regular);
+  margin-top: 2px;
+}
+
+.tt-slot--free {
+  border: 1.5px dashed var(--border-input);
+  background: var(--surface);
+  /* --muted instead of the design's placeholder grey (2.5:1) so "Free" reaches 4.5:1. */
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-xs);
+}
+
+.tt-slot--sel {
+  outline: 2.5px solid var(--brand);
+  outline-offset: -1px;
+}
+
+/* Selectable entries are buttons. Top-align the content like the plain slots
+   (buttons centre their content vertically by default). Do not reset `font` here:
+   it would also reset the 1.3 line-height of .tt-slot. */
+.tt-slot--button {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+}
+
+.tt-slot--button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Inset focus ring: an outer ring would be clipped by the scroll container at the edges,
+   and it must stay distinguishable from the selected outline. */
+.tt-slot--button:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--brand),
+    inset 0 0 0 4px var(--surface);
+}
+
+.tt-slot--button.tt-slot--sel:focus-visible {
+  outline: 2.5px solid var(--brand);
+  outline-offset: -1px;
+}
+
+@media (forced-colors: active) {
+  .tt-slot--button:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  .tt-slot--sel {
+    outline-color: Highlight;
+  }
+}
+
+/* Course colours */
+.tt-slot--c1 {
+  background: var(--course-1-bg);
+  color: var(--course-1-ink);
+}
+
+.tt-slot--c2 {
+  background: var(--course-2-bg);
+  color: var(--course-2-ink);
+}
+
+.tt-slot--c3 {
+  background: var(--course-3-bg);
+  color: var(--course-3-ink);
+}
+
+.tt-slot--c4 {
+  background: var(--course-4-bg);
+  color: var(--course-4-ink);
+}
+
+.tt-slot--c5 {
+  background: var(--course-5-bg);
+  color: var(--course-5-ink);
+}
+
+.tt-slot--c6 {
+  background: var(--course-6-bg);
+  color: var(--course-6-ink);
+}

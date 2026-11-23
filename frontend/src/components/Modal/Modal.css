@@ -1,0 +1,122 @@
+/* Modal dialog – card styles from docs/chronos.html, raised as an overlay. */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--overlay);
+  animation: modal-fade var(--transition-base);
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 2 * var(--space-6));
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: var(--radius-2xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-modal);
+  animation: modal-rise var(--transition-base);
+}
+
+.modal:focus,
+.modal:focus-visible {
+  outline: none;
+}
+
+.modal--sm {
+  max-width: 420px;
+}
+
+.modal--md {
+  max-width: 560px;
+}
+
+.modal--lg {
+  max-width: 760px;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal__heading {
+  min-width: 0;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+.modal__description {
+  margin-top: var(--space-1);
+  font-size: var(--fs-md-minus);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: -4px -6px 0 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.modal__close:hover {
+  background: var(--gray-bg);
+  color: var(--ink);
+}
+
+.modal__body {
+  margin-top: var(--space-5);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: var(--space-6);
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 520px) {
+  .modal-overlay {
+    padding: var(--space-4);
+  }
+
+  .modal {
+    padding: var(--space-6) var(--space-5);
+  }
+}

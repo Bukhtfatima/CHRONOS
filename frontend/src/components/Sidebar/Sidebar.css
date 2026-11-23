@@ -1,0 +1,209 @@
+/* Sidebar – docs/chronos.html .side / .brand / .logo / .rolelbl / .nav / .user / .av */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sidebar);
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  flex: 0 0 var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px 16px;
+  background: var(--side);
+  color: var(--text-on-dark);
+}
+
+/* Focus ring that stays visible on the dark background. */
+.sidebar :focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.sidebar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  letter-spacing: var(--tracking-brand);
+  color: var(--surface);
+}
+
+.sidebar__logo {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--brand);
+  color: var(--surface);
+}
+
+/* Menu toggle: only visible on small screens. */
+.sidebar__toggle {
+  display: none;
+  place-items: center;
+  width: var(--button-height);
+  height: var(--button-height);
+  border-radius: var(--radius-nav);
+  color: var(--text-on-dark-soft);
+  transition: background var(--transition-fast);
+}
+
+.sidebar__toggle:hover {
+  background: var(--side-raised);
+  color: var(--surface);
+}
+
+.sidebar__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar__role {
+  margin: 26px 8px 14px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+
+.sidebar__nav ul {
+  list-style: none;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: var(--space-1);
+  padding: 10px 12px;
+  border-radius: var(--radius-nav);
+  font-size: var(--fs-base);
+  color: var(--text-on-dark-soft);
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sidebar__link:hover {
+  background: var(--side-raised);
+  color: var(--surface);
+  text-decoration: none;
+}
+
+.sidebar__link-icon {
+  color: var(--text-on-dark-muted);
+}
+
+.sidebar__link.is-active {
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: var(--fw-semibold);
+}
+
+.sidebar__link.is-active .sidebar__link-icon,
+.sidebar__link:hover .sidebar__link-icon {
+  color: var(--surface);
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+  padding: 0 6px;
+}
+
+.sidebar__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: var(--brand);
+  color: var(--surface);
+  font-size: var(--fs-md-minus);
+  font-weight: var(--fw-bold);
+}
+
+.sidebar__user-text {
+  min-width: 0;
+}
+
+.sidebar__user-name {
+  display: block;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  /* .user b has no weight in the design, so it renders bold (700), not the base 600. */
+  font-weight: var(--fw-bold);
+  color: var(--surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__signout {
+  padding: 0;
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-sm);
+  color: var(--text-on-dark-muted);
+  text-align: left;
+}
+
+.sidebar__signout:hover:not(:disabled) {
+  color: var(--surface);
+  text-decoration: underline;
+}
+
+.sidebar__signout:disabled {
+  opacity: 0.7;
+}
+
+/* ---- Small screens: the sidebar becomes a top bar ---- */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    max-height: 100vh;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .sidebar__brand {
+    padding: 0;
+  }
+
+  .sidebar__toggle {
+    display: grid;
+  }
+
+  .sidebar:not(.sidebar--open) .sidebar__panel {
+    display: none;
+  }
+
+  .sidebar__role {
+    margin: var(--space-4) var(--space-2) var(--space-3);
+  }
+
+  .sidebar__user {
+    margin-top: var(--space-4);
+    padding: var(--space-3) 6px var(--space-1);
+    border-top: 1px solid var(--side-raised);
+  }
+}

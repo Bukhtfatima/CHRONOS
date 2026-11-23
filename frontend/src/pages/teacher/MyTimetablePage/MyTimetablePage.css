@@ -1,0 +1,117 @@
+/* Teacher – My Timetable: myTimetable() in docs/chronos.html */
+
+/* .banner.b-green */
+.my-timetable__banner {
+  margin: 0 0 20px;
+  padding: 12px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--green-bg);
+  color: var(--green-ink);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+.my-timetable__banner b {
+  font-weight: var(--fw-bold);
+}
+
+.my-timetable__alert {
+  margin-bottom: 20px;
+}
+
+.my-timetable__alert--below {
+  margin: var(--space-5) 0 0;
+}
+
+.my-timetable__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.my-timetable__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  align-items: start;
+}
+
+.my-timetable__week,
+.my-timetable__classes {
+  min-width: 0;
+}
+
+.my-timetable__empty {
+  margin-top: var(--space-5);
+}
+
+/* ---- My classes (.list-item) ---- */
+.my-classes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.my-class {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.my-class:hover {
+  border-color: var(--brand-border);
+}
+
+.my-class:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}
+
+.my-class__day.pill {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: var(--fs-base);
+}
+
+.my-class__text {
+  min-width: 0;
+}
+
+.my-class__text b {
+  display: block;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+}
+
+.my-class__text span {
+  color: var(--muted);
+  font-size: var(--fs-sm-plus);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1000px) {
+  .my-timetable__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .my-timetable__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

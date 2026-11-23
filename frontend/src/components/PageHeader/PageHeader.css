@@ -1,0 +1,44 @@
+/* PageHeader – .head rules from docs/chronos.html */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.page-header__text {
+  min-width: 0;
+}
+
+.page-header__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-h1);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.page-header__subtitle {
+  /* --muted is only 4.4:1 on the grey page background; --text-secondary is 6.9:1. */
+  color: var(--text-secondary);
+  margin-top: 5px;
+  font-size: var(--fs-base);
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .page-header__title {
+    font-size: var(--fs-h2-lg);
+  }
+}

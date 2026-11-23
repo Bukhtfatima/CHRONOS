@@ -1,0 +1,178 @@
+/*
+ * CHRONOS design tokens.
+ * Every value here is taken from docs/chronos.html (the reference screens).
+ * Components must use these variables instead of hard-coded values.
+ */
+:root {
+  /* ---- Core palette (chronos.html :root) ---- */
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f3f4f6;
+  --brand: #3b3fd8;
+  --side: #111827;
+
+  /* ---- Neutrals ---- */
+  --surface: #ffffff;
+  --surface-subtle: #f9fafb; /* table header, "Good to know" card */
+  --surface-muted: #fafafa; /* upload drop zone */
+  --side-raised: #1f2937; /* login feature icon, public pill */
+  --text-strong: #374151; /* day headers, checklist text */
+  --text-secondary: #4b5563;
+  --text-placeholder: #9ca3af;
+  --text-on-dark: #e5e7eb;
+  --text-on-dark-muted: #9ca3af;
+  --text-on-dark-soft: #d1d5db;
+  --text-on-dark-subtle: #cbd5e1;
+  --border-input: #d1d5db;
+  --border-soft: #f3f4f6;
+
+  /* ---- Brand tints ---- */
+  --brand-hover: #3236c4;
+  --brand-loading: #6366f1;
+  --brand-soft: #e0e7ff;
+  --brand-soft-ink: #3730a3;
+  --brand-border: #c7d2fe;
+  --brand-accent: #818cf8;
+
+  /* ---- Status: amber (pending / draft) ---- */
+  --amber-bg: #fef3c7;
+  --amber-ink: #92400e;
+  --amber-icon: #b45309;
+
+  /* ---- Status: green (published / ok) ---- */
+  --green-bg: #dcfce7;
+  --green-ink: #166534;
+  --green-solid: #15803d;
+  --green-solid-hover: #136c34;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-ink: #065f46;
+  --success-icon: #047857;
+
+  /* ---- Status: red (rejected / error) ---- */
+  --red-bg: #fee2e2;
+  --red-ink: #b91c1c;
+  --red-border: #fca5a5;
+  --red-icon: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --error: #ef4444;
+
+  /* ---- Status: blue (info) and gray ---- */
+  --blue-bg: #e0e7ff;
+  --blue-ink: #3730a3;
+  --gray-bg: #f3f4f6;
+  --gray-ink: #4b5563;
+
+  /* ---- Timetable course colours (.c1 – .c6) ---- */
+  --course-1-bg: #eef0ff;
+  --course-1-ink: #3730a3;
+  --course-2-bg: #fff4e0;
+  --course-2-ink: #9a3412;
+  --course-3-bg: #e6fbfd;
+  --course-3-ink: #0e7490;
+  --course-4-bg: #e9faef;
+  --course-4-ink: #166534;
+  --course-5-bg: #fdeef6;
+  --course-5-ink: #9d174d;
+  --course-6-bg: #f3edff;
+  --course-6-ink: #6b21a8;
+
+  /* ---- Availability grid ---- */
+  --avail-yes-bg: #eef0ff;
+  --avail-yes-border: #c7d2fe;
+  --avail-yes-ink: #3730a3;
+  --avail-no-bg: #f3f4f6;
+  --avail-no-border: #e5e7eb;
+  --avail-no-ink: #4b5563;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter Display', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-2xs: 11px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12px;
+  --fs-sm-plus: 12.5px;
+  --fs-md-minus: 13px;
+  --fs-md: 13.5px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 16px;
+  --fs-h2: 18px;
+  --fs-h2-lg: 26px;
+  --fs-stat-sm: 26px;
+  --fs-stat-box: 28px;
+  --fs-h1: 30px;
+  --fs-stat: 32px;
+  --fs-hero: 46px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --tracking-brand: 0.14em;
+  --tracking-label: 0.1em;
+  --tracking-th: 0.06em;
+  --tracking-h1: -0.01em;
+
+  /* ---- Radius ---- */
+  --radius-xs: 4px;
+  --radius-sm: 7px; /* .btn.sm, .mini */
+  --radius-nav: 8px; /* nav items, segmented option, break row */
+  --radius-md: 9px; /* .btn, .input, .slot, .logo */
+  --radius-lg: 10px; /* .tbox, .banner, .seg, .alert */
+  --radius-xl: 12px; /* upload drop zone, student link card */
+  --radius-card: 14px; /* .card, .stat */
+  --radius-2xl: 16px; /* login card */
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* ---- Shadows / rings ---- */
+  --shadow-card-raised: 0 8px 24px rgba(17, 24, 39, 0.05);
+  --shadow-modal: 0 20px 48px rgba(17, 24, 39, 0.18);
+  --shadow-toast: 0 8px 24px rgba(17, 24, 39, 0.12);
+  --ring-error: 0 0 0 3px rgba(239, 68, 68, 0.12);
+  /*
+   * Keyboard focus. Solid brand ring with a white gap: well above the 3:1 contrast needed for
+   * focus indicators (WCAG 1.4.11 / 2.4.7) on white and on the grey page background.
+   */
+  --ring-focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
+  /* Inputs: the brand border is the solid indicator, this soft halo is decoration. */
+  --ring-focus-soft: 0 0 0 3px rgba(59, 63, 216, 0.28);
+  /* Focused field that has an error: must look different from the unfocused error state. */
+  --ring-error-focus: 0 0 0 2px var(--surface), 0 0 0 4px var(--red-ink);
+  --overlay: rgba(17, 24, 39, 0.45);
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 18px;
+  --space-6: 22px;
+  --space-7: 26px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+
+  /* ---- Layout ---- */
+  --sidebar-width: 248px;
+  --main-padding: 32px 36px 40px;
+  --control-height: 42px;
+  --button-height: 40px;
+  --button-height-sm: 32px;
+  --button-height-lg: 44px;
+  --topbar-height: 68px;
+
+  /* ---- Motion ---- */
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+
+  /* ---- Layers ---- */
+  --z-sidebar: 10;
+  --z-modal: 100;
+  --z-toast: 200;
+}
