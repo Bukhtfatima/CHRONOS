@@ -55,7 +55,7 @@ async def service_error_handler(request: Request, exc: Exception) -> JSONRespons
     """Domain errors from services carry short, user-safe messages."""
     if not isinstance(exc, ServiceError):  # pragma: no cover - registered for it
         raise exc
-    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail, **exc.extra})
 
 
 class CatchAllErrorsMiddleware(BaseHTTPMiddleware):

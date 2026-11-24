@@ -57,7 +57,7 @@ def timetable_name(timetable: Timetable) -> str:
 # ---------------------------------------------------------------- loading data
 
 
-def _enrolled_students(db: Session, course_ids: Sequence[int]) -> dict[int, frozenset[str]]:
+def enrolled_students(db: Session, course_ids: Sequence[int]) -> dict[int, frozenset[str]]:
     students: dict[int, set[str]] = defaultdict(set)
     if course_ids:
         for course_id, student_id in db.execute(
@@ -69,7 +69,7 @@ def _enrolled_students(db: Session, course_ids: Sequence[int]) -> dict[int, froz
     return {course_id: frozenset(students.get(course_id, ())) for course_id in course_ids}
 
 
-def _availability(db: Session, teacher_ids: Sequence[str]) -> Availability:
+def teacher_availability(db: Session, teacher_ids: Sequence[str]) -> Availability:
     """Only teachers who entered availability are restricted (no rows = not entered yet)."""
     periods: dict[str, list] = defaultdict(list)  # type: ignore[type-arg]
     if teacher_ids:
@@ -98,7 +98,7 @@ def build_problem(db: Session, body: GenerateTimetableRequest) -> Problem:
         raise InvalidDataError(
             f"There are no courses for Semester {body.semester} in this department yet."
         )
-    students = _enrolled_students(db, [c.course_id for c in courses])
+    students = enrolled_students(db, [c.course_id for c in courses])
     teacher_ids = sorted({c.teacher_id for c in courses if c.teacher_id})
     rooms = [
         RoomInput(r.room_id, r.room_name, r.capacity, r.room_type)
@@ -121,7 +121,7 @@ def build_problem(db: Session, body: GenerateTimetableRequest) -> Problem:
             for c in courses
         ],
         rooms=rooms,
-        availability=_availability(db, teacher_ids),
+        availability=teacher_availability(db, teacher_ids),
         exam_minutes=body.exam_duration_minutes or DEFAULT_EXAM_MINUTES,
     )
 
@@ -295,8 +295,8 @@ def check_context(
         timetable_type=timetable.timetable_type,
         start_date=timetable.start_date,
         end_date=timetable.end_date,
-        students_by_course=_enrolled_students(db, course_ids),
-        availability=_availability(db, teacher_ids),
+        students_by_course=enrolled_students(db, course_ids),
+        availability=teacher_availability(db, teacher_ids),
     )
 
 
@@ -350,3 +350,32 @@ def validate(db: Session, user: User, timetable_id: int) -> tuple[Timetable, lis
     if user.role is Role.TEACHER:
         raise NotFoundError("This timetable was not found.")
     return timetable, conflict_report(db, timetable)
+
+
+def my_timetable(
+    db: Session, user: User, timetable_type: TimetableType
+) -> list[tuple[Timetable, list[TimetableEntry]]]:
+    """My Timetable (FR-53, FR-54): for every semester, the latest PUBLISHED version of the
+    teacher's department, with only the teacher's own entries. Semesters the teacher does not
+    teach in are left out; drafts and older versions never appear."""
+    if user.teacher is None or user.department_id is None:
+        raise NotFoundError("Your account is not linked to a teacher record.")
+    published = db.scalars(
+        select(Timetable)
+        .where(
+            Timetable.department_id == user.department_id,
+            Timetable.timetable_type == timetable_type,
+            Timetable.status == TimetableStatus.PUBLISHED,
+        )
+        .order_by(Timetable.semester, Timetable.version.desc())
+    )
+    latest: dict[int, Timetable] = {}
+    for timetable in published:
+        latest.setdefault(timetable.semester, timetable)
+    own = user.teacher.teacher_id
+    result = []
+    for timetable in latest.values():
+        entries = [e for e in entries_of(db, timetable) if e.teacher_id == own]
+        if entries:
+            result.append((timetable, entries))
+    return result

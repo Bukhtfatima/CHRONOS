@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import Any
 
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -22,10 +23,12 @@ class ServiceError(Exception):
     status_code = 400
     detail = "The request could not be completed."
 
-    def __init__(self, detail: str | None = None) -> None:
+    def __init__(self, detail: str | None = None, *, extra: dict[str, Any] | None = None) -> None:
         super().__init__(detail or self.detail)
         if detail:
             self.detail = detail
+        # Additional user-safe data for the response body (e.g. the conflicts of an edit).
+        self.extra = extra or {}
 
 
 class NotFoundError(ServiceError):

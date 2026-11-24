@@ -10,12 +10,15 @@ from backend.api.deps import AppSettings, DbSession, require_role
 from backend.api.roles import AnyStaff
 from backend.app.models import Role, Timetable, TimetableEntry, TimetableStatus, TimetableType, User
 from backend.app.schemas import timetables as s
+from backend.app.schemas.review import RejectRequest
+from backend.services import review
 from backend.services import timetables as service
 from backend.services.conflict_checker import count_by_type
 from backend.services.scheduling_common import ConflictItem
 
 router = APIRouter(prefix="/timetables", tags=["timetables"])
 HeadOfDepartment = Annotated[User, Depends(require_role(Role.DEPARTMENT_HEAD))]
+TeacherUser = Annotated[User, Depends(require_role(Role.TEACHER))]
 TimetableId = Annotated[int, Path(ge=1)]
 
 
@@ -96,6 +99,22 @@ def list_timetables(
     return [s.TimetableOut.model_validate(t) for t in timetables]
 
 
+@router.get("/mine", response_model=list[s.TimetableWithEntriesOut])
+def my_timetable(
+    db: DbSession,
+    user: TeacherUser,
+    timetable_type: Annotated[TimetableType, Query()] = TimetableType.CLASS,
+) -> list[s.TimetableWithEntriesOut]:
+    """My Timetable: per semester, the latest published version with only my entries."""
+    return [
+        s.TimetableWithEntriesOut(
+            timetable=s.TimetableOut.model_validate(timetable),
+            entries=[entry_out(e) for e in entries],
+        )
+        for timetable, entries in service.my_timetable(db, user, timetable_type)
+    ]
+
+
 @router.get("/{timetable_id}", response_model=s.TimetableWithEntriesOut)
 def get_timetable(
     db: DbSession, user: AnyStaff, timetable_id: TimetableId
@@ -110,3 +129,38 @@ def validate_timetable(
     """Runs every conflict check again on the saved timetable (FR-36 – FR-40)."""
     timetable, conflicts = service.validate(db, user, timetable_id)
     return report_out(timetable, conflicts)
+
+
+# ---------------------------------------------------------------- approval chain (FR-47 – FR-52)
+
+
+@router.post("/{timetable_id}/submit", response_model=s.TimetableOut)
+def submit_for_review(
+    db: DbSession, user: HeadOfDepartment, timetable_id: TimetableId
+) -> s.TimetableOut:
+    """ "Send to review": DRAFT -> PENDING_APPROVAL."""
+    return s.TimetableOut.model_validate(review.submit_for_review(db, user, timetable_id))
+
+
+@router.post("/{timetable_id}/approve", response_model=s.TimetableOut)
+def approve_timetable(
+    db: DbSession, user: HeadOfDepartment, timetable_id: TimetableId
+) -> s.TimetableOut:
+    """BR-12: Department Head of this department only; every conflict must be resolved."""
+    return s.TimetableOut.model_validate(review.approve(db, user, timetable_id))
+
+
+@router.post("/{timetable_id}/reject", response_model=s.TimetableOut)
+def reject_timetable(
+    db: DbSession, user: HeadOfDepartment, timetable_id: TimetableId, body: RejectRequest
+) -> s.TimetableOut:
+    """BR-13: a reason of at least 10 characters is required and saved."""
+    return s.TimetableOut.model_validate(review.reject(db, user, timetable_id, body.reason))
+
+
+@router.post("/{timetable_id}/publish", response_model=s.TimetableOut)
+def publish_timetable(
+    db: DbSession, user: HeadOfDepartment, timetable_id: TimetableId
+) -> s.TimetableOut:
+    """BR-14: only approved timetables are published to teachers and students."""
+    return s.TimetableOut.model_validate(review.publish(db, user, timetable_id))
