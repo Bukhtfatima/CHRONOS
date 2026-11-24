@@ -28,6 +28,14 @@ class Settings(BaseSettings):
     jwt_algorithm: Literal["HS256"] = "HS256"
     # Session lifetime; refreshed on activity (NFR-13: logout after 15 minutes idle).
     access_token_minutes: int = Field(default=15, ge=1, le=60)
+    # A token older than this is re-issued on the next request (sliding session).
+    token_refresh_after_seconds: int = Field(default=60, ge=0)
+    # Login attempts per IP address (project security rule: 5 per minute).
+    login_rate_limit: str = "5/minute"
+
+    # Cookie names. The frontend reads csrf_token (not httpOnly) and sends it as X-CSRF-Token.
+    session_cookie_name: str = "chronos_session"
+    csrf_cookie_name: str = "csrf_token"
 
     # Only this origin may call the API from a browser (CORS).
     frontend_origin: str = "http://localhost:5173"

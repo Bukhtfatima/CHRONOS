@@ -35,8 +35,13 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
-def needs_rehash(password_hash: str) -> bool:
-    return _hasher.check_needs_rehash(password_hash)
+def verify_and_update(password: str, password_hash: str) -> tuple[bool, str | None]:
+    """Checks the password; also returns a new hash when the stored one uses outdated
+    parameters (so hashes are upgraded silently at the next login)."""
+    try:
+        return _hasher.verify_and_update(password, password_hash)
+    except Exception:
+        return False, None
 
 
 # A real hash of a random password, used to keep login timing the same when the

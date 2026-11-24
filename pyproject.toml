@@ -12,6 +12,8 @@ filterwarnings = [
   "error::DeprecationWarning:backend.*",
   # Upstream notice from Starlette about its own test client; not caused by our code.
   "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+  # slowapi 0.1.10 (latest) still calls asyncio.iscoroutinefunction; harmless until Python 3.16.
+  "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:slowapi.*",
 ]
 
 [tool.ruff]

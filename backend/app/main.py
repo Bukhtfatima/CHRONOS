@@ -9,7 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.router import API_PREFIX, api_router
 from backend.config import Settings, get_settings
+from backend.core.errors import CatchAllErrorsMiddleware, install_error_handlers
 from backend.core.headers import SecurityHeadersMiddleware
+from backend.core.rate_limit import limiter
+from backend.core.session_refresh import SessionRefreshMiddleware
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -27,7 +30,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=f"{API_PREFIX}/openapi.json" if docs_enabled else None,
     )
 
-    # Order matters: the last middleware added runs first.
+    app.state.settings = settings
+    app.state.limiter = limiter
+    install_error_handlers(app)
+
+    # Order matters: the last middleware added runs first (outermost). From inside out:
+    # unexpected errors -> clean 500, sliding session cookie, security headers, CORS.
+    app.add_middleware(CatchAllErrorsMiddleware)
+    app.add_middleware(SessionRefreshMiddleware, settings=settings)
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production, docs_path=docs_url)
     app.add_middleware(
         CORSMiddleware,
