@@ -33,6 +33,11 @@ class Settings(BaseSettings):
     # Login attempts per IP address (project security rule: 5 per minute).
     login_rate_limit: str = "5/minute"
 
+    # Timetable generation (NFR-02: within 60 seconds). CP-SAT stops after this many seconds
+    # and returns the best timetable found so far.
+    scheduler_time_limit_seconds: float = Field(default=30.0, gt=0, le=55)
+    scheduler_workers: int | None = Field(default=None, ge=1, le=32)
+
     # Cookie names. The frontend reads csrf_token (not httpOnly) and sends it as X-CSRF-Token.
     session_cookie_name: str = "chronos_session"
     csrf_cookie_name: str = "csrf_token"

@@ -156,7 +156,14 @@ def teacher(db: Session, department):  # type: ignore[no-untyped-def]
 def api(app: FastAPI):  # type: ignore[no-untyped-def]
     """api(user) -> a client signed in as that user (CSRF header added automatically)."""
 
+    clients: dict[int, Api] = {}
+
     def signed_in(user) -> Api:  # type: ignore[no-untyped-def]
-        return Api.login(TestClient(app, base_url="http://testserver"), user.email)
+        # One sign-in per user and test (the login rate limit is 5 per minute).
+        if user.user_id not in clients:
+            clients[user.user_id] = Api.login(
+                TestClient(app, base_url="http://testserver"), user.email
+            )
+        return clients[user.user_id]
 
     return signed_in

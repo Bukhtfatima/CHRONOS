@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from backend.app.routers import academic, auth, availability, health, imports, users
+from backend.app.routers import academic, auth, availability, health, imports, timetables, users
 
 API_PREFIX = "/api"
 
@@ -15,3 +15,4 @@ for academic_router in academic.routers:
     api_router.include_router(academic_router)
 api_router.include_router(availability.router)
 api_router.include_router(imports.router)
+api_router.include_router(timetables.router)
