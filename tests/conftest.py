@@ -80,8 +80,25 @@ def settings() -> Settings:
 
 
 @pytest.fixture
-def app(db: Session, settings: Settings) -> Iterator[FastAPI]:
-    application = create_app(settings.model_copy(update={"env": "development"}))
+def auth_settings(settings: Settings) -> Settings:
+    # http://testserver: cookies must not require HTTPS; no refresh unless a test asks for it.
+    return settings.model_copy(
+        update={"env": "development", "cookie_secure": False, "token_refresh_after_seconds": 600}
+    )
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_limits() -> Iterator[None]:
+    from backend.core.rate_limit import limiter
+
+    limiter.reset()
+    yield
+    limiter.reset()
+
+
+@pytest.fixture
+def app(db: Session, auth_settings: Settings) -> Iterator[FastAPI]:
+    application = create_app(auth_settings)
     application.dependency_overrides[get_db] = lambda: db
     yield application
     application.dependency_overrides.clear()
@@ -91,3 +108,55 @@ def app(db: Session, settings: Settings) -> Iterator[FastAPI]:
 def client(app: FastAPI) -> Iterator[TestClient]:
     with TestClient(app, base_url="http://testserver") as test_client:
         yield test_client
+
+
+# ---------------------------------------------------------------- accounts and signed-in clients
+
+from tests.helpers import Api, make_department, make_teacher, make_user  # noqa: E402
+
+
+@pytest.fixture
+def department(db: Session):  # type: ignore[no-untyped-def]
+    return make_department(db, "Software Engineering")
+
+
+@pytest.fixture
+def other_department(db: Session):  # type: ignore[no-untyped-def]
+    return make_department(db, "Computer Science")
+
+
+@pytest.fixture
+def admin(db: Session):  # type: ignore[no-untyped-def]
+    from backend.app.models import Role
+
+    return make_user(db, "admin@usindh.edu.pk", Role.ADMINISTRATOR, name="Admin Office")
+
+
+@pytest.fixture
+def hod(db: Session, department):  # type: ignore[no-untyped-def]
+    from backend.app.models import Role
+
+    return make_user(
+        db,
+        "hod@usindh.edu.pk",
+        Role.DEPARTMENT_HEAD,
+        department.department_id,
+        name="Dr. Farhan Shaikh",
+    )
+
+
+@pytest.fixture
+def teacher(db: Session, department):  # type: ignore[no-untyped-def]
+    return make_teacher(
+        db, "T-001", "rabia@usindh.edu.pk", department.department_id, "Dr. Rabia Abro"
+    )
+
+
+@pytest.fixture
+def api(app: FastAPI):  # type: ignore[no-untyped-def]
+    """api(user) -> a client signed in as that user (CSRF header added automatically)."""
+
+    def signed_in(user) -> Api:  # type: ignore[no-untyped-def]
+        return Api.login(TestClient(app, base_url="http://testserver"), user.email)
+
+    return signed_in

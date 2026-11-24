@@ -46,13 +46,17 @@ class Teacher(Base):
 
     user: Mapped[User] = relationship(back_populates="teacher", lazy="joined")
     department: Mapped[Department] = relationship(back_populates="teachers")
-    courses: Mapped[list[Course]] = relationship(back_populates="teacher")
+    courses: Mapped[list[Course]] = relationship(back_populates="teacher", passive_deletes="all")
     availability: Mapped[list[TeacherAvailability]] = relationship(
         back_populates="teacher", cascade="all, delete-orphan", passive_deletes=True
     )
     # SRS 7.2: a teacher has many timetable entries and correction requests.
-    entries: Mapped[list[TimetableEntry]] = relationship(back_populates="teacher")
-    correction_requests: Mapped[list[CorrectionRequest]] = relationship(back_populates="teacher")
+    entries: Mapped[list[TimetableEntry]] = relationship(
+        back_populates="teacher", passive_deletes="all"
+    )
+    correction_requests: Mapped[list[CorrectionRequest]] = relationship(
+        back_populates="teacher", passive_deletes="all"
+    )
 
     @property
     def name(self) -> str:
@@ -137,7 +141,9 @@ class Classroom(Base):
     room_type: Mapped[RoomType] = mapped_column(pg_enum(RoomType, "room_type"))
 
     # SRS 7.2: one classroom is used by many timetable entries at different times.
-    entries: Mapped[list[TimetableEntry]] = relationship(back_populates="room")
+    entries: Mapped[list[TimetableEntry]] = relationship(
+        back_populates="room", passive_deletes="all"
+    )
 
 
 class TeacherAvailability(Base):

@@ -116,3 +116,24 @@ class ImportHistory(Base):
     )
 
     uploader: Mapped[User] = relationship(lazy="joined")
+
+
+class ImportBatch(Base):
+    """An uploaded workbook that passed the file checks and waits for "Import N valid rows".
+
+    Holds the parsed cell values (never the file itself) so the confirm step can validate them
+    again against the current database. Deleted after confirmation; expires after an hour.
+    """
+
+    __tablename__ = "import_batches"
+
+    batch_id: Mapped[int] = mapped_column(primary_key=True)
+    uploaded_by: Mapped[int] = mapped_column(
+        ForeignKey("users.user_id", ondelete="CASCADE"), index=True
+    )
+    file_name: Mapped[str] = mapped_column(String(255))
+    # {"Students": [{"row": 2, "values": {"student_id": "S-0001", ...}}, ...], ...}
+    rows: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
+    )

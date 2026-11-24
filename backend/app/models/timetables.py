@@ -114,7 +114,9 @@ class TimetableEntry(Base):
     teacher: Mapped[Teacher] = relationship(back_populates="entries", lazy="joined")
     room: Mapped[Classroom] = relationship(back_populates="entries", lazy="joined")
     # SRS 7.2: one entry has many change-history records.
-    history: Mapped[list[ChangeHistory]] = relationship(back_populates="entry")
+    history: Mapped[list[ChangeHistory]] = relationship(
+        back_populates="entry", passive_deletes="all"
+    )
     correction_requests: Mapped[list[CorrectionRequest]] = relationship(
         back_populates="entry", cascade="all, delete-orphan", passive_deletes=True
     )

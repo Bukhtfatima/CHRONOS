@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.api.router import API_PREFIX, api_router
 from backend.config import Settings, get_settings
+from backend.core.body_limit import BodySizeLimitMiddleware
 from backend.core.errors import CatchAllErrorsMiddleware, install_error_handlers
 from backend.core.headers import SecurityHeadersMiddleware
 from backend.core.rate_limit import limiter
@@ -35,9 +36,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
 
     # Order matters: the last middleware added runs first (outermost). From inside out:
-    # unexpected errors -> clean 500, sliding session cookie, security headers, CORS.
+    # unexpected errors -> clean 500, sliding session cookie, request size limit,
+    # security headers, CORS.
     app.add_middleware(CatchAllErrorsMiddleware)
     app.add_middleware(SessionRefreshMiddleware, settings=settings)
+    app.add_middleware(BodySizeLimitMiddleware)
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production, docs_path=docs_url)
     app.add_middleware(
         CORSMiddleware,

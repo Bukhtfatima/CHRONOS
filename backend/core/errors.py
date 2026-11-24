@@ -11,6 +11,7 @@ from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoin
 from starlette.responses import Response
 
 from backend.core.rate_limit import RateLimitExceeded, rate_limit_exceeded_handler
+from backend.services.errors import ServiceError
 
 logger = logging.getLogger("chronos.errors")
 
@@ -50,6 +51,13 @@ async def validation_exception_handler(request: Request, exc: Exception) -> JSON
     return JSONResponse(status_code=422, content={"detail": INVALID_REQUEST, "errors": errors})
 
 
+async def service_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Domain errors from services carry short, user-safe messages."""
+    if not isinstance(exc, ServiceError):  # pragma: no cover - registered for it
+        raise exc
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
+
 class CatchAllErrorsMiddleware(BaseHTTPMiddleware):
     """Turns unexpected exceptions into a generic 500 *inside* the middleware stack, so the
     response still gets the security and CORS headers."""
@@ -67,3 +75,4 @@ def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
     app.add_exception_handler(RequestValidationError, validation_exception_handler)
     app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
+    app.add_exception_handler(ServiceError, service_error_handler)

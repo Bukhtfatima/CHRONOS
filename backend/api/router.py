@@ -2,10 +2,16 @@
 
 from fastapi import APIRouter
 
-from backend.app.routers import auth, health
+from backend.app.routers import academic, auth, availability, health, imports, users
 
 API_PREFIX = "/api"
 
 api_router = APIRouter(prefix=API_PREFIX)
 api_router.include_router(health.router)
 api_router.include_router(auth.router)
+api_router.include_router(users.password_router)
+api_router.include_router(users.router)
+for academic_router in academic.routers:
+    api_router.include_router(academic_router)
+api_router.include_router(availability.router)
+api_router.include_router(imports.router)

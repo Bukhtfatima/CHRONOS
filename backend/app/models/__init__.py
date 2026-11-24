@@ -20,7 +20,12 @@ from backend.app.models.enums import (
     Weekday,
 )
 from backend.app.models.people import Department, User
-from backend.app.models.requests import ChangeHistory, CorrectionRequest, ImportHistory
+from backend.app.models.requests import (
+    ChangeHistory,
+    CorrectionRequest,
+    ImportBatch,
+    ImportHistory,
+)
 from backend.app.models.timetables import Approval, Timetable, TimetableEntry
 
 __all__ = [
@@ -34,6 +39,7 @@ __all__ = [
     "Course",
     "Department",
     "Enrollment",
+    "ImportBatch",
     "ImportHistory",
     "ImportStatus",
     "Role",

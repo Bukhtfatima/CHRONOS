@@ -24,10 +24,16 @@ class Department(Base):
     department_name: Mapped[str] = mapped_column(String(100), unique=True)
 
     # SRS 7.2: one department has many students, teachers and courses.
-    students: Mapped[list[Student]] = relationship(back_populates="department")
-    teachers: Mapped[list[Teacher]] = relationship(back_populates="department")
-    courses: Mapped[list[Course]] = relationship(back_populates="department")
-    timetables: Mapped[list[Timetable]] = relationship(back_populates="department")
+    students: Mapped[list[Student]] = relationship(
+        back_populates="department", passive_deletes="all"
+    )
+    teachers: Mapped[list[Teacher]] = relationship(
+        back_populates="department", passive_deletes="all"
+    )
+    courses: Mapped[list[Course]] = relationship(back_populates="department", passive_deletes="all")
+    timetables: Mapped[list[Timetable]] = relationship(
+        back_populates="department", passive_deletes="all"
+    )
 
 
 class User(CreatedAtMixin, Base):
