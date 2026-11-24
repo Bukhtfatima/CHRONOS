@@ -1,0 +1,50 @@
+"""All SQLAlchemy models. Importing this package registers every table on Base.metadata."""
+
+from backend.app.models.academic import (
+    Classroom,
+    Course,
+    Enrollment,
+    Student,
+    Teacher,
+    TeacherAvailability,
+)
+from backend.app.models.enums import (
+    ApprovalDecision,
+    CorrectionChangeType,
+    CorrectionStatus,
+    ImportStatus,
+    Role,
+    RoomType,
+    TimetableStatus,
+    TimetableType,
+    Weekday,
+)
+from backend.app.models.people import Department, User
+from backend.app.models.requests import ChangeHistory, CorrectionRequest, ImportHistory
+from backend.app.models.timetables import Approval, Timetable, TimetableEntry
+
+__all__ = [
+    "Approval",
+    "ApprovalDecision",
+    "ChangeHistory",
+    "Classroom",
+    "CorrectionChangeType",
+    "CorrectionRequest",
+    "CorrectionStatus",
+    "Course",
+    "Department",
+    "Enrollment",
+    "ImportHistory",
+    "ImportStatus",
+    "Role",
+    "RoomType",
+    "Student",
+    "Teacher",
+    "TeacherAvailability",
+    "Timetable",
+    "TimetableEntry",
+    "TimetableStatus",
+    "TimetableType",
+    "User",
+    "Weekday",
+]

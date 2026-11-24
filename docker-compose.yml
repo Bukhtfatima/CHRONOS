@@ -1,0 +1,30 @@
+# PostgreSQL 16 for CHRONOS (development).
+# Settings come from backend/.env (git-ignored):
+#   docker compose --env-file backend/.env up -d
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: chronos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:-chronos}
+      # Store and compare passwords with SCRAM (the PostgreSQL default since 14).
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      # Reachable only from this computer, never from the network.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - chronos_pgdata:/var/lib/postgresql/data
+      # Runs once, on the first start: creates the chronos_test database for pytest.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chronos_pgdata:
+    name: chronos_pgdata
