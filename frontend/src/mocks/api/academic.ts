@@ -12,7 +12,14 @@ import {
 } from '../mockServer';
 
 type CollectionName =
-  'students' | 'teachers' | 'courses' | 'departments' | 'rooms' | 'enrollments' | 'availability';
+  | 'students'
+  | 'teachers'
+  | 'courses'
+  | 'departments'
+  | 'rooms'
+  | 'sessions'
+  | 'enrollments'
+  | 'availability';
 
 interface CrudConfig {
   path: string;
@@ -158,6 +165,13 @@ export const academicHandlers = [
     idField: 'room_id',
     generatedId: false,
     searchFields: ['room_id', 'room_name'],
+  }),
+  ...crud({
+    path: '/sessions',
+    collection: 'sessions',
+    idField: 'session_id',
+    generatedId: true,
+    searchFields: ['name'],
   }),
   ...crud({
     path: '/enrollments',

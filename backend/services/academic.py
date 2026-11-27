@@ -5,12 +5,14 @@ Writes are for administrators (checked in the routers with require_role).
 """
 
 from collections.abc import Sequence
+from datetime import date
 from typing import Any
 
 from sqlalchemy import Select, delete, or_, select
 from sqlalchemy.orm import Session
 
 from backend.app.models import (
+    AcademicSession,
     Classroom,
     Course,
     Department,
@@ -23,7 +25,13 @@ from backend.app.models import (
 from backend.app.schemas import academic as schemas
 from backend.app.schemas.common import PageParams
 from backend.core.passwords import hash_password
-from backend.services.errors import ConflictError, ForbiddenError, NotFoundError, saving
+from backend.services.errors import (
+    ConflictError,
+    ForbiddenError,
+    InvalidDataError,
+    NotFoundError,
+    saving,
+)
 from backend.services.pagination import like, paginate
 
 # An account created without a password cannot sign in until an administrator sets one.
@@ -304,6 +312,70 @@ def delete_room(db: Session, room_id: str) -> None:
     room = get_room(db, room_id)
     with saving(db, deleting=True):
         db.delete(room)
+
+
+# ---------------------------------------------------------------- academic sessions (FR-09)
+
+SESSION_DUPLICATE = "A session with this name already exists, or it overlaps another session."
+
+
+def list_sessions(db: Session, params: PageParams) -> tuple[Sequence[AcademicSession], int]:
+    """Newest first."""
+    stmt = select(AcademicSession).order_by(AcademicSession.start_date.desc())
+    if params.search:
+        stmt = stmt.where(AcademicSession.name.ilike(like(params.search)))
+    return paginate(db, stmt, params)
+
+
+def get_session(db: Session, session_id: int) -> AcademicSession:
+    return _get(db, AcademicSession, session_id, "session")
+
+
+def _check_no_overlap(db: Session, start: date, end: date, own_id: int | None = None) -> None:
+    """A clear message for the common case; the exclusion constraint still guards races."""
+    stmt = select(AcademicSession).where(
+        AcademicSession.start_date <= end, AcademicSession.end_date >= start
+    )
+    if own_id is not None:
+        stmt = stmt.where(AcademicSession.session_id != own_id)
+    other = db.scalars(stmt.limit(1)).first()
+    if other is not None:
+        raise ConflictError(
+            f"These dates overlap {other.name} "
+            f"({other.start_date:%d %b %Y} to {other.end_date:%d %b %Y})."
+        )
+
+
+def create_session(db: Session, body: schemas.AcademicSessionCreate) -> AcademicSession:
+    _check_no_overlap(db, body.start_date, body.end_date)
+    record = AcademicSession(**body.model_dump())
+    with saving(db, duplicate=SESSION_DUPLICATE):
+        db.add(record)
+    return record
+
+
+def update_session(
+    db: Session, session_id: int, body: schemas.AcademicSessionUpdate
+) -> AcademicSession:
+    record = get_session(db, session_id)
+    changes = body.model_dump(exclude_unset=True, exclude_none=True)
+    start = changes.get("start_date", record.start_date)
+    end = changes.get("end_date", record.end_date)
+    if end <= start:
+        raise InvalidDataError(schemas.SESSION_DATES_MESSAGE)
+    if (end - start).days > schemas.MAX_SESSION_DAYS:
+        raise InvalidDataError(schemas.SESSION_LENGTH_MESSAGE)
+    _check_no_overlap(db, start, end, own_id=session_id)
+    with saving(db, duplicate=SESSION_DUPLICATE):
+        _apply(record, changes)
+    return record
+
+
+def delete_session(db: Session, session_id: int) -> None:
+    """Timetables keep their own dates, so deleting a session never changes a timetable."""
+    record = get_session(db, session_id)
+    with saving(db, deleting=True):
+        db.delete(record)
 
 
 # ---------------------------------------------------------------- enrollments

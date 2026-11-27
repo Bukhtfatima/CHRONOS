@@ -34,6 +34,7 @@ describe('parseTab', () => {
       'Courses',
       'Enrollments',
       'Departments',
+      'Sessions',
       'Rooms',
       'Availability',
     ]);

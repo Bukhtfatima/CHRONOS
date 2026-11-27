@@ -9,6 +9,7 @@
  *   rabia.abro@usindh.edu.pk – Dr. Rabia Abro, Teacher
  */
 import type {
+  AcademicSession,
   Approval,
   Availability,
   ChangeHistory,
@@ -116,6 +117,11 @@ const courses: Course[] = Object.entries(COURSE_INFO).map(([code, [id, title, te
   weekly_sessions: 3,
   requires_lab: code === 'SE-361',
 }));
+
+const sessions: AcademicSession[] = [
+  { session_id: 1, name: 'Fall 2026', start_date: '2026-09-01', end_date: '2027-01-15' },
+  { session_id: 2, name: 'Spring 2027', start_date: '2027-02-01', end_date: '2027-06-15' },
+];
 
 const rooms: Classroom[] = [
   { room_id: 'R-112', room_name: 'Room 112', capacity: 120, room_type: 'LECTURE' },
@@ -628,6 +634,7 @@ const SEED = {
   teachers,
   courses,
   rooms,
+  sessions,
   students,
   enrollments,
   availability,

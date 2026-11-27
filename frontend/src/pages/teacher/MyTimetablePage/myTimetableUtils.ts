@@ -21,14 +21,22 @@ const mondayIndex = (d: Date) => (d.getDay() + 6) % 7;
 export { termLabel };
 
 /** "Software Engineering · Semester 6 · Fall 2026" (unknown parts are left out). */
+/** "Semester 6", "Semesters 4 and 6", "Semesters 2, 4 and 6". */
+export function semesterLabel(semesters: readonly number[]): string {
+  if (semesters.length <= 1) return `Semester ${semesters[0] ?? ''}`.trim();
+  const head = semesters.slice(0, -1).join(', ');
+  return `Semesters ${head} and ${semesters[semesters.length - 1]}`;
+}
+
 export function pageSubtitle(
   timetable: Timetable | undefined,
   departmentName: string | undefined,
+  semesters: readonly number[] = timetable ? [timetable.semester] : [],
 ): string | undefined {
   if (!timetable) return undefined;
   return [
     departmentName,
-    `Semester ${timetable.semester}`,
+    semesterLabel(semesters.length > 0 ? semesters : [timetable.semester]),
     timetable.start_date ? termLabel(timetable.start_date) : undefined,
   ]
     .filter((p): p is string => Boolean(p))
@@ -90,8 +98,9 @@ export function courseAndRoom(entry: TimetableEntry): string {
 }
 
 /** "All in Semester 6" (or "None in Semester 6" when the teacher has no classes). */
-export function classesSub(count: number, semester: number): string {
-  return `${count === 0 ? 'None' : 'All'} in Semester ${semester}`;
+export function classesSub(count: number, semesters: number | readonly number[]): string {
+  const list = typeof semesters === 'number' ? [semesters] : semesters;
+  return `${count === 0 ? 'None' : 'All'} in ${semesterLabel(list)}`;
 }
 
 const time = (value: string) => {

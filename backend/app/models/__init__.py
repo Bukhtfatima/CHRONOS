@@ -1,6 +1,7 @@
 """All SQLAlchemy models. Importing this package registers every table on Base.metadata."""
 
 from backend.app.models.academic import (
+    AcademicSession,
     Classroom,
     Course,
     Enrollment,
@@ -29,6 +30,7 @@ from backend.app.models.requests import (
 from backend.app.models.timetables import Approval, Timetable, TimetableEntry
 
 __all__ = [
+    "AcademicSession",
     "Approval",
     "ApprovalDecision",
     "ChangeHistory",

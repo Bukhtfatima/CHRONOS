@@ -378,4 +378,9 @@ def my_timetable(
         entries = [e for e in entries_of(db, timetable) if e.teacher_id == own]
         if entries:
             result.append((timetable, entries))
+    if not result and latest:
+        # Published, but none of the teacher's classes: return the newest timetable with no
+        # entries, so the page can say "no classes" instead of "nothing published yet".
+        newest = max(latest.values(), key=lambda t: t.published_at or t.created_at)
+        result.append((newest, []))
     return result

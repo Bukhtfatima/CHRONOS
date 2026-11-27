@@ -30,6 +30,7 @@ export const queryKeys = {
     lists: ['timetables', 'list'] as const,
     list: (params?: TimetableListParams) => ['timetables', 'list', params ?? {}] as const,
     detail: (id: Id) => ['timetables', 'detail', id] as const,
+    mine: (type: string) => ['timetables', 'mine', type] as const,
     conflictsAll: ['timetables', 'conflicts'] as const,
     conflicts: (id: Id) => ['timetables', 'conflicts', id] as const,
   },

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/Button/Button';
@@ -11,9 +11,10 @@ import {
 } from '@/components/SegmentedControl/SegmentedControl';
 import { Select, type SelectOption } from '@/components/Select/Select';
 import { StatCard } from '@/components/StatCard/StatCard';
-import { useResourceList } from '@/hooks/useAcademicData';
+import { useResourceList, useSessions } from '@/hooks/useAcademicData';
 import { useTimetables } from '@/hooks/useTimetables';
 import type { Department, TimetableType } from '@/types';
+import { formatDate } from '@/utils/date';
 import { TIMETABLE_TYPE_LABELS } from '@/utils/labels';
 import {
   DEFAULT_EXAM_DURATION,
@@ -62,6 +63,9 @@ export interface SettingsFormProps {
   isGenerating: boolean;
   onGenerate: (request: GenerateRequest) => void;
 }
+
+/** All sessions fit on one page (a department has a few per year). */
+const SESSION_LIST_PARAMS = { page: 1, page_size: 100 } as const;
 
 /** Number shown in a data-count tile: "–" until the total is known. */
 function countValue(query: { data?: { total: number } }) {
@@ -126,6 +130,29 @@ export function SettingsForm({
   }, [defaults.start_date, defaults.end_date, setValue]);
   const markDatesEdited = () => {
     datesEdited.current = true;
+    setSessionId('');
+  };
+
+  // Academic sessions (FR-09): choosing one fills in its dates, which stay editable.
+  const sessions = useSessions(SESSION_LIST_PARAMS);
+  const [sessionId, setSessionId] = useState('');
+  const sessionOptions = useMemo<SelectOption[]>(
+    () => [
+      { value: '', label: 'Custom dates' },
+      ...(sessions.data?.items ?? []).map((s) => ({
+        value: String(s.session_id),
+        label: `${s.name} (${formatDate(s.start_date)} – ${formatDate(s.end_date)})`,
+      })),
+    ],
+    [sessions.data],
+  );
+  const chooseSession = (value: string) => {
+    setSessionId(value);
+    const chosen = sessions.data?.items.find((s) => String(s.session_id) === value);
+    if (!chosen) return;
+    datesEdited.current = true;
+    setValue('start_date', chosen.start_date, { shouldValidate: true });
+    setValue('end_date', chosen.end_date, { shouldValidate: true });
   };
 
   const departmentFilter = { page: 1, page_size: 1, department_id: departmentId };
@@ -185,6 +212,20 @@ export function SettingsForm({
           )}
         </FormField>
       )}
+
+      <FormField
+        label="Academic session"
+        hint="Fills in the start and end dates. Sessions are managed in Academic Data."
+      >
+        {(field) => (
+          <Select
+            {...field}
+            options={sessionOptions}
+            value={sessionId}
+            onChange={(event) => chooseSession(event.target.value)}
+          />
+        )}
+      </FormField>
 
       <div className="gen-settings__dates">
         <FormField label="Start date" error={errors.start_date?.message}>

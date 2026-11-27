@@ -7,7 +7,7 @@ decide the requests of their department's teachers.
 from datetime import UTC, datetime
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from backend.app.models import (
     CorrectionRequest,
@@ -82,6 +82,12 @@ def list_requests(
         select(CorrectionRequest)
         .join(CorrectionRequest.teacher)
         .join(CorrectionRequest.entry)
+        # request_out reads the teacher's name and the entry's course: load them per page,
+        # not per row (no N+1).
+        .options(
+            selectinload(CorrectionRequest.teacher).joinedload(Teacher.user),
+            selectinload(CorrectionRequest.entry),
+        )
         .order_by(CorrectionRequest.created_at.desc(), CorrectionRequest.request_id.desc())
     )
     if user.role is Role.TEACHER:

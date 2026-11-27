@@ -1,6 +1,7 @@
 """Academic data schemas. Output shapes match frontend/src/types exactly; request bodies match
 the Academic Data forms (frontend/src/pages/admin/AcademicDataPage/tabs.ts)."""
 
+import datetime as dt
 from itertools import pairwise
 from typing import Annotated
 
@@ -228,4 +229,50 @@ class ReplaceAvailabilityRequest(StrictModel):
             for earlier, later in pairwise(slots):
                 if later.start_time < earlier.end_time:
                     raise ValueError("Availability periods on the same day must not overlap.")
+        return self
+
+
+# ---------------------------------------------------------------- academic sessions (FR-09)
+
+SessionDate = Annotated[dt.date, Field(strict=False)]  # ISO "2026-09-01" from JSON
+MAX_SESSION_DAYS = 366
+SESSION_DATES_MESSAGE = "The end date must be after the start date."
+SESSION_LENGTH_MESSAGE = "A session can be at most one year long."
+
+
+def _check_session_dates(start: dt.date | None, end: dt.date | None) -> None:
+    if start is None or end is None:
+        return
+    if end <= start:
+        raise ValueError(SESSION_DATES_MESSAGE)
+    if (end - start).days > MAX_SESSION_DAYS:
+        raise ValueError(SESSION_LENGTH_MESSAGE)
+
+
+class AcademicSessionOut(ApiModel):
+    session_id: int
+    name: str
+    start_date: dt.date
+    end_date: dt.date
+
+
+class AcademicSessionCreate(StrictModel):
+    name: Text(50, 2)
+    start_date: SessionDate
+    end_date: SessionDate
+
+    @model_validator(mode="after")
+    def _dates(self) -> "AcademicSessionCreate":
+        _check_session_dates(self.start_date, self.end_date)
+        return self
+
+
+class AcademicSessionUpdate(StrictModel):
+    name: Text(50, 2) | None = None
+    start_date: SessionDate | None = None
+    end_date: SessionDate | None = None
+
+    @model_validator(mode="after")
+    def _dates(self) -> "AcademicSessionUpdate":
+        _check_session_dates(self.start_date, self.end_date)
         return self

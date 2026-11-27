@@ -9,6 +9,7 @@ import type {
 } from '@/hooks/useAcademicData';
 import { ROOM_TYPES, WEEKDAYS } from '@/types';
 import { WEEKDAY_LABELS } from '@/utils/labels';
+import { formatDate, toIsoDate } from '@/utils/date';
 import { formatTimeRange } from '@/utils/time';
 import { ROOM_TYPE_LABELS, type LookupName, type Lookups, type TabId } from './academicUtils';
 import {
@@ -21,6 +22,7 @@ import {
   departmentSchema,
   enrollmentSchema,
   roomFormSchema,
+  sessionSchema,
   studentFormSchema,
   teacherSchema,
   type AvailabilityFormValues,
@@ -29,6 +31,7 @@ import {
   type EnrollmentFormValues,
   type FormMode,
   type RoomFormValues,
+  type SessionFormValues,
   type StudentFormValues,
   type TeacherFormValues,
 } from './schemas';
@@ -80,7 +83,7 @@ interface BaseFieldDef<V extends FieldValues> {
 
 export interface TextFieldDef<V extends FieldValues> extends BaseFieldDef<V> {
   kind: 'text';
-  type?: 'text' | 'email' | 'password';
+  type?: 'text' | 'email' | 'password' | 'date';
   inputMode?: 'numeric' | 'text';
   placeholder?: string;
   maxLength?: number;
@@ -664,12 +667,70 @@ export const AVAILABILITY_TAB: TabConfig<'availability', AvailabilityFormValues>
 };
 
 /** The tab strip, in design order. */
+/* ---- Academic sessions (FR-09) ---- */
+
+/** "Current", "Upcoming" or "Past", compared with today's date. */
+export function sessionStatus(
+  row: { start_date: string; end_date: string },
+  today: string,
+): string {
+  if (today < row.start_date) return 'Upcoming';
+  if (today > row.end_date) return 'Past';
+  return 'Current';
+}
+
+/** Today in the user's own time zone (not UTC), as YYYY-MM-DD. */
+const todayIso = () => toIsoDate(new Date());
+
+export const SESSIONS_TAB: TabConfig<'sessions', SessionFormValues> = {
+  id: 'sessions',
+  label: 'Sessions',
+  singular: 'session',
+  plural: 'sessions',
+  searchPlaceholder: 'Search by name',
+  hasDepartment: false,
+  lookups: [],
+  getId: (row) => row.session_id,
+  recordLabel: (row) => row.name,
+  columns: [
+    { key: 'name', header: 'Session', value: (r) => r.name, nowrap: true },
+    { key: 'start_date', header: 'Starts', value: (r) => formatDate(r.start_date), nowrap: true },
+    { key: 'end_date', header: 'Ends', value: (r) => formatDate(r.end_date), nowrap: true },
+    { key: 'status', header: 'Status', value: (r) => sessionStatus(r, todayIso()), nowrap: true },
+  ],
+  fields: [
+    {
+      kind: 'text',
+      name: 'name',
+      label: 'Session Name',
+      placeholder: 'Fall 2026',
+      maxLength: 50,
+      hint: 'Shown when generating timetables, e.g. Fall 2026 or Spring 2027.',
+    },
+    { kind: 'text', name: 'start_date', label: 'Start Date', type: 'date' },
+    {
+      kind: 'text',
+      name: 'end_date',
+      label: 'End Date',
+      type: 'date',
+      hint: 'Sessions cannot overlap and last at most one year.',
+    },
+  ],
+  schema: () => sessionSchema,
+  duplicateMessage: DUPLICATE_MESSAGES.sessions,
+  emptyValues: () => ({ name: '', start_date: '', end_date: '' }),
+  toFormValues: (row) => ({ name: row.name, start_date: row.start_date, end_date: row.end_date }),
+  toCreateBody: (v) => ({ name: v.name, start_date: v.start_date, end_date: v.end_date }),
+  toUpdateBody: (v) => ({ name: v.name, start_date: v.start_date, end_date: v.end_date }),
+};
+
 export const TABS: readonly TabMeta[] = [
   STUDENTS_TAB,
   TEACHERS_TAB,
   COURSES_TAB,
   ENROLLMENTS_TAB,
   DEPARTMENTS_TAB,
+  SESSIONS_TAB,
   ROOMS_TAB,
   AVAILABILITY_TAB,
 ];

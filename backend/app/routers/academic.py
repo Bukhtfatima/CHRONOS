@@ -180,6 +180,42 @@ def delete_room(db: DbSession, user: AdminUser, room_id: IdPath) -> Response:
     return _no_content()
 
 
+# ---------------------------------------------------------------- academic sessions (FR-09)
+
+sessions = APIRouter(prefix="/sessions", tags=["academic sessions"])
+
+
+@sessions.get("", response_model=Page[s.AcademicSessionOut])
+def list_sessions(db: DbSession, user: AnyStaff, params: Paging) -> Page[s.AcademicSessionOut]:
+    """Every role reads sessions (the Generate page offers them); only Administrators edit."""
+    return to_page(s.AcademicSessionOut, *service.list_sessions(db, params), params)
+
+
+@sessions.get("/{session_id}", response_model=s.AcademicSessionOut)
+def get_session(db: DbSession, user: AnyStaff, session_id: IntId) -> s.AcademicSessionOut:
+    return s.AcademicSessionOut.model_validate(service.get_session(db, session_id))
+
+
+@sessions.post("", response_model=s.AcademicSessionOut, status_code=status.HTTP_201_CREATED)
+def create_session(
+    db: DbSession, user: AdminUser, body: s.AcademicSessionCreate
+) -> s.AcademicSessionOut:
+    return s.AcademicSessionOut.model_validate(service.create_session(db, body))
+
+
+@sessions.patch("/{session_id}", response_model=s.AcademicSessionOut)
+def update_session(
+    db: DbSession, user: AdminUser, session_id: IntId, body: s.AcademicSessionUpdate
+) -> s.AcademicSessionOut:
+    return s.AcademicSessionOut.model_validate(service.update_session(db, session_id, body))
+
+
+@sessions.delete("/{session_id}", status_code=NO_CONTENT)
+def delete_session(db: DbSession, user: AdminUser, session_id: IntId) -> Response:
+    service.delete_session(db, session_id)
+    return _no_content()
+
+
 # ---------------------------------------------------------------- enrollments
 
 enrollments = APIRouter(prefix="/enrollments", tags=["enrollments"])
@@ -223,4 +259,4 @@ def delete_enrollment(db: DbSession, user: AdminUser, enrollment_id: IntId) -> R
     return _no_content()
 
 
-routers = [departments, students, teachers, courses, rooms, enrollments]
+routers = [departments, students, teachers, courses, rooms, sessions, enrollments]

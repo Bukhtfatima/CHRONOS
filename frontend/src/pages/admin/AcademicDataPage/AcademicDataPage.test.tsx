@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HttpResponse, delay, http } from 'msw';
@@ -64,7 +64,7 @@ function SearchProbe() {
 }
 
 describe('AcademicDataPage – overview', () => {
-  it('shows the last-import banner and the seven tabs with their counts', async () => {
+  it('shows the last-import banner and the eight tabs with their counts', async () => {
     await openStudents();
     expect(
       screen.getByText('Everything CHRONOS needs to build a valid timetable.'),
@@ -90,6 +90,7 @@ describe('AcademicDataPage – overview', () => {
       `Courses 6`,
       `Enrollments 720`,
       `Departments 3`,
+      `Sessions 2`,
       `Rooms 6`,
       `Availability ${availability}`,
     ];
@@ -774,5 +775,30 @@ describe('AcademicDataPage – review fixes', () => {
     expect(tab(/Students/)).toHaveAttribute('aria-selected', 'true');
     await user.keyboard('{ArrowRight}');
     expect(tab(/Teachers/)).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
+describe('AcademicDataPage – academic sessions (FR-09)', () => {
+  it('lists the sessions and adds a new one with dates', async () => {
+    const user = await openPage('?tab=sessions');
+    const table = await screen.findByRole('table');
+    expect(await within(table).findByText('Fall 2026')).toBeInTheDocument();
+    expect(within(table).getByText('01 Sep 2026')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Add record' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Add session' });
+    const field = (label: string) => within(dialog).getByLabelText(label);
+    await user.type(field('Session Name'), 'Fall 2027');
+    fireEvent.change(field('Start Date'), { target: { value: '2027-09-01' } });
+    fireEvent.change(field('End Date'), { target: { value: '2027-08-01' } });
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    expect(
+      await within(dialog).findByText('The end date must be after the start date.'),
+    ).toBeInTheDocument();
+
+    fireEvent.change(field('End Date'), { target: { value: '2028-01-15' } });
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('Session added')).toBeInTheDocument();
+    expect(getDb().sessions.map((s) => s.name)).toContain('Fall 2027');
   });
 });

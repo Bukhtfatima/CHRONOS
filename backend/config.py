@@ -30,6 +30,18 @@ class Settings(BaseSettings):
     access_token_minutes: int = Field(default=15, ge=1, le=60)
     # A token older than this is re-issued on the next request (sliding session).
     token_refresh_after_seconds: int = Field(default=60, ge=0)
+    # Database connections per server process. Requests beyond this wait in line
+    # (ConcurrencyLimitMiddleware) instead of blocking worker threads (NFR-04). The pool keeps
+    # its connections open; overflow connections are closed after every use, which under
+    # sustained load means constant reconnecting (measured: connection timeouts), so the
+    # default has none. Keep (workers x total) below PostgreSQL's max_connections (100).
+    db_pool_size: int = Field(default=20, ge=1, le=100)
+    db_max_overflow: int = Field(default=0, ge=0, le=100)
+
+    @property
+    def db_max_connections(self) -> int:
+        return self.db_pool_size + self.db_max_overflow
+
     # Login attempts per IP address (project security rule: 5 per minute).
     login_rate_limit: str = "5/minute"
 

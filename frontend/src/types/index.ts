@@ -13,3 +13,4 @@ export * from './approval';
 export * from './correctionRequest';
 export * from './changeHistory';
 export * from './importHistory';
+export * from './academicSession';

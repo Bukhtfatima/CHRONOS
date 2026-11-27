@@ -12,6 +12,7 @@ export const TAB_IDS = [
   'courses',
   'enrollments',
   'departments',
+  'sessions',
   'rooms',
   'availability',
 ] as const satisfies readonly ResourceName[];

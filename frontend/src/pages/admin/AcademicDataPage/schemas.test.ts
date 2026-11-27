@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
 import {
+  sessionSchema,
+  SESSION_DATES_MESSAGE,
+  SESSION_LENGTH_MESSAGE,
   CAPACITY_NUMBER_MESSAGE,
   CAPACITY_RANGE_MESSAGE,
   END_TIME_AFTER_START_MESSAGE,
@@ -274,5 +277,32 @@ describe('edit-mode schemas', () => {
     };
     expect(teacherSchema('edit').safeParse(teacher).success).toBe(true);
     expect(teacherSchema('create').safeParse(teacher).success).toBe(false);
+  });
+});
+
+describe('sessionSchema (FR-09)', () => {
+  const fall = { name: 'Fall 2026', start_date: '2026-09-01', end_date: '2027-01-15' };
+
+  it('accepts a normal term', () => {
+    expect(errorsOf(sessionSchema, fall)).toEqual({});
+  });
+
+  it('needs a name and both dates', () => {
+    const errors = errorsOf(sessionSchema, { name: '', start_date: '', end_date: '' });
+    expect(errors.name).toBe('Enter the session name, e.g. Fall 2026.');
+    expect(errors.start_date).toBe('Enter the start date.');
+    expect(errors.end_date).toBe('Enter the end date.');
+  });
+
+  it('needs the end after the start and at most one year', () => {
+    expect(errorsOf(sessionSchema, { ...fall, end_date: '2026-09-01' }).end_date).toBe(
+      SESSION_DATES_MESSAGE,
+    );
+    expect(errorsOf(sessionSchema, { ...fall, end_date: '2027-12-31' }).end_date).toBe(
+      SESSION_LENGTH_MESSAGE,
+    );
+    expect(errorsOf(sessionSchema, { ...fall, start_date: '2026-13-40' }).start_date).toBe(
+      'Enter a valid date.',
+    );
   });
 });

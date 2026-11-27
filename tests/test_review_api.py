@@ -476,3 +476,21 @@ def test_public_is_rate_limited(public: TestClient, world: World) -> None:
     for _ in range(60):
         assert public.get("/api/public/timetables").status_code == 200
     assert public.get("/api/public/timetables").status_code == 429
+
+
+def test_my_timetable_without_own_classes_returns_the_newest_published(  # type: ignore[no-untyped-def]
+    api, db: Session, world: World
+) -> None:
+    """A teacher with no classes still learns that a timetable is published (empty list)."""
+    from tests.helpers import make_teacher
+
+    newcomer = make_teacher(
+        db, "T-050", "newcomer@usindh.edu.pk", world.department.department_id, "Mr. New"
+    )
+    db.commit()
+    make_timetable(db, world, TimetableStatus.PUBLISHED, version=1, semester=4)
+    latest, _, _ = make_timetable(db, world, TimetableStatus.PUBLISHED, version=1, semester=6)
+    body = api(newcomer).get("/api/timetables/mine").json()
+    assert [(t["timetable"]["timetable_id"], t["entries"]) for t in body] == [
+        (latest.timetable_id, [])
+    ]

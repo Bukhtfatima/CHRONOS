@@ -16,6 +16,7 @@ import {
   DEPARTMENTS_TAB,
   ENROLLMENTS_TAB,
   ROOMS_TAB,
+  SESSIONS_TAB,
   STUDENTS_TAB,
   TEACHERS_TAB,
 } from './tabs';
@@ -115,6 +116,8 @@ function TabContent({ tab, ...props }: TabContentProps): ReactNode {
       return <ResourcePanel config={ENROLLMENTS_TAB} {...props} />;
     case 'departments':
       return <ResourcePanel config={DEPARTMENTS_TAB} {...props} />;
+    case 'sessions':
+      return <ResourcePanel config={SESSIONS_TAB} {...props} />;
     case 'rooms':
       return <ResourcePanel config={ROOMS_TAB} {...props} />;
     case 'availability':

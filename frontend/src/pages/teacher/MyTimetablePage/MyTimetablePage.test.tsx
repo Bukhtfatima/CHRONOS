@@ -142,7 +142,7 @@ describe('MyTimetablePage', () => {
   });
 
   it('shows an empty state when no timetable is published', async () => {
-    server.use(http.get(apiUrl('/timetables'), () => HttpResponse.json([])));
+    server.use(http.get(apiUrl('/timetables/mine'), () => HttpResponse.json([])));
     await renderPage();
     expect(await screen.findByText('No timetable has been published yet.')).toBeInTheDocument();
     expect(screen.queryByText(/Latest published version/)).not.toBeInTheDocument();
@@ -152,7 +152,9 @@ describe('MyTimetablePage', () => {
 
   it('shows an error with a retry when the timetable cannot be loaded', async () => {
     server.use(
-      http.get(apiUrl('/timetables'), () => HttpResponse.json({ detail: 'boom' }, { status: 500 })),
+      http.get(apiUrl('/timetables/mine'), () =>
+        HttpResponse.json({ detail: 'boom' }, { status: 500 }),
+      ),
     );
     await renderPage();
     expect(await screen.findByText('Your timetable could not be loaded.')).toBeInTheDocument();
@@ -167,8 +169,7 @@ describe('MyTimetablePage', () => {
     const { queryClient } = await renderPage();
     await classesList();
     server.use(
-      http.get(apiUrl('/timetables'), () => HttpResponse.json({ detail: 'boom' }, { status: 500 })),
-      http.get(apiUrl('/timetables/:id'), () =>
+      http.get(apiUrl('/timetables/mine'), () =>
         HttpResponse.json({ detail: 'boom' }, { status: 500 }),
       ),
     );
@@ -176,9 +177,9 @@ describe('MyTimetablePage', () => {
       await queryClient.refetchQueries({ queryKey: ['timetables'] });
     });
 
-    // The reload really failed: both queries are in the error state but keep their data.
+    // The reload really failed: the query is in the error state but keeps its data.
     const queries = queryClient.getQueryCache().findAll({ queryKey: ['timetables'] });
-    expect(queries.filter((q) => q.state.status === 'error' && q.state.data)).toHaveLength(2);
+    expect(queries.filter((q) => q.state.status === 'error' && q.state.data)).toHaveLength(1);
     expect(screen.queryByText('Your timetable could not be loaded.')).not.toBeInTheDocument();
     expect(screen.getByText('Latest published version: v3.')).toBeInTheDocument();
     expect(
@@ -211,22 +212,55 @@ describe('MyTimetablePage', () => {
     await waitFor(() => expect(within(stat('Open requests')).getByText('0')).toBeInTheDocument());
   });
 
+  it('shows the classes of every semester the teacher teaches in (FR-53)', async () => {
+    // A second published timetable (Semester 4) with one more class of T-001.
+    const db = getDb();
+    const current = db.timetables.find((t) => t.status === 'PUBLISHED' && t.semester === 6);
+    const ownEntry = db.entries.find(
+      (e) => e.timetable_id === current?.timetable_id && e.teacher_id === 'T-001',
+    );
+    if (!current || !ownEntry) throw new Error('seed data changed');
+    const semester4 = { ...current, timetable_id: 900, semester: 4, version: 1 };
+    db.timetables.push(semester4);
+    db.entries.push({
+      ...ownEntry,
+      entry_id: 9001,
+      timetable_id: 900,
+      course_code: 'SE-241',
+      course_title: 'Object Oriented Programming',
+      day: 'FRIDAY',
+      start_time: '13:30',
+      end_time: '15:00',
+    });
+
+    await renderPage();
+    expect(
+      await screen.findByText('Software Engineering · Semesters 4 and 6 · Fall 2026'),
+    ).toBeInTheDocument();
+    const card = await screen.findByRole('region', { name: 'My classes' });
+    await waitFor(() => expect(within(card).getAllByRole('button')).toHaveLength(5));
+    expect(within(card).getByText(/SE-241/)).toBeInTheDocument();
+    expect(stat('Classes this week')).toHaveTextContent('All in Semesters 4 and 6');
+  });
+
   it('shows empty states when the teacher has no classes', async () => {
     server.use(
-      http.get(apiUrl('/timetables/:id'), () =>
-        HttpResponse.json({
-          timetable: {
-            timetable_id: 1,
-            department_id: 1,
-            semester: 6,
-            timetable_type: 'CLASS',
-            version: 3,
-            status: 'PUBLISHED',
-            start_date: '2026-09-01',
-            published_at: '2026-11-16T10:42:00',
+      http.get(apiUrl('/timetables/mine'), () =>
+        HttpResponse.json([
+          {
+            timetable: {
+              timetable_id: 1,
+              department_id: 1,
+              semester: 6,
+              timetable_type: 'CLASS',
+              version: 3,
+              status: 'PUBLISHED',
+              start_date: '2026-09-01',
+              published_at: '2026-11-16T10:42:00',
+            },
+            entries: [],
           },
-          entries: [],
-        }),
+        ]),
       ),
     );
     await renderPage();

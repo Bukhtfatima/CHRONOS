@@ -5,6 +5,7 @@ import {
   departmentsApi,
   enrollmentsApi,
   roomsApi,
+  sessionsApi,
   studentsApi,
   teachersApi,
 } from '@/api';
@@ -18,6 +19,7 @@ const RESOURCES = {
   courses: coursesApi,
   departments: departmentsApi,
   rooms: roomsApi,
+  sessions: sessionsApi,
   enrollments: enrollmentsApi,
   availability: availabilityApi,
 } as const;
@@ -98,6 +100,8 @@ export const useCourses = (params?: Partial<ResourceListParams<'courses'>>) =>
   useResourceList('courses', params);
 export const useDepartments = (params?: Partial<ResourceListParams<'departments'>>) =>
   useResourceList('departments', params);
+export const useSessions = (params?: Partial<ResourceListParams<'sessions'>>) =>
+  useResourceList('sessions', params);
 export const useRooms = (params?: Partial<ResourceListParams<'rooms'>>) =>
   useResourceList('rooms', params);
 export const useEnrollments = (params?: Partial<ResourceListParams<'enrollments'>>) =>

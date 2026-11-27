@@ -8,6 +8,7 @@ import type {
   Timetable,
   TimetableEntry,
   TimetableListParams,
+  TimetableType,
   TimetableWithEntries,
   UpdateTimetableEntryRequest,
 } from '@/types';
@@ -20,6 +21,16 @@ export const timetablesApi = {
   /** GET /timetables */
   list: (params?: TimetableListParams, signal?: AbortSignal) =>
     api.get<Timetable[]>('/timetables', { query: params, signal }),
+
+  /**
+   * GET /timetables/mine – teachers: for every semester they teach in, the latest published
+   * version with only their own classes (FR-53, FR-54).
+   */
+  mine: (timetableType: TimetableType, signal?: AbortSignal) =>
+    api.get<TimetableWithEntries[]>('/timetables/mine', {
+      query: { timetable_type: timetableType },
+      signal,
+    }),
 
   /** GET /timetables/{id} – timetable with all entries. */
   get: (id: Id, signal?: AbortSignal) => api.get<TimetableWithEntries>(one(id), { signal }),

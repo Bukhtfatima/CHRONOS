@@ -1,13 +1,18 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { timetablesApi } from '@/api';
 import { useAuth } from '@/hooks/useAuth';
-import { useTimetable, useTimetables } from '@/hooks/useTimetables';
-import { WEEKDAYS, type TimetableEntry } from '@/types';
+import { queryKeys } from '@/hooks/queryKeys';
+import { WEEKDAYS, type Timetable, type TimetableEntry } from '@/types';
 import { formatTimeRange } from '@/utils/time';
 import { WEEKDAY_LABELS } from '@/utils/labels';
-import { latestPublished } from '@/utils/timetables';
 
-const PUBLISHED_CLASS = { status: 'PUBLISHED', timetable_type: 'CLASS' } as const;
 const NO_ENTRIES: TimetableEntry[] = [];
+const NO_SEMESTERS: number[] = [];
+
+/** Most recently published first (versions are only comparable within one semester). */
+const latestPublication = (a: Timetable, b: Timetable) =>
+  (b.published_at ?? '').localeCompare(a.published_at ?? '') || b.timetable_id - a.timetable_id;
 
 /** Sorts entries Monday → Friday, then by start time. */
 export function sortEntries(entries: readonly TimetableEntry[]): TimetableEntry[] {
@@ -23,49 +28,50 @@ export function entryLabel(entry: TimetableEntry): string {
 }
 
 /**
- * The signed-in teacher's view of the latest published CLASS timetable (FR-53, FR-54).
- * `myEntries` holds only this teacher's classes, sorted by day and time. The list is
+ * The signed-in teacher's published CLASS timetable (FR-53, FR-54), from GET /timetables/mine:
+ * for every semester the teacher teaches in, the latest published version with only their
+ * classes. A teacher of Semesters 4 and 6 therefore sees both in one week. The lists are
  * memoized so the timetable grid does not re-render on unrelated changes.
  */
 export function useMyTimetable() {
   const { user } = useAuth();
   const teacherId = user?.teacher_id ?? null;
 
-  const list = useTimetables(PUBLISHED_CLASS);
-  const timetable = useMemo(() => latestPublished(list.data ?? [], 'CLASS'), [list.data]);
-  const detail = useTimetable(timetable?.timetable_id);
+  const query = useQuery({
+    queryKey: queryKeys.timetables.mine('CLASS'),
+    queryFn: ({ signal }) => timetablesApi.mine('CLASS', signal),
+  });
+  const published = query.data;
 
-  const entries = detail.data?.entries;
-  const myEntries = useMemo(
-    () =>
-      sortEntries((entries ?? []).filter((e) => teacherId !== null && e.teacher_id === teacherId)),
-    [entries, teacherId],
-  );
-
-  const { refetch: refetchList } = list;
-  const { refetch: refetchDetail } = detail;
-  const hasTimetable = timetable !== undefined;
-  const refetch = useCallback(() => {
-    void refetchList();
-    if (hasTimetable) void refetchDetail();
-  }, [refetchList, refetchDetail, hasTimetable]);
-
-  const isLoading = list.isPending || (timetable !== undefined && detail.isPending);
-  // A failed background refetch keeps the cached timetable on screen; only a missing
-  // timetable (or missing entries) counts as an error.
-  const isError = (list.isError && !list.data) || (hasTimetable && detail.isError && !detail.data);
+  const { timetable, myEntries, semesters } = useMemo(() => {
+    if (!published || published.length === 0) {
+      return { timetable: undefined, myEntries: NO_ENTRIES, semesters: NO_SEMESTERS };
+    }
+    const own = published.flatMap((p) =>
+      p.entries.filter((e) => teacherId !== null && e.teacher_id === teacherId),
+    );
+    return {
+      // The newest publication drives the banner ("Published …") and the term label.
+      timetable: [...published.map((p) => p.timetable)].sort(latestPublication)[0],
+      myEntries: sortEntries(own),
+      semesters: [...new Set(published.map((p) => p.timetable.semester))].sort((a, b) => a - b),
+    };
+  }, [published, teacherId]);
 
   return {
     teacherId,
-    /** Latest published class timetable, or undefined when nothing is published yet. */
+    /** Newest published class timetable the teacher appears in, or undefined. */
     timetable,
-    /** Every entry of that timetable (all teachers). */
-    entries: entries ?? NO_ENTRIES,
-    /** Only this teacher's classes. */
+    /** Semesters with a published timetable for this teacher, ascending. */
+    semesters,
+    /** Entries used for consistent course colours (the teacher's own classes). */
+    entries: myEntries,
+    /** Only this teacher's classes, from every semester they teach in. */
     myEntries,
-    isLoading,
-    isError,
-    error: list.error ?? detail.error,
-    refetch,
+    isLoading: query.isPending,
+    // A failed background refetch keeps the cached timetable on screen.
+    isError: query.isError && !query.data,
+    error: query.error,
+    refetch: query.refetch,
   };
 }

@@ -167,6 +167,39 @@ export const timetableHandlers = [
     return HttpResponse.json([...list].sort((a, b) => b.timetable_id - a.timetable_id));
   }),
 
+  // Before /timetables/:id. Mirrors the backend: per semester the latest published version,
+  // only the teacher's own classes; semesters without their classes are left out.
+  http.get(apiUrl('/timetables/mine'), async ({ request, cookies }) => {
+    const user = requireRole(cookies, ['TEACHER']);
+    if (isResponse(user)) return user;
+    await latency();
+    const db = getDb();
+    const own = db.teachers.find((t) => t.user_id === user.user_id)?.teacher_id;
+    const type = new URL(request.url).searchParams.get('timetable_type') ?? 'CLASS';
+    const latest = new Map<number, (typeof db.timetables)[number]>();
+    for (const t of db.timetables) {
+      if (t.status !== 'PUBLISHED' || t.timetable_type !== type) continue;
+      if (t.department_id !== user.department_id) continue;
+      const current = latest.get(t.semester);
+      if (!current || t.version > current.version) latest.set(t.semester, t);
+    }
+    const result = [...latest.values()]
+      .map((timetable) => ({
+        timetable,
+        entries: db.entries.filter(
+          (e) => e.timetable_id === timetable.timetable_id && e.teacher_id === own,
+        ),
+      }))
+      .filter((r) => r.entries.length > 0);
+    if (result.length === 0 && latest.size > 0) {
+      const newest = [...latest.values()].sort((a, b) =>
+        (b.published_at ?? '').localeCompare(a.published_at ?? ''),
+      )[0];
+      if (newest) result.push({ timetable: newest, entries: [] });
+    }
+    return HttpResponse.json(result);
+  }),
+
   http.get(apiUrl('/timetables/:id'), async ({ params, cookies }) => {
     const user = requireRole(cookies, ['DEPARTMENT_HEAD', 'TEACHER']);
     if (isResponse(user)) return user;

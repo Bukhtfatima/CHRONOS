@@ -15,6 +15,8 @@ const loadingValue = <LoadingSpinner inline size="sm" label="Loading…" />;
 interface MyTimetableStatsProps {
   /** Latest published class timetable; undefined when none is published or it failed to load. */
   timetable: Timetable | undefined;
+  /** Semesters the teacher has published classes in ("All in Semesters 4 and 6"). */
+  semesters?: readonly number[];
   /** The teacher's own classes in that timetable. */
   entries: readonly TimetableEntry[];
   /** The teacher's correction requests (undefined while loading or after an error). */
@@ -28,6 +30,7 @@ interface MyTimetableStatsProps {
 /** "Next class", "Classes this week" and "Open requests" (.stat cards, no icons). */
 export const MyTimetableStats = memo(function MyTimetableStats({
   timetable,
+  semesters,
   entries,
   requests,
   requestsLoading,
@@ -57,7 +60,11 @@ export const MyTimetableStats = memo(function MyTimetableStats({
       <StatCard
         label="Classes this week"
         value={timetable ? entries.length : '–'}
-        sub={timetable ? classesSub(entries.length, timetable.semester) : undefined}
+        sub={
+          timetable
+            ? classesSub(entries.length, semesters?.length ? semesters : timetable.semester)
+            : undefined
+        }
       />
       <StatCard label="Open requests" value={requestsValue} sub={requestsSub} />
     </div>

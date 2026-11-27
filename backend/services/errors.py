@@ -12,6 +12,7 @@ UNIQUE_VIOLATION = "23505"
 FOREIGN_KEY_VIOLATION = "23503"
 CHECK_VIOLATION = "23514"
 NOT_NULL_VIOLATION = "23502"
+EXCLUSION_VIOLATION = "23P01"  # e.g. overlapping academic sessions
 
 DUPLICATE = "A record with this ID already exists."
 IN_USE = "This record is still used by other data, so it cannot be deleted."
@@ -66,7 +67,7 @@ def saving(db: Session, *, duplicate: str = DUPLICATE, deleting: bool = False) -
     except IntegrityError as error:
         db.rollback()
         state = _sqlstate(error)
-        if state == UNIQUE_VIOLATION:
+        if state in (UNIQUE_VIOLATION, EXCLUSION_VIOLATION):
             raise ConflictError(duplicate) from None
         if state in (FOREIGN_KEY_VIOLATION, NOT_NULL_VIOLATION) and deleting:
             raise ConflictError(IN_USE) from None

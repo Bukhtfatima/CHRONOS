@@ -46,7 +46,7 @@ The mocks are **never** included in a production build.
 
 ## 3. Run against the FastAPI backend
 
-1. Start PostgreSQL and the backend on `http://127.0.0.1:8000` (see `../backend/README.md`).
+1. Start PostgreSQL and the backend on `http://127.0.0.1:8000` (see `../docs/developer_setup/README.md`).
 2. Keep `VITE_API_BASE_URL=/api` in `.env`.
 3. Start the dev server:
 

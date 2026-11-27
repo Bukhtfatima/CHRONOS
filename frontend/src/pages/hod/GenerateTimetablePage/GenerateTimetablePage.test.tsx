@@ -124,6 +124,29 @@ describe('GenerateTimetablePage', () => {
     expect(screen.getByText('Showing 9–16 of 18 entries')).toBeInTheDocument();
   });
 
+  it('fills in the dates from an academic session (FR-09)', async () => {
+    const user = userEvent.setup();
+    await openPage();
+    const session = screen.getByLabelText('Academic session');
+    await waitFor(() =>
+      expect(
+        within(session).getByRole('option', {
+          name: 'Spring 2027 (01 Feb 2027 – 15 Jun 2027)',
+        }),
+      ).toBeInTheDocument(),
+    );
+    expect(session).toHaveDisplayValue('Custom dates');
+
+    await user.selectOptions(session, 'Spring 2027 (01 Feb 2027 – 15 Jun 2027)');
+    expect(startDate()).toHaveValue('2027-02-01');
+    expect(endDate()).toHaveValue('2027-06-15');
+
+    // Editing a date by hand switches back to custom dates.
+    fireEvent.change(endDate(), { target: { value: '2027-06-10' } });
+    expect(session).toHaveDisplayValue('Custom dates');
+    expect(startDate()).toHaveValue('2027-02-01');
+  });
+
   it('shows the loading state while generating', async () => {
     const user = userEvent.setup();
     let release: () => void = () => undefined;

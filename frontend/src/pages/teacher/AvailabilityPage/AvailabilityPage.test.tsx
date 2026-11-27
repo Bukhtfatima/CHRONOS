@@ -525,7 +525,7 @@ describe('AvailabilityPage – my requests', () => {
 
 describe('AvailabilityPage – request a correction', () => {
   it('explains that there is nothing to correct without a published timetable', async () => {
-    server.use(http.get(apiUrl('/timetables'), () => HttpResponse.json([])));
+    server.use(http.get(apiUrl('/timetables/mine'), () => HttpResponse.json([])));
     await openPage();
     expect(
       await within(region('Request a correction')).findByText(
@@ -537,7 +537,9 @@ describe('AvailabilityPage – request a correction', () => {
 
   it('shows an error with retry when the classes cannot be loaded', async () => {
     server.use(
-      http.get(apiUrl('/timetables'), () => HttpResponse.json({ detail: 'x' }, { status: 500 })),
+      http.get(apiUrl('/timetables/mine'), () =>
+        HttpResponse.json({ detail: 'x' }, { status: 500 }),
+      ),
     );
     await openPage();
     const form = region('Request a correction');

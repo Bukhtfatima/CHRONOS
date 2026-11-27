@@ -7,7 +7,7 @@ deactivation ends the account's existing sessions (session_version).
 from collections.abc import Sequence
 
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from backend.app.models import Role, User
 from backend.app.schemas import users as schemas
@@ -37,7 +37,8 @@ def account_out(user: User) -> UserAccountOut:
 def list_users(
     db: Session, params: PageParams, role: Role | None = None, active: bool | None = None
 ) -> tuple[Sequence[User], int]:
-    stmt = select(User).order_by(User.name, User.user_id)
+    # The teacher link is loaded for the whole page in one query (no N+1 in account_out).
+    stmt = select(User).options(selectinload(User.teacher)).order_by(User.name, User.user_id)
     if role is not None:
         stmt = stmt.where(User.role == role)
     if active is not None:

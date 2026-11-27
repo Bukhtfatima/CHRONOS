@@ -5,6 +5,8 @@ import {
   COURSES_TAB,
   ENROLLMENTS_TAB,
   ROOMS_TAB,
+  SESSIONS_TAB,
+  sessionStatus,
   STUDENTS_TAB,
   TEACHERS_TAB,
 } from './tabs';
@@ -157,5 +159,30 @@ describe('tab configs', () => {
       'Monday',
       '08:30 – 10:00',
     ]);
+  });
+});
+
+describe('SESSIONS_TAB (FR-09)', () => {
+  const fall = {
+    session_id: 1,
+    name: 'Fall 2026',
+    start_date: '2026-09-01',
+    end_date: '2027-01-15',
+  };
+
+  it('sends the name and both dates', () => {
+    const values = SESSIONS_TAB.toFormValues(fall);
+    expect(SESSIONS_TAB.toCreateBody(values)).toEqual({
+      name: 'Fall 2026',
+      start_date: '2026-09-01',
+      end_date: '2027-01-15',
+    });
+  });
+
+  it('shows whether a session is upcoming, current or past', () => {
+    expect(sessionStatus(fall, '2026-08-31')).toBe('Upcoming');
+    expect(sessionStatus(fall, '2026-09-01')).toBe('Current');
+    expect(sessionStatus(fall, '2027-01-15')).toBe('Current');
+    expect(sessionStatus(fall, '2027-01-16')).toBe('Past');
   });
 });

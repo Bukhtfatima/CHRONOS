@@ -26,6 +26,7 @@ export const DUPLICATE_MESSAGES = {
   enrollments: 'This student is already enrolled in this course.',
   departments: 'A department with this name already exists.',
   rooms: 'A room with this room ID already exists.',
+  sessions: 'This name is already used, or the dates overlap another session.',
   availability: 'This period overlaps another availability period of the teacher.',
 } as const;
 export const END_TIME_AFTER_START_MESSAGE = 'End time must be after the start time.';
@@ -205,6 +206,41 @@ export type RoomFormValues = z.infer<typeof roomSchema>;
 export function roomFormSchema(mode: FormMode) {
   return mode === 'edit' ? roomSchema.extend({ room_id: lockedId() }) : roomSchema;
 }
+
+/* ---- Academic sessions (FR-09) ---- */
+
+export const SESSION_DATES_MESSAGE = 'The end date must be after the start date.';
+export const SESSION_LENGTH_MESSAGE = 'A session can be at most one year long.';
+const MAX_SESSION_DAYS = 366;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const dayNumber = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
+
+const sessionDate = (requiredMessage: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, requiredMessage)
+    .refine((value) => ISO_DATE.test(value) && !Number.isNaN(dayNumber(value)), {
+      message: 'Enter a valid date.',
+      abort: true,
+    });
+
+export const sessionSchema = z
+  .object({
+    name: text('Enter the session name, e.g. Fall 2026.', 50, 2),
+    start_date: sessionDate('Enter the start date.'),
+    end_date: sessionDate('Enter the end date.'),
+  })
+  .superRefine((values, ctx) => {
+    if (!ISO_DATE.test(values.start_date) || !ISO_DATE.test(values.end_date)) return;
+    const days = dayNumber(values.end_date) - dayNumber(values.start_date);
+    if (days <= 0) {
+      ctx.addIssue({ code: 'custom', path: ['end_date'], message: SESSION_DATES_MESSAGE });
+    } else if (days > MAX_SESSION_DAYS) {
+      ctx.addIssue({ code: 'custom', path: ['end_date'], message: SESSION_LENGTH_MESSAGE });
+    }
+  });
+export type SessionFormValues = z.infer<typeof sessionSchema>;
 
 /* ---- Availability ---- */
 

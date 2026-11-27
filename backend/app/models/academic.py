@@ -1,14 +1,15 @@
 """Academic data (SRS 7.1: Teachers, Students, Courses, Enrollments, Classrooms,
-TeacherAvailability)."""
+TeacherAvailability) and academic sessions (FR-09)."""
 
 from __future__ import annotations
 
-from datetime import time
+from datetime import date, time
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     ForeignKey,
     Integer,
     SmallInteger,
@@ -18,11 +19,12 @@ from sqlalchemy import (
     false,
     text,
 )
+from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.models._types import pg_enum
 from backend.app.models.enums import RoomType, Weekday
-from backend.db.base import Base
+from backend.db.base import Base, CreatedAtMixin
 
 if TYPE_CHECKING:
     from backend.app.models.people import Department, User
@@ -164,3 +166,26 @@ class TeacherAvailability(Base):
     end_time: Mapped[time] = mapped_column(Time)
 
     teacher: Mapped[Teacher] = relationship(back_populates="availability")
+
+
+class AcademicSession(CreatedAtMixin, Base):
+    """A term such as "Fall 2026" (FR-09). Timetables are generated for a session's dates.
+
+    Sessions never overlap: an exclusion constraint on the date range guarantees it even for
+    two saves at the same moment.
+    """
+
+    __tablename__ = "academic_sessions"
+    __table_args__ = (
+        CheckConstraint("end_date > start_date", name="end_after_start"),
+        ExcludeConstraint(
+            (text("daterange(start_date, end_date, '[]')"), "&&"),
+            using="gist",
+            name="ex_academic_sessions_no_overlap",
+        ),
+    )
+
+    session_id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(50), unique=True)
+    start_date: Mapped[date] = mapped_column(Date, index=True)
+    end_date: Mapped[date] = mapped_column(Date)

@@ -24,12 +24,16 @@ const DEPARTMENT_PARAMS = { page: 1, page_size: 100 };
 /** Correction dialog state: closed (null) or open with an optional preselected entry. */
 type CorrectionState = { entryId: number | undefined } | null;
 
-/** Teacher home: the latest published class timetable, only this teacher's classes (FR-53, FR-54). */
+/**
+ * Teacher home: the latest published class timetable of every semester the teacher teaches
+ * in, only their own classes (FR-53, FR-54).
+ */
 export function MyTimetablePage() {
   useDocumentTitle('My Timetable');
   const {
     teacherId,
     timetable,
+    semesters,
     entries,
     myEntries,
     isLoading,
@@ -55,7 +59,7 @@ export function MyTimetablePage() {
   const header = (
     <PageHeader
       title="My Timetable"
-      subtitle={isError ? undefined : pageSubtitle(timetable, departmentName)}
+      subtitle={isError ? undefined : pageSubtitle(timetable, departmentName, semesters)}
       actions={
         teacherId ? (
           <Button
@@ -111,6 +115,7 @@ export function MyTimetablePage() {
       )}
 
       <MyTimetableStats
+        semesters={semesters}
         timetable={shown}
         entries={myEntries}
         requests={requests.data}

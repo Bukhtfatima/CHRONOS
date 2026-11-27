@@ -10,12 +10,13 @@ hard-coded and nothing is written to disk.
 import secrets
 import string
 import sys
-from datetime import time
+from datetime import date, time
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.app.models import (
+    AcademicSession,
     Classroom,
     Course,
     Department,
@@ -67,6 +68,12 @@ ROOMS = [
     ("L-001", "Lab 1", 40, RoomType.LAB),
     ("L-002", "Lab 2", 60, RoomType.LAB),
     ("H-001", "Exam Hall A", 150, RoomType.EXAM_HALL),
+]
+
+# (name, start, end) – academic sessions (FR-09)
+SESSIONS = [
+    ("Fall 2026", date(2026, 9, 1), date(2027, 1, 15)),
+    ("Spring 2027", date(2027, 2, 1), date(2027, 6, 15)),
 ]
 
 FIRST = ["Ayesha", "Hamza", "Mehwish", "Bilal", "Zainab", "Ali", "Sara", "Usman", "Fatima",
@@ -162,6 +169,9 @@ def seed(db: Session) -> dict[str, str]:
         Classroom(room_id=room_id, room_name=name, capacity=capacity, room_type=room_type)
         for room_id, name, capacity, room_type in ROOMS
     )
+    db.add_all(
+        AcademicSession(name=name, start_date=start, end_date=end) for name, start, end in SESSIONS
+    )
 
     students = [
         Student(
@@ -208,7 +218,9 @@ def main() -> int:
             print(error, file=sys.stderr)
             return 1
 
-    print("Demo data loaded: 3 departments, 8 accounts, 6 courses, 6 rooms, 120 students.")
+    print(
+        "Demo data loaded: 3 departments, 8 accounts, 6 courses, 6 rooms, 2 sessions, 120 students."
+    )
     print("Passwords are shown ONCE. Store them safely; they are not saved anywhere.\n")
     width = max(len(email) for email in passwords)
     for email, password in passwords.items():

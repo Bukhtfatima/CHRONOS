@@ -169,3 +169,8 @@ def api(app: FastAPI):  # type: ignore[no-untyped-def]
         return clients[user.user_id]
 
     return signed_in
+
+
+@pytest.fixture
+def anyio_backend() -> str:
+    return "asyncio"

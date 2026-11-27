@@ -1,4 +1,5 @@
 import type {
+  AcademicSession,
   Availability,
   Classroom,
   Course,
@@ -46,6 +47,7 @@ export type CreateDepartment = Omit<Department, 'department_id'>;
 export type CreateClassroom = Classroom;
 export type CreateEnrollment = Omit<Enrollment, 'enrollment_id'>;
 export type CreateAvailability = Omit<Availability, 'availability_id'>;
+export type CreateAcademicSession = Omit<AcademicSession, 'session_id'>;
 
 export interface EnrollmentListParams extends PageParams {
   student_id?: string;
@@ -64,6 +66,10 @@ export const teachersApi = createResourceApi<Teacher, string, CreateTeacher>('/t
 export const coursesApi = createResourceApi<Course, Id, CreateCourse>('/courses');
 /** /departments */
 export const departmentsApi = createResourceApi<Department, Id, CreateDepartment>('/departments');
+/** /sessions – academic sessions such as "Fall 2026" (FR-09). */
+export const sessionsApi = createResourceApi<AcademicSession, Id, CreateAcademicSession>(
+  '/sessions',
+);
 /** /rooms */
 export const roomsApi = createResourceApi<Classroom, string, CreateClassroom>('/rooms');
 /** /enrollments */

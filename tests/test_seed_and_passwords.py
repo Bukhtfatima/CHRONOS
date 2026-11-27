@@ -4,7 +4,15 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from backend.app.models import Course, Enrollment, Role, Student, TeacherAvailability, User
+from backend.app.models import (
+    AcademicSession,
+    Course,
+    Enrollment,
+    Role,
+    Student,
+    TeacherAvailability,
+    User,
+)
 from backend.core.passwords import hash_password, is_strong_password, verify_password
 from backend.scripts.seed import seed
 
@@ -45,6 +53,12 @@ def test_seed_creates_the_demo_data_once(db: Session) -> None:
     assert count(Student) == 120
     assert count(Course) == 6
     assert count(Enrollment) == 720
+    assert [
+        s.name for s in db.scalars(select(AcademicSession).order_by(AcademicSession.start_date))
+    ] == [
+        "Fall 2026",
+        "Spring 2027",
+    ]
     # 6 teachers x 20 slots, minus Dr. Rabia Abro's two busy Thursday slots.
     assert count(TeacherAvailability) == 118
 
