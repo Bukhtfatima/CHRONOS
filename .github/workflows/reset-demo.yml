@@ -1,0 +1,49 @@
+# Restores the public demo every night (05:00 Pakistan time), so visitors' changes do not pile up.
+# Needs two repository secrets: DEMO_DATABASE_URL (the Neon connection string) and
+# DEMO_PASSWORD. Without them the job does nothing. Can also be started by hand (Actions tab).
+name: Reset demo data
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+    steps:
+      - name: Check that the demo secrets are set
+        id: check
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DEMO_PASSWORD" ]; then
+            echo "Demo secrets are not set; nothing to reset."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install
+        if: steps.check.outputs.skip != 'true'
+        run: pip install -r backend/requirements.txt
+      - name: Reset the demo database
+        if: steps.check.outputs.skip != 'true'
+        env:
+          ENV: production
+          DEMO_MODE: "true"
+          COOKIE_SECURE: "true"
+        run: |
+          export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+          python -m backend.scripts.prepare
+          python -m backend.scripts.reset_demo

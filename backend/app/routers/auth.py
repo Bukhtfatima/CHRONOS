@@ -4,7 +4,14 @@ from fastapi import APIRouter, HTTPException, Request, Response, status
 
 from backend.api.deps import AppSettings, CurrentUser, DbSession, verify_csrf
 from backend.app.models import User
-from backend.app.schemas.auth import LoginRequest, SetupRequest, SetupStatus, UserOut
+from backend.app.schemas.auth import (
+    DemoAccount,
+    DemoInfo,
+    LoginRequest,
+    SetupRequest,
+    SetupStatus,
+    UserOut,
+)
 from backend.config import get_settings
 from backend.core.cookies import clear_session_cookies
 from backend.core.rate_limit import limiter
@@ -58,9 +65,18 @@ def me(user: CurrentUser) -> UserOut:
 
 
 @router.get("/setup", response_model=SetupStatus)
-def setup_status(db: DbSession) -> SetupStatus:
-    """Public: tells the login page whether the first administrator still has to be created."""
-    return SetupStatus(needs_setup=auth_service.setup_needed(db))
+def setup_status(db: DbSession, settings: AppSettings) -> SetupStatus:
+    """Public: tells the login page whether the first administrator still has to be created,
+    and in demo mode (public showcase only) which demo logins to offer."""
+    demo = None
+    if settings.demo_mode and settings.demo_password:
+        from backend.scripts.demo import DEMO_ACCOUNTS
+
+        demo = DemoInfo(
+            password=settings.demo_password,
+            accounts=[DemoAccount(role=r, name=n, email=e) for r, n, e in DEMO_ACCOUNTS],
+        )
+    return SetupStatus(needs_setup=auth_service.setup_needed(db), demo=demo)
 
 
 @router.post("/setup", response_model=UserOut, status_code=status.HTTP_201_CREATED)

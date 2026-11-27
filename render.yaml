@@ -1,0 +1,24 @@
+# Render Blueprint: the whole CHRONOS site as one free web service (Dockerfile).
+# The PostgreSQL database is on Neon (free); paste its connection string as DATABASE_URL.
+# Step-by-step guide: docs/deploy_render.md
+services:
+  - type: web
+    name: chronos
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    # Process check only, so the free database can sleep when nobody uses the site.
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Neon connection string, entered once in the Render dashboard
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true" # public showcase; remove for real data
+      - key: DEMO_PASSWORD
+        sync: false # shared password of the demo accounts, e.g. Demo-Chronos-2026
+      - key: DB_POOL_SIZE
+        value: "5"

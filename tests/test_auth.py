@@ -390,7 +390,7 @@ def test_unknown_route_and_method(client: TestClient) -> None:
 
 
 def test_first_run_setup_creates_one_administrator(client: TestClient) -> None:
-    assert client.get("/api/auth/setup").json() == {"needs_setup": True}
+    assert client.get("/api/auth/setup").json() == {"needs_setup": True, "demo": None}
     weak = client.post(
         "/api/auth/setup",
         json={"name": "Admin Office", "email": "admin@usindh.edu.pk", "password": "weakpass"},
@@ -408,7 +408,7 @@ def test_first_run_setup_creates_one_administrator(client: TestClient) -> None:
     )
     assert client.get("/api/auth/me").status_code == 200  # signed in right away
 
-    assert client.get("/api/auth/setup").json() == {"needs_setup": False}
+    assert client.get("/api/auth/setup").json() == {"needs_setup": False, "demo": None}
     again = client.post(
         "/api/auth/setup",
         json={"name": "Intruder", "email": "x@usindh.edu.pk", "password": PASSWORD},

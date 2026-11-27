@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -13,6 +13,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useSetupStatus } from '@/hooks/useSetupStatus';
 import { PATHS, postLoginPath } from '@/routes/paths';
+import type { LoginRequest } from '@/types';
+import { ROLE_LABELS } from '@/utils/labels';
 import { loginSchema, type LoginFormValues } from '@/utils/validation';
 import './LoginPage.css';
 
@@ -48,6 +50,8 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [submitError, setSubmitError] = useState<SubmitError | null>(null);
+  const [demoSigningIn, setDemoSigningIn] = useState(false);
+  const demoHeadingId = useId();
   // A fresh installation has no accounts yet: send the first visitor to first-run setup.
   const setupStatus = useSetupStatus(status === 'unauthenticated');
 
@@ -71,20 +75,32 @@ export function LoginPage() {
     return <Navigate to={postLoginPath(role, from)} replace />;
   }
 
-  const onSubmit = handleSubmit(async (values) => {
+  const signIn = async (credentials: LoginRequest) => {
     setSubmitError(null);
     try {
-      const user = await login({
-        email: values.email,
-        password: values.password,
-        remember_me: values.remember_me,
-      });
+      const user = await login(credentials);
       navigate(postLoginPath(user.role, from), { replace: true });
     } catch (error) {
       const invalid = isApiError(error) && error.message === INVALID_LOGIN_MESSAGE;
       setSubmitError(invalid ? { kind: 'invalid' } : { kind: 'other', error });
     }
-  });
+  };
+
+  const onSubmit = handleSubmit((values) =>
+    signIn({ email: values.email, password: values.password, remember_me: values.remember_me }),
+  );
+
+  // Public showcase only: the server lists shared demo logins (DEMO_MODE).
+  const demo = setupStatus.data?.demo;
+  const signInAsDemo = async (email: string) => {
+    if (!demo) return;
+    setDemoSigningIn(true);
+    try {
+      await signIn({ email, password: demo.password, remember_me: false });
+    } finally {
+      setDemoSigningIn(false);
+    }
+  };
 
   const invalidLogin = submitError?.kind === 'invalid';
 
@@ -194,6 +210,34 @@ export function LoginPage() {
               Sign in
             </Button>
           </form>
+
+          {demo && (
+            <section className="login__demo" aria-labelledby={demoHeadingId}>
+              <h2 id={demoHeadingId} className="login__demo-title">
+                Try the demo
+              </h2>
+              <p className="login__demo-text">
+                Sign in with one click. The demo data is reset every night.
+              </p>
+              <div className="login__demo-list">
+                {demo.accounts.map((account) => (
+                  <Button
+                    key={account.email}
+                    variant="secondary"
+                    size="sm"
+                    fullWidth
+                    disabled={isSubmitting || demoSigningIn}
+                    onClick={() => void signInAsDemo(account.email)}
+                  >
+                    {ROLE_LABELS[account.role]} · {account.name}
+                  </Button>
+                ))}
+              </div>
+              <p className="login__demo-text">
+                Password for every demo account: <code>{demo.password}</code>
+              </p>
+            </section>
+          )}
 
           <p className="login__help">
             Forgot your password? Contact your department administrator.

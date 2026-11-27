@@ -49,8 +49,22 @@ class SetupRequest(StrictModel):
     password: StrongPassword
 
 
+class DemoAccount(BaseModel):
+    role: Role
+    name: str
+    email: str
+
+
+class DemoInfo(BaseModel):
+    """Public showcase only (DEMO_MODE): shared demo logins shown on the sign-in page."""
+
+    password: str
+    accounts: list[DemoAccount]
+
+
 class SetupStatus(BaseModel):
     needs_setup: bool
+    demo: DemoInfo | None = None
 
 
 class UserOut(BaseModel):

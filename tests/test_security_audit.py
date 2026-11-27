@@ -20,6 +20,7 @@ from backend.config import Settings
 # The only routes reachable without signing in. Everything else needs a session.
 PUBLIC = {
     ("GET", "/api/health"),
+    ("GET", "/api/health/live"),  # process only, no database
     ("POST", "/api/auth/login"),  # rate-limited, generic error
     ("POST", "/api/auth/logout"),  # clears cookies; ends sessions only with a valid CSRF token
     ("GET", "/api/auth/setup"),

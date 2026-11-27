@@ -28,9 +28,23 @@ export interface LoginRequest {
   remember_me?: boolean;
 }
 
+/** One demo login offered on the sign-in page (public showcase only). */
+export interface DemoAccount {
+  role: Role;
+  name: string;
+  email: string;
+}
+
+/** Present only when the server runs in demo mode (DEMO_MODE); never for real data. */
+export interface DemoInfo {
+  password: string;
+  accounts: DemoAccount[];
+}
+
 /** GET /auth/setup: true until the first Administrator exists (first-run setup). */
 export interface SetupStatus {
   needs_setup: boolean;
+  demo?: DemoInfo | null;
 }
 
 /** POST /auth/setup: creates the first Administrator and signs them in. */

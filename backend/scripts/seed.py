@@ -66,7 +66,7 @@ ROOMS = [
     ("R-204", "Room 204", 60, RoomType.LECTURE),
     ("R-301", "Room 301", 60, RoomType.LECTURE),
     ("L-001", "Lab 1", 40, RoomType.LAB),
-    ("L-002", "Lab 2", 60, RoomType.LAB),
+    ("L-002", "Lab 2", 120, RoomType.LAB),  # main computer lab: fits the whole semester
     ("H-001", "Exam Hall A", 150, RoomType.EXAM_HALL),
 ]
 
@@ -105,8 +105,11 @@ def student_name(index: int) -> str:
     return f"{FIRST[index % len(FIRST)]} {LAST[(index * 7) % len(LAST)]}"
 
 
-def seed(db: Session) -> dict[str, str]:
-    """Inserts the demo data and returns {email: password}. Caller commits."""
+def seed(db: Session, password: str | None = None) -> dict[str, str]:
+    """Inserts the demo data and returns {email: password}. Caller commits.
+
+    Every account gets its own random password, unless `password` is given (public demo:
+    one shared password from DEMO_PASSWORD)."""
     if db.scalar(select(func.count()).select_from(User)):
         raise RuntimeError(
             "The database already has users. Demo data is only for an empty database."
@@ -119,15 +122,17 @@ def seed(db: Session) -> dict[str, str]:
 
     passwords: dict[str, str] = {}
 
+    shared_hash = hash_password(password) if password else None
+
     def add_user(name: str, email: str, role: Role, department_id: int | None) -> User:
-        password = generate_password()
-        passwords[email] = password
+        account_password = password or generate_password()
+        passwords[email] = account_password
         user = User(
             name=name,
             email=email,
             role=role,
             department_id=department_id,
-            password_hash=hash_password(password),
+            password_hash=shared_hash or hash_password(account_password),
         )
         db.add(user)
         return user

@@ -55,6 +55,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     app.include_router(api_router)
+    if settings.frontend_dist is not None:
+        from backend.app.frontend import mount_frontend
+
+        # After the API routes, so /api always wins over the web app's catch-all.
+        mount_frontend(app, settings.frontend_dist)
     return app
 
 

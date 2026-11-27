@@ -1,0 +1,21 @@
+# Only what the image needs; never secrets, local data or build output.
+.git
+.github
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+backend/.venv
+.venv
+.pytest_cache
+.ruff_cache
+backups
+*.dump
+tests
+docs
+docker
+*.md
+!frontend/README.md

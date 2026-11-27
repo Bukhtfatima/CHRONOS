@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -190,5 +190,38 @@ describe('LoginPage – signing in', () => {
     await user.type(password(), MOCK_PASSWORD);
     await user.click(submit());
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent(home));
+  });
+});
+
+describe('LoginPage – public demo (DEMO_MODE)', () => {
+  it('offers one-click demo logins only when the server lists them', async () => {
+    server.use(
+      http.get(apiUrl('/auth/setup'), () =>
+        HttpResponse.json({
+          needs_setup: false,
+          demo: {
+            password: MOCK_PASSWORD,
+            accounts: [
+              { role: 'DEPARTMENT_HEAD', name: 'Dr. Farhan Shaikh', email: 'hod.cs@usindh.edu.pk' },
+            ],
+          },
+        }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderApp('/login');
+    const demo = await screen.findByRole('region', { name: 'Try the demo' });
+    expect(within(demo).getByText(MOCK_PASSWORD)).toBeInTheDocument();
+
+    await user.click(
+      within(demo).getByRole('button', { name: 'Department Head · Dr. Farhan Shaikh' }),
+    );
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/hod/dashboard'));
+  });
+
+  it('shows no demo box normally', async () => {
+    renderApp('/login');
+    await screen.findByRole('heading', { level: 1, name: 'Sign in' });
+    expect(screen.queryByRole('region', { name: 'Try the demo' })).not.toBeInTheDocument();
   });
 });
