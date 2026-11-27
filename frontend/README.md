@@ -34,11 +34,11 @@ Open http://localhost:5173. In this mode **Mock Service Worker** answers every A
 realistic data from the designs. The mocks also enforce the same roles and business rules
 (BR-11 to BR-14) as the real backend. Mock data lives in memory and resets when you reload.
 
-| Role                                | Email                      | Password      |
-| ----------------------------------- | -------------------------- | ------------- |
-| Department Head (Dr. Farhan Shaikh) | `hod.cs@usindh.edu.pk`     | `Chronos2026` |
-| Administrator (Admin Office)        | `admin@usindh.edu.pk`      | `Chronos2026` |
-| Teacher (Dr. Rabia Abro)            | `rabia.abro@usindh.edu.pk` | `Chronos2026` |
+| Role                               | Email                      | Password      |
+| ---------------------------------- | -------------------------- | ------------- |
+| Department Head (Dr. Arifa Bhutto) | `hod.cs@usindh.edu.pk`     | `Chronos2026` |
+| Administrator (Admin Office)       | `admin@usindh.edu.pk`      | `Chronos2026` |
+| Teacher (Dr. Rabia Abro)           | `rabia.abro@usindh.edu.pk` | `Chronos2026` |
 
 Students have no accounts: open http://localhost:5173/timetables (no login).
 

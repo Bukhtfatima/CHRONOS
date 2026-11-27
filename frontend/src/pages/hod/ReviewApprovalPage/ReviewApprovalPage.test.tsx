@@ -405,7 +405,7 @@ describe('Change history', () => {
             change_id: n,
             entry_id: null,
             changed_by: 1,
-            changed_by_name: 'Dr. Farhan Shaikh',
+            changed_by_name: 'Dr. Arifa Bhutto',
             changed_by_role: 'DEPARTMENT_HEAD',
             old_values: { room: `Room ${n}` },
             new_values: { room: `Room ${n + 1}` },

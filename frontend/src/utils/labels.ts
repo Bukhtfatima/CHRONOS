@@ -67,7 +67,7 @@ export const CONFLICT_TYPE_LABELS: Record<ConflictType, string> = {
   CAPACITY: 'Capacity',
 };
 
-/** "Dr. Farhan Shaikh" -> "FS", "Admin Office" -> "AO". Honorifics are skipped. */
+/** "Dr. Arifa Bhutto" -> "AB", "Admin Office" -> "AO". Honorifics are skipped. */
 export function initials(name: string): string {
   const honorifics = new Set(['dr', 'mr', 'mrs', 'ms', 'miss', 'engr', 'prof']);
   const words = name

@@ -202,7 +202,7 @@ describe('LoginPage – public demo (DEMO_MODE)', () => {
           demo: {
             password: MOCK_PASSWORD,
             accounts: [
-              { role: 'DEPARTMENT_HEAD', name: 'Dr. Farhan Shaikh', email: 'hod.cs@usindh.edu.pk' },
+              { role: 'DEPARTMENT_HEAD', name: 'Dr. Arifa Bhutto', email: 'hod.cs@usindh.edu.pk' },
             ],
           },
         }),
@@ -214,7 +214,7 @@ describe('LoginPage – public demo (DEMO_MODE)', () => {
     expect(within(demo).getByText(MOCK_PASSWORD)).toBeInTheDocument();
 
     await user.click(
-      within(demo).getByRole('button', { name: 'Department Head · Dr. Farhan Shaikh' }),
+      within(demo).getByRole('button', { name: 'Department Head · Dr. Arifa Bhutto' }),
     );
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/hod/dashboard'));
   });

@@ -124,6 +124,17 @@ describe('GenerateTimetablePage', () => {
     expect(screen.getByText('Showing 9–16 of 18 entries')).toBeInTheDocument();
   });
 
+  it("offers only the Department Head's own department", async () => {
+    await openPage();
+    const department = screen.getByLabelText('Department');
+    // The mock data has three departments; Dr. Arifa Bhutto leads Software Engineering only.
+    expect(
+      within(department)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['Software Engineering']);
+  });
+
   it('fills in the dates from an academic session (FR-09)', async () => {
     const user = userEvent.setup();
     await openPage();

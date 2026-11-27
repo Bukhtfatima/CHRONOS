@@ -4,7 +4,7 @@
  * Used ONLY by MSW in development and tests; never bundled into production.
  *
  * Mock sign-in accounts (password for all: Chronos2026):
- *   hod.cs@usindh.edu.pk     – Dr. Farhan Shaikh, Department Head
+ *   hod.cs@usindh.edu.pk     – Dr. Arifa Bhutto, Department Head
  *   admin@usindh.edu.pk      – Admin Office, Administrator
  *   rabia.abro@usindh.edu.pk – Dr. Rabia Abro, Teacher
  */
@@ -48,7 +48,7 @@ export const SLOTS: Array<{ start: Time24; end: Time24 }> = [
 ];
 
 const users: MockUser[] = [
-  { user_id: 1, name: 'Dr. Farhan Shaikh', email: 'hod.cs@usindh.edu.pk', role: 'DEPARTMENT_HEAD' },
+  { user_id: 1, name: 'Dr. Arifa Bhutto', email: 'hod.cs@usindh.edu.pk', role: 'DEPARTMENT_HEAD' },
   { user_id: 2, name: 'Admin Office', email: 'admin@usindh.edu.pk', role: 'ADMINISTRATOR' },
   { user_id: 3, name: 'Dr. Rabia Abro', email: 'rabia.abro@usindh.edu.pk', role: 'TEACHER' },
   {
@@ -484,7 +484,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 6,
     entry_id: null,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { status: 'None' },
     new_values: { status: 'Draft generated' },
@@ -495,7 +495,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 5,
     entry_id: 212,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { room: 'Room 112' },
     new_values: { room: 'Room 204' },
@@ -506,7 +506,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 4,
     entry_id: 215,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { time: '12:00 – 13:30' },
     new_values: { time: '13:30 – 15:00' },
@@ -517,7 +517,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 3,
     entry_id: null,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { status: 'Pending approval' },
     new_values: { status: 'Rejected', reason: 'Two papers overlap for batch 2023' },
@@ -528,7 +528,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 2,
     entry_id: null,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { status: 'Approved' },
     new_values: { status: 'Published' },
@@ -539,7 +539,7 @@ const changeHistory: ChangeHistory[] = [
     change_id: 1,
     entry_id: null,
     changed_by: 1,
-    changed_by_name: 'Dr. Farhan Shaikh',
+    changed_by_name: 'Dr. Arifa Bhutto',
     changed_by_role: 'DEPARTMENT_HEAD',
     old_values: { status: 'Pending approval' },
     new_values: { status: 'Approved' },

@@ -107,11 +107,11 @@ describe('DashboardPage', () => {
     expect(rows).toHaveLength(4);
 
     expect(rows[0]).toHaveTextContent(
-      'Dr. Farhan Shaikh generated Class timetable v4 for Semester 6.',
+      'Dr. Arifa Bhutto generated Class timetable v4 for Semester 6.',
     );
     expect(rows[0]).toHaveTextContent('Today · 09:30');
     expect(rows[1]).toHaveTextContent(
-      'Dr. Farhan Shaikh moved SE-362 · Tue 12:00 from Room 112 to Room 204 (single entry edit).',
+      'Dr. Arifa Bhutto moved SE-362 · Tue 12:00 from Room 112 to Room 204 (single entry edit).',
     );
     expect(rows[1]).toHaveTextContent('Yesterday · 16:05');
     expect(rows[2]).toHaveTextContent(
@@ -124,7 +124,7 @@ describe('DashboardPage', () => {
     // The name is bold and plain text.
     const [firstRow] = rows;
     if (!firstRow) throw new Error('no activity rows');
-    expect(within(firstRow).getByText('Dr. Farhan Shaikh').tagName).toBe('B');
+    expect(within(firstRow).getByText('Dr. Arifa Bhutto').tagName).toBe('B');
 
     expect(within(card).getByRole('link', { name: 'View full change history' })).toHaveAttribute(
       'href',

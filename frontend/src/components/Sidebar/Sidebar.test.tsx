@@ -14,12 +14,7 @@ function renderSidebar(
 ) {
   const onSignOut = vi.fn();
   const utils = renderWithProviders(
-    <Sidebar
-      role="DEPARTMENT_HEAD"
-      userName="Dr. Farhan Shaikh"
-      onSignOut={onSignOut}
-      {...props}
-    />,
+    <Sidebar role="DEPARTMENT_HEAD" userName="Dr. Arifa Bhutto" onSignOut={onSignOut} {...props} />,
     { route },
   );
   return { ...utils, onSignOut };
@@ -105,9 +100,9 @@ describe('Sidebar', () => {
   });
 
   it('shows the user name and initials (avatar hidden from assistive tech)', () => {
-    renderSidebar({ userName: 'Dr. Farhan Shaikh' });
-    expect(screen.getByText('Dr. Farhan Shaikh')).toBeInTheDocument();
-    const avatar = screen.getByText('FS');
+    renderSidebar({ userName: 'Dr. Arifa Bhutto' });
+    expect(screen.getByText('Dr. Arifa Bhutto')).toBeInTheDocument();
+    const avatar = screen.getByText('AB');
     expect(avatar).toHaveAttribute('aria-hidden', 'true');
   });
 
@@ -197,7 +192,7 @@ describe('Sidebar', () => {
     const user = userEvent.setup();
     renderWithProviders(
       <>
-        <Sidebar role="DEPARTMENT_HEAD" userName="Dr. Farhan Shaikh" onSignOut={vi.fn()} />
+        <Sidebar role="DEPARTMENT_HEAD" userName="Dr. Arifa Bhutto" onSignOut={vi.fn()} />
         <Navigator />
       </>,
       { route: PATHS.departmentHead.dashboard },
@@ -233,7 +228,7 @@ describe('Sidebar', () => {
   });
 
   it('exposes the full user name as a tooltip for truncated names', () => {
-    renderSidebar({ userName: 'Dr. Farhan Shaikh' });
-    expect(screen.getByText('Dr. Farhan Shaikh')).toHaveAttribute('title', 'Dr. Farhan Shaikh');
+    renderSidebar({ userName: 'Dr. Arifa Bhutto' });
+    expect(screen.getByText('Dr. Arifa Bhutto')).toHaveAttribute('title', 'Dr. Arifa Bhutto');
   });
 });

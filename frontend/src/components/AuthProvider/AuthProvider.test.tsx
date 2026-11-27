@@ -68,7 +68,7 @@ describe('AuthProvider', () => {
     renderAuth();
     await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('unauthenticated'));
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
-    await waitFor(() => expect(screen.getByTestId('name')).toHaveTextContent('Dr. Farhan Shaikh'));
+    await waitFor(() => expect(screen.getByTestId('name')).toHaveTextContent('Dr. Arifa Bhutto'));
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
     await waitFor(() => expect(screen.getByTestId('status')).toHaveTextContent('unauthenticated'));
     expect(screen.getByTestId('reason')).toHaveTextContent('none');

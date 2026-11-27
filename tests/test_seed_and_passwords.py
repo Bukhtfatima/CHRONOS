@@ -63,7 +63,7 @@ def test_seed_creates_the_demo_data_once(db: Session) -> None:
     assert count(TeacherAvailability) == 118
 
     hod = db.scalar(select(User).where(User.role == Role.DEPARTMENT_HEAD))
-    assert hod is not None and hod.name == "Dr. Farhan Shaikh" and hod.department_id is not None
+    assert hod is not None and hod.name == "Dr. Arifa Bhutto" and hod.department_id is not None
     first = db.scalars(select(Student).order_by(Student.student_id).limit(5)).all()
     assert [s.name for s in first] == [
         "Ayesha Siddiqui", "Hamza Khoso", "Mehwish Jatoi", "Bilal Panhwar", "Zainab Mangi",

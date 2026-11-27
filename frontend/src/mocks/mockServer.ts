@@ -37,7 +37,13 @@ export function setMockSession(userId: number | null): void {
 
 /** Public part of a user: never send the password back. */
 export function toPublicUser(user: MockUser): User {
-  const base: User = { user_id: user.user_id, name: user.name, email: user.email, role: user.role };
+  const base: User = {
+    user_id: user.user_id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    department_id: user.department_id,
+  };
   if (user.role !== 'TEACHER') return base;
   const teacher = state.db.teachers.find((t) => t.user_id === user.user_id);
   return { ...base, teacher_id: teacher?.teacher_id ?? null };

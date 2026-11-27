@@ -17,7 +17,7 @@ async function openPage() {
 describe('UsersPage', () => {
   it('lists every account with role, department and status', async () => {
     const table = await openPage();
-    const row = (await within(table).findByText('Dr. Farhan Shaikh')).closest('tr');
+    const row = (await within(table).findByText('Dr. Arifa Bhutto')).closest('tr');
     expect(row).not.toBeNull();
     const cells = within(row as HTMLElement);
     expect(cells.getByText('hod.cs@usindh.edu.pk')).toBeInTheDocument();
@@ -78,7 +78,7 @@ describe('UsersPage', () => {
   it('deactivates an account', async () => {
     const user = userEvent.setup();
     await openPage();
-    await user.click(await screen.findByRole('button', { name: 'Deactivate Dr. Farhan Shaikh' }));
+    await user.click(await screen.findByRole('button', { name: 'Deactivate Dr. Arifa Bhutto' }));
     expect(await screen.findByText('Account deactivated')).toBeInTheDocument();
     expect(getDb().users.find((u) => u.user_id === HEAD_OF_DEPARTMENT)?.is_active).toBe(false);
   });

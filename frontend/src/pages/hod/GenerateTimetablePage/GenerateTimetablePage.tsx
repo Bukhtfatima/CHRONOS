@@ -7,6 +7,7 @@ import { LoadingSpinner } from '@/components/LoadingSpinner/LoadingSpinner';
 import { PageHeader } from '@/components/PageHeader/PageHeader';
 import { useToast } from '@/components/Toast/useToast';
 import { useDepartments } from '@/hooks/useAcademicData';
+import { useAuth } from '@/hooks/useAuth';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useGenerateTimetable, useTimetable, useTimetableConflicts } from '@/hooks/useTimetables';
 import type { Department, GenerateTimetableResponse, Id } from '@/types';
@@ -32,6 +33,7 @@ export function GenerateTimetablePage() {
   const [initialType] = useState(() => parseTimetableType(searchParams.get('type')));
   const timetableId = parseTimetableId(searchParams.get('id'));
 
+  const { user } = useAuth();
   const departments = useDepartments(DEPARTMENT_PARAMS);
   const generate = useGenerateTimetable();
   const [generated, setGenerated] = useState<GenerateTimetableResponse | null>(null);
@@ -71,14 +73,22 @@ export function GenerateTimetablePage() {
   );
 
   const departmentList = departments.data?.items;
+  // A Department Head may only generate for their own department (the server refuses others),
+  // so the form offers just that one; other roles see every department.
+  const ownDepartment = user?.department_id;
+  const selectable = useMemo(() => {
+    if (!departmentList || !ownDepartment) return departmentList;
+    const own = departmentList.filter((d) => d.department_id === ownDepartment);
+    return own.length > 0 ? own : departmentList;
+  }, [departmentList, ownDepartment]);
 
   // Keep the form mounted while departments are known, even if a background refetch fails,
   // so a temporary network error never wipes the user's settings.
   let settings;
-  if (departmentList && departmentList.length > 0) {
+  if (selectable && selectable.length > 0) {
     settings = (
       <SettingsForm
-        departments={departmentList}
+        departments={selectable}
         initialType={initialType}
         isGenerating={generate.isPending}
         onGenerate={handleGenerate}

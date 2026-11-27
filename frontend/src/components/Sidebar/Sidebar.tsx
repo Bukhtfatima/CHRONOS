@@ -10,7 +10,7 @@ import './Sidebar.css';
 export interface SidebarProps {
   /** Role of the signed-in user; decides which menu items are shown. */
   role: Role;
-  /** Full display name of the signed-in user, e.g. "Dr. Farhan Shaikh". */
+  /** Full display name of the signed-in user, e.g. "Dr. Arifa Bhutto". */
   userName: string;
   /** Called when the user presses "Sign out". */
   onSignOut: () => void;

@@ -37,7 +37,7 @@ DEPARTMENTS = ["Software Engineering", "Computer Science", "Information Technolo
 # (name, email, role)
 STAFF = [
     ("Admin Office", "admin@usindh.edu.pk", Role.ADMINISTRATOR),
-    ("Dr. Farhan Shaikh", "hod.cs@usindh.edu.pk", Role.DEPARTMENT_HEAD),
+    ("Dr. Arifa Bhutto", "hod.cs@usindh.edu.pk", Role.DEPARTMENT_HEAD),
 ]
 
 # (teacher_id, name, email, designation)

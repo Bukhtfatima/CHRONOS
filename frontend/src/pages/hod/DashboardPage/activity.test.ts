@@ -14,7 +14,7 @@ const change = (overrides: Partial<ChangeHistory>): ChangeHistory => ({
   change_id: 99,
   entry_id: 212,
   changed_by: 1,
-  changed_by_name: 'Dr. Farhan Shaikh',
+  changed_by_name: 'Dr. Arifa Bhutto',
   changed_by_role: 'DEPARTMENT_HEAD',
   old_values: {},
   new_values: {},
@@ -36,7 +36,7 @@ describe('describeChange (seeded change history)', () => {
     [1, 'approved Class timetable v3 for Semester 6.'],
   ])('change %i', (id, action) => {
     expect(describeChange(seeded(id), db.timetables)).toEqual({
-      actor: 'Dr. Farhan Shaikh',
+      actor: 'Dr. Arifa Bhutto',
       action,
     });
   });

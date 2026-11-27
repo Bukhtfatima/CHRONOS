@@ -22,7 +22,7 @@ describe('time utils', () => {
 
 describe('initials', () => {
   it('skips honorifics', () => {
-    expect(initials('Dr. Farhan Shaikh')).toBe('FS');
+    expect(initials('Dr. Arifa Bhutto')).toBe('AB');
     expect(initials('Engr. Imran Chandio')).toBe('IC');
     expect(initials('Admin Office')).toBe('AO');
     expect(initials('Ayesha')).toBe('A');

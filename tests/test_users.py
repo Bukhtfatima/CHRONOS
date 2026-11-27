@@ -11,7 +11,7 @@ def test_admin_creates_department_head_and_admin_accounts(
 ) -> None:  # type: ignore[no-untyped-def]
     a = api(admin)
     body = {
-        "name": "Dr. Farhan Shaikh",
+        "name": "Dr. Arifa Bhutto",
         "email": "Farhan@usindh.edu.pk",
         "role": "DEPARTMENT_HEAD",
         "department_id": department.department_id,

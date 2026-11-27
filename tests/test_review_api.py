@@ -370,7 +370,7 @@ def test_change_history_is_paginated_and_scoped(  # type: ignore[no-untyped-def]
     assert (body["total"], body["page"], body["page_size"], len(body["items"])) == (3, 1, 2, 2)
     newest = body["items"][0]
     assert newest["new_values"] == {"status": "Approved"}
-    assert newest["changed_by_name"] == "Dr. Farhan Shaikh"
+    assert newest["changed_by_name"] == "Dr. Arifa Bhutto"
     assert newest["changed_by_role"] == "DEPARTMENT_HEAD"
     assert len(hod.get("/api/change-history?page=2&page_size=2").json()["items"]) == 1
 

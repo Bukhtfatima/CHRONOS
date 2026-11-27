@@ -143,7 +143,7 @@ def hod(db: Session, department):  # type: ignore[no-untyped-def]
         "hod@usindh.edu.pk",
         Role.DEPARTMENT_HEAD,
         department.department_id,
-        name="Dr. Farhan Shaikh",
+        name="Dr. Arifa Bhutto",
     )
 
 

@@ -27,7 +27,7 @@ describe('mock API – auth', () => {
   it('logs in with the design accounts and rejects wrong passwords generically', async () => {
     const user = await authApi.login({ email: 'HOD.CS@usindh.edu.pk', password: MOCK_PASSWORD });
     expect(user).toEqual(
-      expect.objectContaining({ name: 'Dr. Farhan Shaikh', role: 'DEPARTMENT_HEAD' }),
+      expect.objectContaining({ name: 'Dr. Arifa Bhutto', role: 'DEPARTMENT_HEAD' }),
     );
     expect(user).not.toHaveProperty('password');
     await expect(

@@ -190,7 +190,7 @@ function describeEntryEdit(change: ChangeHistory): string {
   }
 }
 
-/** Readable sentence for one change history row, e.g. "Dr. Farhan Shaikh" + "published …". */
+/** Readable sentence for one change history row, e.g. "Dr. Arifa Bhutto" + "published …". */
 export function describeChange(
   change: ChangeHistory,
   timetables: readonly Timetable[] = [],
