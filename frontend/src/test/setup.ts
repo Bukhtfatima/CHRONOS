@@ -8,8 +8,8 @@ import { FakeBroadcastChannel, resetBroadcastChannels } from './fakeBroadcastCha
 // Cross-tab session sync (hooks/sessionChannel.ts) uses an in-file fake, never Node's real one.
 globalThis.BroadcastChannel = FakeBroadcastChannel as unknown as typeof BroadcastChannel;
 
-// Lazy-loaded pages can take over 1 s to import on a cold run.
-configure({ asyncUtilTimeout: 3000 });
+// Lazy-loaded pages can take several seconds to import on a cold run on a busy machine.
+configure({ asyncUtilTimeout: 8000 });
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 afterEach(() => {

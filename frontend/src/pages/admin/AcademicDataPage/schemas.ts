@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ROOM_TYPES, WEEKDAYS } from '@/types';
 import { isTime24, toMinutes } from '@/utils/time';
-import { emailSchema } from '@/utils/validation';
+import { emailSchema, newPasswordSchema } from '@/utils/validation';
 
 /**
  * Zod rules for the Add / Edit record forms (FR-06 – FR-13). Form values stay strings because
@@ -13,6 +13,8 @@ export type FormMode = 'create' | 'edit';
 
 /** Semesters a record can belong to ("Semester 1" … "Semester 8"). */
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+/** Classes per week a course can have (the backend allows 1–10). */
+export const WEEKLY_SESSIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 export const DEFAULT_PROGRAM = 'BS Software Engineering';
 
 export const DUPLICATE_ID_MESSAGE = 'A record with this ID already exists.';
@@ -124,12 +126,28 @@ const optionalTeacherEmail = z
   .trim()
   .refine((value) => value === '' || emailSchema.safeParse(value).success, INVALID_EMAIL_MESSAGE);
 
+/**
+ * Optional first password, checked against NFR-15 when given. On edit the field is hidden and
+ * never sent: the Administrator resets passwords on the Users page.
+ */
+const optionalPassword = z.string().superRefine((value, ctx) => {
+  if (value === '') return;
+  const result = newPasswordSchema.safeParse(value);
+  if (!result.success) {
+    ctx.addIssue({
+      code: 'custom',
+      message: result.error.issues[0]?.message ?? 'Enter a stronger password.',
+    });
+  }
+});
+
 /** The email is needed to create the teacher's login account; on edit it may stay empty. */
 export function teacherSchema(mode: FormMode) {
   return z.object({
     teacher_id: mode === 'edit' ? lockedId() : recordId('teacher ID', 'T-001'),
     ...teacherBase,
     email: mode === 'create' ? teacherEmail : optionalTeacherEmail,
+    password: mode === 'create' ? optionalPassword : z.string(),
   });
 }
 export type TeacherFormValues = z.infer<ReturnType<typeof teacherSchema>>;
@@ -146,6 +164,11 @@ export const courseSchema = z.object({
   course_title: text('Enter the course title.', 150, 2),
   department_id: department(),
   semester: semester(),
+  teacher_id: z.string(),
+  weekly_sessions: z.string().refine((value) => WEEKLY_SESSIONS.some((n) => String(n) === value), {
+    message: 'Choose 1 to 10 classes per week.',
+  }),
+  requires_lab: z.enum(['yes', 'no'], { message: 'Choose whether the course needs a lab.' }),
 });
 export type CourseFormValues = z.infer<typeof courseSchema>;
 

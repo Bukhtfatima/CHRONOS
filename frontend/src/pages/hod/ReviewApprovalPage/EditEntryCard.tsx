@@ -15,7 +15,7 @@ import { useUpdateTimetableEntry } from '@/hooks/useTimetables';
 import type { Classroom, Teacher, Timetable, TimetableEntry } from '@/types';
 import { findEntryConflicts, type EntryConflict } from '@/utils/conflicts';
 import { formatDate } from '@/utils/date';
-import { actionErrorMessage } from '@/utils/errors';
+import { actionErrorMessage, serverConflicts } from '@/utils/errors';
 import { ShowMoreList } from '../shared/ShowMoreList';
 import {
   buildCandidate,
@@ -183,6 +183,7 @@ function EditEntryForm({ entry, entries, rooms, teachers, readOnly, period }: Ed
         title: actionErrorMessage(error, {
           409: 'This change conflicts with another entry. The original entry was kept.',
         }),
+        message: serverConflicts(error)[0],
       });
     }
   });

@@ -11,6 +11,7 @@ import { PasswordInput } from '@/components/FormField/PasswordInput';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { useAuth } from '@/hooks/useAuth';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useSetupStatus } from '@/hooks/useSetupStatus';
 import { PATHS, postLoginPath } from '@/routes/paths';
 import { loginSchema, type LoginFormValues } from '@/utils/validation';
 import './LoginPage.css';
@@ -47,6 +48,8 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [submitError, setSubmitError] = useState<SubmitError | null>(null);
+  // A fresh installation has no accounts yet: send the first visitor to first-run setup.
+  const setupStatus = useSetupStatus(status === 'unauthenticated');
 
   const {
     register,
@@ -60,6 +63,8 @@ export function LoginPage() {
   });
 
   const from = (location.state as { from?: unknown } | null)?.from;
+
+  if (setupStatus.data?.needs_setup) return <Navigate to={PATHS.setup} replace />;
 
   // Already signed in: go straight to the user's own dashboard.
   if (status === 'authenticated' && role) {

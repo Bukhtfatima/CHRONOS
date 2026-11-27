@@ -97,16 +97,30 @@ export function AuthProvider({ children, idleTimeoutMs = IDLE_TIMEOUT_MS }: Auth
     [clearSession],
   );
 
-  const login = useCallback(
-    async (credentials: Parameters<AuthContextValue['login']>[0]) => {
-      const signedIn = await authApi.login(credentials);
-      // Never show the previous user's cached data to the next user.
+  /** Stores a freshly signed-in user; never shows the previous user's cached data. */
+  const startSession = useCallback(
+    (signedIn: User) => {
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'auth' });
       queryClient.setQueryData<User | null>(queryKeys.auth.me, signedIn);
       setSignOutReason(null);
       return signedIn;
     },
     [queryClient],
+  );
+
+  const login = useCallback(
+    async (credentials: Parameters<AuthContextValue['login']>[0]) =>
+      startSession(await authApi.login(credentials)),
+    [startSession],
+  );
+
+  const setup = useCallback(
+    async (body: Parameters<AuthContextValue['setup']>[0]) => {
+      const admin = startSession(await authApi.setup(body));
+      queryClient.setQueryData(queryKeys.auth.setup, { needs_setup: false });
+      return admin;
+    },
+    [startSession, queryClient],
   );
 
   // Any 401 from a protected endpoint ends the session (NFR-13).
@@ -127,12 +141,13 @@ export function AuthProvider({ children, idleTimeoutMs = IDLE_TIMEOUT_MS }: Auth
       user,
       role: user?.role ?? null,
       login,
+      setup,
       logout,
       isSigningOut,
       signOutReason,
       retrySession,
     }),
-    [status, user, login, logout, isSigningOut, signOutReason, retrySession],
+    [status, user, login, setup, logout, isSigningOut, signOutReason, retrySession],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

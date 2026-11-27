@@ -19,7 +19,7 @@ cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
 `.env` contains only one setting:
 
 ```bash
-VITE_API_BASE_URL=http://localhost:8000   # where the FastAPI backend runs
+VITE_API_BASE_URL=/api   # the FastAPI backend, through the Vite dev proxy
 ```
 
 Never put secrets in `.env`. Everything in a `VITE_` variable is visible in the browser.
@@ -27,7 +27,7 @@ Never put secrets in `.env`. Everything in a `VITE_` variable is visible in the 
 ## 2. Run with the mock API (no backend needed)
 
 ```bash
-npm run dev
+npm run dev:mock
 ```
 
 Open http://localhost:5173. In this mode **Mock Service Worker** answers every API call with
@@ -46,13 +46,22 @@ The mocks are **never** included in a production build.
 
 ## 3. Run against the FastAPI backend
 
-1. Start the backend, e.g. on `http://localhost:8000`.
-2. Set `VITE_API_BASE_URL` in `.env` to the backend URL.
-3. Start the dev server **without mocks**:
+1. Start PostgreSQL and the backend on `http://127.0.0.1:8000` (see `../backend/README.md`).
+2. Keep `VITE_API_BASE_URL=/api` in `.env`.
+3. Start the dev server:
 
    ```bash
-   npm run dev:backend
+   npm run dev
    ```
+
+Vite forwards every `/api` request to the backend (`server.proxy` in `vite.config.ts`), so
+the browser only talks to `http://localhost:5173` and the session cookie is first-party. Set
+the `CHRONOS_API_PROXY` environment variable to forward to another address. The mock API is
+switched off whenever `VITE_API_BASE_URL` is set, except in `npm run dev:mock`.
+
+On a fresh database the sign-in page opens **first-run setup**, which creates the first
+Administrator. The Administrator then creates Department Head accounts on the **Users** page
+and teacher accounts on the **Teachers** tab.
 
 ### What the backend must provide
 
@@ -60,10 +69,9 @@ The mocks are **never** included in a production build.
   SameSite=Strict** cookie. The frontend never reads or stores tokens.
 - **CSRF token.** The backend also sets a readable (non-httpOnly) cookie named `csrf_token`.
   The frontend sends its value in an `X-CSRF-Token` header on every POST, PUT, PATCH and DELETE.
-- **CORS.** The frontend (`:5173`) and the API (`:8000`) are different origins, so the backend
-  must allow the frontend origin, with credentials (`Access-Control-Allow-Credentials: true`)
-  and the `X-CSRF-Token` and `Content-Type` headers. Browsers send preflight requests for
-  uploads and other writes.
+- **Same origin.** In development the Vite proxy serves the API under the frontend's own
+  origin; in production put both behind one HTTPS reverse proxy, or allow the frontend origin
+  in the backend's CORS settings (with credentials and the `X-CSRF-Token` header).
 - **401 on an expired session.** Any 401 from a protected endpoint signs the user out.
   The frontend also signs users out after 15 minutes of inactivity (NFR-13).
 - **Error bodies** are never shown to users. The frontend shows generic messages, so do not

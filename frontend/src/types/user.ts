@@ -1,4 +1,4 @@
-import type { Id } from './common';
+import type { Id, IsoDateTime } from './common';
 
 /** The three authenticated roles (SRS 4.2.3). Students are NOT users (BR-16). */
 export const ROLES = ['ADMINISTRATOR', 'DEPARTMENT_HEAD', 'TEACHER'] as const;
@@ -17,6 +17,8 @@ export interface User {
    * so teacher pages can find their own classes. Null/absent for other roles.
    */
   teacher_id?: string | null;
+  /** Department of a Department Head or Teacher; null for Administrators. */
+  department_id?: Id | null;
 }
 
 /** Body of POST /auth/login. The server responds by setting an httpOnly session cookie. */
@@ -24,4 +26,54 @@ export interface LoginRequest {
   email: string;
   password: string;
   remember_me?: boolean;
+}
+
+/** GET /auth/setup: true until the first Administrator exists (first-run setup). */
+export interface SetupStatus {
+  needs_setup: boolean;
+}
+
+/** POST /auth/setup: creates the first Administrator and signs them in. */
+export interface SetupRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+/** A sign-in account as the Administrator sees it on the Users page (GET /users). */
+export interface UserAccount {
+  user_id: Id;
+  name: string;
+  email: string;
+  role: Role;
+  department_id: Id | null;
+  teacher_id: string | null;
+  is_active: boolean;
+  created_at: IsoDateTime;
+  last_login_at: IsoDateTime | null;
+}
+
+/** POST /users. Teacher accounts are created with their teacher record (Teachers tab). */
+export interface CreateUserRequest {
+  name: string;
+  email: string;
+  role: Exclude<Role, 'TEACHER'>;
+  department_id?: Id | null;
+  password: string;
+}
+
+/** PATCH /users/{id} */
+export interface UpdateUserRequest {
+  name?: string;
+  email?: string;
+  department_id?: Id | null;
+  is_active?: boolean;
+}
+
+/** GET /users filters. */
+export interface UserListParams {
+  page: number;
+  page_size: number;
+  search?: string;
+  role?: Role;
 }

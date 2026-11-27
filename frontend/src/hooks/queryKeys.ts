@@ -14,6 +14,7 @@ import type {
 export const queryKeys = {
   auth: {
     me: ['auth', 'me'] as const,
+    setup: ['auth', 'setup'] as const,
   },
   resource: {
     all: (name: string) => [name] as const,
@@ -40,6 +41,10 @@ export const queryKeys = {
   changeHistory: {
     all: ['change-history'] as const,
     list: (params: ChangeHistoryParams) => ['change-history', 'list', params] as const,
+  },
+  users: {
+    all: ['users'] as const,
+    list: (params?: object) => ['users', 'list', params ?? {}] as const,
   },
   public: {
     all: ['public'] as const,

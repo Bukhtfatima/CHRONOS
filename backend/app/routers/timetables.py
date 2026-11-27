@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from backend.api.deps import AppSettings, DbSession, require_role
@@ -11,7 +12,7 @@ from backend.api.roles import AnyStaff
 from backend.app.models import Role, Timetable, TimetableEntry, TimetableStatus, TimetableType, User
 from backend.app.schemas import timetables as s
 from backend.app.schemas.review import RejectRequest
-from backend.services import review
+from backend.services import export, review
 from backend.services import timetables as service
 from backend.services.conflict_checker import count_by_type
 from backend.services.scheduling_common import ConflictItem
@@ -52,6 +53,24 @@ def report_out(timetable: Timetable, conflicts: Sequence[ConflictItem]) -> s.Con
             for c in conflicts
         ],
         counts=count_by_type(conflicts),  # type: ignore[arg-type]
+    )
+
+
+def export_response(
+    timetable: Timetable, db: Session, fmt: export.ExportFormat
+) -> StreamingResponse:
+    """Builds the file in memory and streams it with a safe attachment filename."""
+    file = export.export(
+        timetable, timetable.department.department_name, service.entries_of(db, timetable), fmt
+    )
+    return StreamingResponse(
+        iter([file.content]),
+        media_type=file.media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{file.filename}"',
+            "Content-Length": str(len(file.content)),
+            "Cache-Control": "no-store",
+        },
     )
 
 
@@ -120,6 +139,21 @@ def get_timetable(
     db: DbSession, user: AnyStaff, timetable_id: TimetableId
 ) -> s.TimetableWithEntriesOut:
     return with_entries(db, service.get_timetable(db, user, timetable_id))
+
+
+@router.get(
+    "/{timetable_id}/export",
+    response_class=StreamingResponse,
+    responses={200: {"content": {export.XLSX_MEDIA_TYPE: {}, export.PDF_MEDIA_TYPE: {}}}},
+)
+def export_timetable(
+    db: DbSession,
+    user: AnyStaff,
+    timetable_id: TimetableId,
+    fmt: Annotated[export.ExportFormat, Query(alias="format")],
+) -> StreamingResponse:
+    """FR-55 – FR-59: Excel or PDF. Teachers can only export published timetables."""
+    return export_response(service.get_timetable(db, user, timetable_id), db, fmt)
 
 
 @router.post("/{timetable_id}/validate", response_model=s.ConflictReportOut)

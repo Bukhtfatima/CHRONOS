@@ -256,6 +256,8 @@ describe('AcademicDataPage – tabs', () => {
       'Course Title',
       'Department',
       'Semester',
+      'Teacher',
+      'Classes / Week',
       'Actions',
     ]);
 

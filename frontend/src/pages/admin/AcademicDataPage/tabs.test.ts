@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { buildLookups } from './academicUtils';
-import { AVAILABILITY_TAB, ENROLLMENTS_TAB, ROOMS_TAB, STUDENTS_TAB, TEACHERS_TAB } from './tabs';
+import {
+  AVAILABILITY_TAB,
+  COURSES_TAB,
+  ENROLLMENTS_TAB,
+  ROOMS_TAB,
+  STUDENTS_TAB,
+  TEACHERS_TAB,
+} from './tabs';
 
 const lookups = buildLookups(
   [{ department_id: 1, department_name: 'Software Engineering' }],
@@ -11,6 +18,9 @@ const lookups = buildLookups(
       course_code: 'SE-361',
       course_title: 'Software Construction',
       semester: 6,
+      teacher_id: 'T-001',
+      weekly_sessions: 3,
+      requires_lab: false,
     },
   ],
   [
@@ -75,6 +85,7 @@ describe('tab configs', () => {
       teacher_id: 'T-001',
       name: 'Dr. Rabia Abro',
       email: '',
+      password: '',
       department_id: '1',
       designation: 'Professor',
     };
@@ -83,6 +94,49 @@ describe('tab configs', () => {
       'email',
       'rabia@usindh.edu.pk',
     );
+  });
+
+  it('send a teacher password only when one was entered, never on edit', () => {
+    const values = {
+      teacher_id: 'T-009',
+      name: 'Ms. Aisha Khan',
+      email: 'aisha@usindh.edu.pk',
+      password: '',
+      department_id: '1',
+      designation: 'Lecturer',
+    };
+    expect(TEACHERS_TAB.toCreateBody(values)).not.toHaveProperty('password');
+    expect(TEACHERS_TAB.toCreateBody({ ...values, password: 'Secret-2026' })).toHaveProperty(
+      'password',
+      'Secret-2026',
+    );
+    expect(TEACHERS_TAB.toUpdateBody({ ...values, password: 'Secret-2026' })).not.toHaveProperty(
+      'password',
+    );
+  });
+
+  it('convert course scheduling fields for the API', () => {
+    const values = {
+      course_code: 'SE-361',
+      course_title: 'Software Construction',
+      department_id: '1',
+      semester: '6',
+      teacher_id: '',
+      weekly_sessions: '2',
+      requires_lab: 'yes' as const,
+    };
+    expect(COURSES_TAB.toCreateBody(values)).toEqual({
+      course_code: 'SE-361',
+      course_title: 'Software Construction',
+      department_id: 1,
+      semester: 6,
+      teacher_id: null,
+      weekly_sessions: 2,
+      requires_lab: true,
+    });
+    expect(COURSES_TAB.toUpdateBody({ ...values, teacher_id: 'T-001' })).toMatchObject({
+      teacher_id: 'T-001',
+    });
   });
 
   it('show names instead of ids for enrollments and availability', () => {

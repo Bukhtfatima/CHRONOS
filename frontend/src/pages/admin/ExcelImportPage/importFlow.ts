@@ -13,8 +13,12 @@ export const IMPORT_STEP_TITLES = [
 /** Template sheets and their columns, in the order of the design. */
 export const TEMPLATE_SHEETS: ReadonlyArray<{ sheet: ImportSheet; columns: string }> = [
   { sheet: 'Students', columns: 'Student ID, Roll Number, Name, Department, Semester' },
-  { sheet: 'Teachers', columns: 'Teacher ID, Name, Department, Designation' },
-  { sheet: 'Courses', columns: 'Course Code, Course Title, Department, Semester' },
+  { sheet: 'Teachers', columns: 'Teacher ID, Name, Department, Designation, Email' },
+  {
+    sheet: 'Courses',
+    columns:
+      'Course Code, Course Title, Department, Semester (optional: Teacher ID, Weekly Sessions, Needs Lab)',
+  },
   { sheet: 'Enrollments', columns: 'Student ID, Course Code' },
   { sheet: 'Classrooms', columns: 'Room ID, Room Name, Capacity, Room Type' },
   { sheet: 'Availability', columns: 'Teacher ID, Day, Start Time, End Time' },

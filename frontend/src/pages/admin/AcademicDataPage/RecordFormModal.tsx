@@ -188,8 +188,10 @@ function RecordForm<R extends TabId, V extends FieldValues>({
       <fieldset className="academic-form__fields" disabled={disabled}>
         <legend className="sr-only">{`${mode === 'edit' ? 'Edit' : 'Add'} ${config.singular}`}</legend>
         {config.fields.map((field) => {
+          if (mode === 'edit' && field.createOnly) return null;
           const locked = isLocked(field);
-          const optional = mode === 'edit' && field.optionalOnEdit === true;
+          const optional =
+            field.optional === true || (mode === 'edit' && field.optionalOnEdit === true);
           const hint = (mode === 'edit' ? field.editHint : undefined) ?? field.hint;
           return (
             <FormField

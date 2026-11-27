@@ -1,0 +1,51 @@
+/* Users – same toolbar and table look as Academic Data (academic() in docs/chronos.html) */
+
+.users-toolbar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: var(--space-4);
+}
+
+.users-toolbar__search {
+  flex: 1;
+  min-width: 0;
+}
+
+.users-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.users-name__email {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.users-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.users-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.users-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .users-toolbar {
+    flex-direction: column;
+  }
+}

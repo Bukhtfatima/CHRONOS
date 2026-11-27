@@ -21,6 +21,8 @@ from backend.app.main import create_app
 from backend.config import Settings, get_settings
 from backend.db.session import get_db
 
+pytest_plugins = ["tests.timetable_data"]
+
 ROOT = Path(__file__).resolve().parent.parent
 ALEMBIC_INI = ROOT / "backend" / "alembic.ini"
 

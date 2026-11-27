@@ -39,7 +39,8 @@ function createResourceApi<T, K extends Key, C, U = Partial<C>, P extends object
 }
 
 export type CreateStudent = Student;
-export type CreateTeacher = Omit<Teacher, 'user_id'> & { email: string };
+/** The password is optional: without one the Administrator sets it later on the Users page. */
+export type CreateTeacher = Omit<Teacher, 'user_id'> & { email: string; password?: string };
 export type CreateCourse = Omit<Course, 'course_id'>;
 export type CreateDepartment = Omit<Department, 'department_id'>;
 export type CreateClassroom = Classroom;

@@ -18,3 +18,17 @@ export function actionErrorMessage(
   if (error instanceof ApiError) return byStatus[error.status] ?? error.message;
   return fallback ?? GENERIC_ERROR_MESSAGE;
 }
+
+/**
+ * Conflict descriptions the server sent with a 409 (e.g. a refused timetable edit). These are
+ * scheduling messages written by the backend ("Room 112 is booked for SE-361 …"), never raw
+ * errors. They are rendered as plain text.
+ */
+export function serverConflicts(error: unknown): string[] {
+  if (!(error instanceof ApiError) || error.status !== 409) return [];
+  const conflicts = (error.body as { conflicts?: unknown } | undefined)?.conflicts;
+  if (!Array.isArray(conflicts)) return [];
+  return conflicts
+    .map((c) => (c as { description?: unknown })?.description)
+    .filter((d): d is string => typeof d === 'string' && d.length > 0 && d.length <= 300);
+}

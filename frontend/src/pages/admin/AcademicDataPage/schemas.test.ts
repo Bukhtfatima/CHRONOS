@@ -91,6 +91,7 @@ describe('teacherSchema', () => {
     teacher_id: 'T-007',
     name: 'Dr. Sana Memon',
     email: 'sana@usindh.edu.pk',
+    password: '',
     department_id: '1',
     designation: 'Lecturer',
   };
@@ -115,6 +116,17 @@ describe('teacherSchema', () => {
     expect(teacherSchema('edit').parse({ ...teacher, email: '  ' }).email).toBe('');
   });
 
+  it('accepts an empty first password, but checks one that is given (NFR-15)', () => {
+    expect(errorsOf(teacherSchema('create'), { ...teacher, password: '' })).toEqual({});
+    expect(errorsOf(teacherSchema('create'), { ...teacher, password: 'Secret-2026' })).toEqual({});
+    expect(errorsOf(teacherSchema('create'), { ...teacher, password: 'short' }).password).toBe(
+      'Use at least 8 characters.',
+    );
+    expect(
+      errorsOf(teacherSchema('create'), { ...teacher, password: 'alllowercase1' }).password,
+    ).toBe('Include at least one uppercase letter.');
+  });
+
   it('requires the designation', () => {
     expect(errorsOf(teacherSchema('create'), { ...teacher, designation: ' ' }).designation).toBe(
       'Enter the designation.',
@@ -128,10 +140,20 @@ describe('courseSchema', () => {
     course_title: 'Software Construction',
     department_id: '1',
     semester: '6',
+    teacher_id: '',
+    weekly_sessions: '3',
+    requires_lab: 'no',
   };
 
   it('accepts codes like SE-361 and upper-cases them', () => {
     expect(courseSchema.parse(course).course_code).toBe('SE-361');
+  });
+
+  it('allows no teacher yet, but checks classes per week and the lab choice', () => {
+    expect(errorsOf(courseSchema, course)).toEqual({});
+    const errors = errorsOf(courseSchema, { ...course, weekly_sessions: '11', requires_lab: '' });
+    expect(errors.weekly_sessions).toBe('Choose 1 to 10 classes per week.');
+    expect(errors.requires_lab).toBe('Choose whether the course needs a lab.');
   });
 
   it('rejects other code formats', () => {
@@ -246,6 +268,7 @@ describe('edit-mode schemas', () => {
       teacher_id: 'teacher-1',
       name: 'Dr. Sana Memon',
       email: '',
+      password: '',
       department_id: '1',
       designation: 'Lecturer',
     };

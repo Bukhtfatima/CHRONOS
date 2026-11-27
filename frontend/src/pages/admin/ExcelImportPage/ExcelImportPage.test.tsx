@@ -55,7 +55,14 @@ describe('ExcelImportPage', () => {
     expect(currentStep()).toHaveTextContent('Download template');
 
     expect(screen.getByRole('heading', { name: '1 · Download the template' })).toBeInTheDocument();
-    expect(screen.getByText('Course Code, Course Title, Department, Semester')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Course Code, Course Title, Department, Semester (optional: Teacher ID, Weekly Sessions, Needs Lab)',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Teacher ID, Name, Department, Designation, Email'),
+    ).toBeInTheDocument();
     expect(screen.getByText('Teacher ID, Day, Start Time, End Time')).toBeInTheDocument();
     expect(screen.getByText('Classrooms')).toBeInTheDocument();
     expect(screen.getByText('Course codes and teacher IDs already exist')).toBeInTheDocument();

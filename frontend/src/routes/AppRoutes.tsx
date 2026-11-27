@@ -12,6 +12,8 @@ const PublicTimetablesPage = lazyPage(
   () => import('@/pages/PublicTimetablesPage/PublicTimetablesPage'),
   'PublicTimetablesPage',
 );
+const SetupPage = lazyPage(() => import('@/pages/SetupPage/SetupPage'), 'SetupPage');
+const UsersPage = lazyPage(() => import('@/pages/admin/UsersPage/UsersPage'), 'UsersPage');
 const NotFoundPage = lazyPage(() => import('@/pages/NotFoundPage/NotFoundPage'), 'NotFoundPage');
 
 const DashboardPage = lazyPage(
@@ -59,6 +61,7 @@ export function AppRoutes() {
 
         {/* Public */}
         <Route path={PATHS.login} element={<LoginPage />} />
+        <Route path={PATHS.setup} element={<SetupPage />} />
         <Route path={PATHS.publicTimetables} element={<PublicTimetablesPage />} />
 
         {/* Signed in: shared shell, then one guard per role */}
@@ -80,6 +83,7 @@ export function AppRoutes() {
               />
               <Route path={PATHS.administrator.academicData} element={<AcademicDataPage />} />
               <Route path={PATHS.administrator.excelImport} element={<ExcelImportPage />} />
+              <Route path={PATHS.administrator.users} element={<UsersPage />} />
             </Route>
             <Route element={<ProtectedRoute allow={['TEACHER']} />}>
               <Route

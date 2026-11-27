@@ -32,7 +32,10 @@ export const MOCK_PASSWORD = 'Chronos2026';
 
 export interface MockUser extends User {
   password: string;
-  department_id: number;
+  department_id: number | null;
+  is_active?: boolean;
+  created_at?: string;
+  last_login_at?: string | null;
 }
 
 const DAYS: Weekday[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
@@ -62,7 +65,15 @@ const users: MockUser[] = [
     role: 'TEACHER',
   },
   { user_id: 8, name: 'Ms. Nida Rajput', email: 'nida.rajput@usindh.edu.pk', role: 'TEACHER' },
-].map((u) => ({ ...(u as User), password: MOCK_PASSWORD, department_id: 1 }));
+].map((u) => ({
+  ...(u as User),
+  password: MOCK_PASSWORD,
+  // Administrators belong to no department, like on the real backend.
+  department_id: u.role === 'ADMINISTRATOR' ? null : 1,
+  is_active: true,
+  created_at: '2026-08-20T09:00:00Z',
+  last_login_at: null,
+}));
 
 const departments: Department[] = [
   { department_id: 1, department_name: 'Software Engineering' },
@@ -95,12 +106,15 @@ const COURSE_INFO: Record<string, [number, string, string]> = {
   'HU-366': [6, 'Technical Writing', 'T-006'],
 };
 
-const courses: Course[] = Object.entries(COURSE_INFO).map(([code, [id, title]]) => ({
+const courses: Course[] = Object.entries(COURSE_INFO).map(([code, [id, title, teacherId]]) => ({
   course_id: id,
   department_id: 1,
   course_code: code,
   course_title: title,
   semester: 6,
+  teacher_id: teacherId,
+  weekly_sessions: 3,
+  requires_lab: code === 'SE-361',
 }));
 
 const rooms: Classroom[] = [

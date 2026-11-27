@@ -15,6 +15,7 @@ import {
   DEFAULT_PROGRAM,
   DUPLICATE_MESSAGES,
   SEMESTERS,
+  WEEKLY_SESSIONS,
   availabilitySchema,
   courseSchema,
   departmentSchema,
@@ -69,13 +70,17 @@ interface BaseFieldDef<V extends FieldValues> {
   idField?: boolean;
   /** Not required when editing (e.g. a teacher's email). */
   optionalOnEdit?: boolean;
+  /** Not required in either mode. */
+  optional?: boolean;
+  /** Shown only when adding a record (e.g. the first password). */
+  createOnly?: boolean;
   hint?: string;
   editHint?: string;
 }
 
 export interface TextFieldDef<V extends FieldValues> extends BaseFieldDef<V> {
   kind: 'text';
-  type?: 'text' | 'email';
+  type?: 'text' | 'email' | 'password';
   inputMode?: 'numeric' | 'text';
   placeholder?: string;
   maxLength?: number;
@@ -275,6 +280,17 @@ export const TEACHERS_TAB: TabConfig<'teachers', TeacherFormValues> = {
       hint: 'Used for the teacher’s CHRONOS sign-in.',
       editHint: 'Leave empty to keep the current email.',
     },
+    {
+      kind: 'text',
+      name: 'password',
+      label: 'Password',
+      type: 'password',
+      autoComplete: 'new-password',
+      maxLength: 128,
+      optional: true,
+      createOnly: true,
+      hint: 'At least 8 characters with an uppercase letter, a lowercase letter and a number. Leave empty to set it later on the Users page.',
+    },
     departmentField<TeacherFormValues>(),
     {
       kind: 'text',
@@ -290,6 +306,7 @@ export const TEACHERS_TAB: TabConfig<'teachers', TeacherFormValues> = {
     teacher_id: '',
     name: '',
     email: '',
+    password: '',
     department_id: departmentId,
     designation: '',
   }),
@@ -297,6 +314,7 @@ export const TEACHERS_TAB: TabConfig<'teachers', TeacherFormValues> = {
     teacher_id: row.teacher_id,
     name: row.name,
     email: '',
+    password: '',
     department_id: String(row.department_id),
     designation: row.designation,
   }),
@@ -306,6 +324,7 @@ export const TEACHERS_TAB: TabConfig<'teachers', TeacherFormValues> = {
     email: v.email,
     department_id: Number(v.department_id),
     designation: v.designation,
+    ...(v.password ? { password: v.password } : {}),
   }),
   toUpdateBody: (v) => ({
     name: v.name,
@@ -324,7 +343,7 @@ export const COURSES_TAB: TabConfig<'courses', CourseFormValues> = {
   plural: 'courses',
   searchPlaceholder: 'Search by code or title',
   hasDepartment: true,
-  lookups: ['departments'],
+  lookups: ['departments', 'teachers'],
   getId: (row) => row.course_id,
   recordLabel: (row) => `${row.course_code} ${row.course_title}`,
   columns: [
@@ -332,6 +351,17 @@ export const COURSES_TAB: TabConfig<'courses', CourseFormValues> = {
     { key: 'course_title', header: 'Course Title', value: (r) => r.course_title },
     { key: 'department', header: 'Department', value: (r, l) => l.departmentName(r.department_id) },
     { key: 'semester', header: 'Semester', value: (r) => semesterText(r.semester), nowrap: true },
+    {
+      key: 'teacher',
+      header: 'Teacher',
+      value: (r, l) => (r.teacher_id ? l.teacherName(r.teacher_id) : 'Not assigned'),
+    },
+    {
+      key: 'weekly_sessions',
+      header: 'Classes / Week',
+      value: (r) => (r.requires_lab ? `${r.weekly_sessions} (lab)` : r.weekly_sessions),
+      nowrap: true,
+    },
   ],
   fields: [
     {
@@ -344,6 +374,32 @@ export const COURSES_TAB: TabConfig<'courses', CourseFormValues> = {
     { kind: 'text', name: 'course_title', label: 'Course Title', maxLength: 150 },
     departmentField<CourseFormValues>(),
     semesterField<CourseFormValues>(),
+    {
+      kind: 'select',
+      name: 'teacher_id',
+      label: 'Teacher',
+      options: (lookups) => [{ value: '', label: 'Not assigned yet' }, ...teacherOptions(lookups)],
+      placeholder: 'Select a teacher',
+      optional: true,
+      hint: 'The timetable generator needs a teacher for every course.',
+    },
+    {
+      kind: 'select',
+      name: 'weekly_sessions',
+      label: 'Classes per Week',
+      options: () => WEEKLY_SESSIONS.map((n) => ({ value: String(n), label: String(n) })),
+      placeholder: 'Select a number',
+    },
+    {
+      kind: 'select',
+      name: 'requires_lab',
+      label: 'Needs a Lab',
+      options: () => [
+        { value: 'no', label: 'No – any lecture room' },
+        { value: 'yes', label: 'Yes – lab rooms only' },
+      ],
+      placeholder: 'Select',
+    },
   ],
   schema: () => courseSchema,
   duplicateMessage: DUPLICATE_MESSAGES.courses,
@@ -352,26 +408,35 @@ export const COURSES_TAB: TabConfig<'courses', CourseFormValues> = {
     course_title: '',
     department_id: departmentId,
     semester: '',
+    teacher_id: '',
+    weekly_sessions: '3',
+    requires_lab: 'no',
   }),
   toFormValues: (row) => ({
     course_code: row.course_code,
     course_title: row.course_title,
     department_id: String(row.department_id),
     semester: String(row.semester),
+    teacher_id: row.teacher_id ?? '',
+    weekly_sessions: String(row.weekly_sessions),
+    requires_lab: row.requires_lab ? 'yes' : 'no',
   }),
-  toCreateBody: (v) => ({
-    course_code: v.course_code,
-    course_title: v.course_title,
-    department_id: Number(v.department_id),
-    semester: Number(v.semester),
-  }),
-  toUpdateBody: (v) => ({
-    course_code: v.course_code,
-    course_title: v.course_title,
-    department_id: Number(v.department_id),
-    semester: Number(v.semester),
-  }),
+  toCreateBody: (v) => courseBody(v),
+  toUpdateBody: (v) => courseBody(v),
 };
+
+/** Form strings to the API body. An empty teacher means "not assigned yet" (null). */
+function courseBody(v: CourseFormValues) {
+  return {
+    course_code: v.course_code,
+    course_title: v.course_title,
+    department_id: Number(v.department_id),
+    semester: Number(v.semester),
+    teacher_id: v.teacher_id || null,
+    weekly_sessions: Number(v.weekly_sessions),
+    requires_lab: v.requires_lab === 'yes',
+  };
+}
 
 /* ---- Enrollments ---- */
 

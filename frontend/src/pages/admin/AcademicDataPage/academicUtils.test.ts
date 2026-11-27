@@ -96,6 +96,9 @@ describe('buildLookups', () => {
         course_code: 'SE-361',
         course_title: 'Software Construction',
         semester: 6,
+        teacher_id: 'T-001',
+        weekly_sessions: 3,
+        requires_lab: false,
       },
     ],
     [

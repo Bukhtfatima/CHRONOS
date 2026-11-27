@@ -5,6 +5,7 @@ import { importHandlers, resetPendingImports } from './api/imports';
 import { publicHandlers } from './api/public';
 import { requestHandlers } from './api/requests';
 import { timetableHandlers } from './api/timetables';
+import { userHandlers } from './api/users';
 import { apiUrl, resetMockDb } from './mockServer';
 
 export { apiUrl };
@@ -21,6 +22,7 @@ export const handlers = [
   ...academicHandlers,
   ...timetableHandlers,
   ...requestHandlers,
+  ...userHandlers,
 ];
 
 /** Restores all mock state. Called after every test. */

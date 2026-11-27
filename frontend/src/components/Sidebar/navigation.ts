@@ -27,6 +27,7 @@ export const NAV_ITEMS: Record<Role, NavItem[]> = {
   ADMINISTRATOR: [
     { label: 'Academic Data', path: PATHS.administrator.academicData, icon: 'db' },
     { label: 'Excel Import', path: PATHS.administrator.excelImport, icon: 'up' },
+    { label: 'Users', path: PATHS.administrator.users, icon: 'shield' },
   ],
   TEACHER: [
     { label: 'My Timetable', path: PATHS.teacher.myTimetable, icon: 'cal' },

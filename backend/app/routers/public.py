@@ -3,19 +3,20 @@
 Read-only, published timetables only, rate-limited to 60 requests per minute per IP.
 """
 
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Path, Query, Request
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from backend.api.deps import DbSession
 from backend.app.models import Department, TimetableType
-from backend.app.routers.timetables import entry_out
+from backend.app.routers.timetables import entry_out, export_response
 from backend.app.schemas.academic import DepartmentOut
 from backend.app.schemas.review import PublicIndexOut, PublicTimetableOut, PublishedSummaryOut
 from backend.app.schemas.timetables import TimetableOut
 from backend.core.rate_limit import limiter
-from backend.services import public, timetables
+from backend.services import export, public, timetables
 from backend.services.errors import InvalidDataError
 
 router = APIRouter(prefix="/public", tags=["public"])
@@ -56,3 +57,19 @@ def public_timetables(
     if any(value is None for value in filters):
         raise InvalidDataError("Choose a department, a semester and a timetable type.")
     return _timetable_out(db, department_id, semester, timetable_type)  # type: ignore[arg-type]
+
+
+@router.get(
+    "/timetables/{timetable_id}/export",
+    response_class=StreamingResponse,
+    responses={200: {"content": {export.PDF_MEDIA_TYPE: {}}}},
+)
+@limiter.limit(PUBLIC_RATE_LIMIT)
+def public_timetable_pdf(
+    request: Request,
+    db: DbSession,
+    timetable_id: Annotated[int, Path(ge=1)],
+    fmt: Annotated[Literal["pdf"], Query(alias="format")] = "pdf",
+) -> StreamingResponse:
+    """Students download the PDF of a PUBLISHED timetable; anything else is "not found"."""
+    return export_response(public.published_by_id(db, timetable_id), db, export.ExportFormat.PDF)

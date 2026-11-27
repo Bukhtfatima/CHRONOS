@@ -54,7 +54,7 @@ describe('Sidebar', () => {
 
   it.each<[Role, string[]]>([
     ['DEPARTMENT_HEAD', ['Dashboard', 'Generate Timetable', 'Review and Approval']],
-    ['ADMINISTRATOR', ['Academic Data', 'Excel Import']],
+    ['ADMINISTRATOR', ['Academic Data', 'Excel Import', 'Users']],
     ['TEACHER', ['My Timetable', 'Availability and Requests']],
   ])('shows only the %s menu items', (role, expected) => {
     renderSidebar({ role }, '/');

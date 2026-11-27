@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import type { LoginRequest, Role, User } from '@/types';
+import type { LoginRequest, Role, SetupRequest, User } from '@/types';
 
 /** 'error': the session could not be checked (server unreachable, 5xx, timeout). */
 export type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated' | 'error';
@@ -14,6 +14,8 @@ export interface AuthContextValue {
   role: Role | null;
   /** Signs in; resolves with the user or rejects with an ApiError (generic message). */
   login: (credentials: LoginRequest) => Promise<User>;
+  /** First-run setup: creates the first Administrator and signs them in. */
+  setup: (body: SetupRequest) => Promise<User>;
   /** Signs out on the server and clears all cached data. */
   logout: (reason?: SignOutReason) => Promise<void>;
   isSigningOut: boolean;

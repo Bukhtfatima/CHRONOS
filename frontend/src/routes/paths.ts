@@ -4,6 +4,8 @@ import type { Role } from '@/types';
 export const PATHS = {
   root: '/',
   login: '/login',
+  /** First-run setup: creates the first Administrator (only while no account exists). */
+  setup: '/setup',
   /** Public, read-only, no login (FR-70). */
   publicTimetables: '/timetables',
 
@@ -15,6 +17,7 @@ export const PATHS = {
   administrator: {
     academicData: '/admin/academic-data',
     excelImport: '/admin/import',
+    users: '/admin/users',
   },
   teacher: {
     myTimetable: '/teacher/timetable',
@@ -42,6 +45,7 @@ export const ROLES_BY_PATH: Record<string, readonly Role[]> = {
   [PATHS.departmentHead.review]: ['DEPARTMENT_HEAD'],
   [PATHS.administrator.academicData]: ['ADMINISTRATOR'],
   [PATHS.administrator.excelImport]: ['ADMINISTRATOR'],
+  [PATHS.administrator.users]: ['ADMINISTRATOR'],
   [PATHS.teacher.myTimetable]: ['TEACHER'],
   [PATHS.teacher.availability]: ['TEACHER'],
 };
