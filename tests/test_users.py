@@ -108,3 +108,31 @@ def test_change_own_password(api, teacher: User) -> None:  # type: ignore[no-unt
     assert changed.status_code == 200
     assert t.get("/api/auth/me").status_code == 200  # this session got a fresh cookie
     assert t.sign_in_elsewhere(teacher.email, "Brand-New-2026").status_code == 200
+
+
+def test_admin_edits_name_email_and_department(  # type: ignore[no-untyped-def]
+    api, db: Session, admin: User, hod: User, teacher: User, other_department: Department
+) -> None:
+    """The Users page "Edit" button: a new email signs in with the same password."""
+    a = api(admin)
+    old_email = hod.email
+    changed = a.patch(
+        f"/api/users/{hod.user_id}",
+        json={"name": "Dr. Arifa Bhutto", "email": "Arifa.Bhutto@usindh.edu.pk"},
+    )
+    assert changed.status_code == 200
+    assert changed.json()["email"] == "arifa.bhutto@usindh.edu.pk"
+    assert a.sign_in_elsewhere("arifa.bhutto@usindh.edu.pk", PASSWORD).status_code == 200
+    assert a.sign_in_elsewhere(old_email, PASSWORD).status_code == 401  # old email is gone
+
+    taken = a.patch(f"/api/users/{hod.user_id}", json={"email": admin.email})
+    assert taken.status_code == 409
+
+    moved = a.patch(
+        f"/api/users/{teacher.user_id}", json={"department_id": other_department.department_id}
+    )
+    assert moved.status_code == 200
+    db.expire_all()
+    # A teacher's department changes on the teacher record too.
+    assert teacher.teacher is not None
+    assert teacher.teacher.department_id == other_department.department_id

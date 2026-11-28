@@ -18,6 +18,7 @@ import { formatRelativeDateTime } from '@/utils/date';
 import { errorMessage } from '@/utils/errors';
 import { ROLE_LABELS } from '@/utils/labels';
 import { AccountFormModal } from './AccountFormModal';
+import { EditAccountModal } from './EditAccountModal';
 import { ResetPasswordModal } from './ResetPasswordModal';
 import './UsersPage.css';
 
@@ -38,6 +39,7 @@ export function UsersPage() {
   const [adding, setAdding] = useState(false);
   const [addFormKey, setAddFormKey] = useState(0);
   const [resetFor, setResetFor] = useState<UserAccount | null>(null);
+  const [editFor, setEditFor] = useState<UserAccount | null>(null);
   const debouncedSearch = useDebouncedValue(search.trim(), 300);
 
   const users = useUsers({
@@ -106,6 +108,14 @@ export function UsersPage() {
       nowrap: true,
       render: (a) => (
         <span className="users-actions">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => setEditFor(a)}
+            aria-label={`Edit ${a.name}`}
+          >
+            Edit
+          </Button>
           <Button
             size="sm"
             variant="secondary"
@@ -211,6 +221,12 @@ export function UsersPage() {
         key={addFormKey}
         open={adding}
         onClose={() => setAdding(false)}
+        departments={departmentList}
+      />
+      <EditAccountModal
+        key={`edit-${editFor?.user_id ?? 'closed'}`}
+        account={editFor}
+        onClose={() => setEditFor(null)}
         departments={departmentList}
       />
       <ResetPasswordModal

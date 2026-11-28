@@ -82,7 +82,17 @@ export const userHandlers = [
     if (body.is_active === false && target.user_id === admin.user_id) {
       return errorResponse(409, 'You cannot deactivate your own account.');
     }
+    if (body.email !== undefined) {
+      body.email = body.email.trim().toLowerCase();
+      const taken = getDb().users.some(
+        (u) => u.email === body.email && u.user_id !== target.user_id,
+      );
+      if (taken) return errorResponse(409, 'An account with this email already exists.');
+    }
     Object.assign(target, body);
+    // Like the backend: a teacher's department also changes on their teacher record.
+    const teacher = getDb().teachers.find((t) => t.user_id === target.user_id);
+    if (teacher && body.department_id) teacher.department_id = body.department_id;
     return HttpResponse.json(toAccount(target));
   }),
 

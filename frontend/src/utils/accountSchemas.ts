@@ -59,3 +59,19 @@ export const setupSchema = z.object({ name, email: emailSchema, ...repeatedPassw
   }),
 );
 export type SetupFormValues = z.infer<typeof setupSchema>;
+
+/** Edit an existing account: name, email and (for Heads and Teachers) the department. */
+export const editAccountSchema = z
+  .object({
+    role: z.enum(['ADMINISTRATOR', 'DEPARTMENT_HEAD', 'TEACHER']),
+    name,
+    email: emailSchema,
+    department_id: z.string(),
+  })
+  .check(
+    z.refine((values) => values.role === 'ADMINISTRATOR' || /^\d+$/.test(values.department_id), {
+      message: 'Choose a department.',
+      path: ['department_id'],
+    }),
+  );
+export type EditAccountFormValues = z.infer<typeof editAccountSchema>;

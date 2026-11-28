@@ -89,3 +89,44 @@ describe('UsersPage', () => {
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/hod/dashboard'));
   });
 });
+
+describe('UsersPage – edit account', () => {
+  it("changes a Department Head's name and email; the password stays", async () => {
+    const user = userEvent.setup();
+    await openPage();
+    await user.click(await screen.findByRole('button', { name: 'Edit Dr. Arifa Bhutto' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Edit account' }));
+    expect(dialog.getByLabelText('Email')).toHaveValue('hod.cs@usindh.edu.pk');
+
+    await user.clear(dialog.getByLabelText('Email'));
+    await user.type(dialog.getByLabelText('Email'), 'arifa.bhutto@usindh.edu.pk');
+    await user.click(dialog.getByRole('button', { name: 'Save changes' }));
+
+    expect(await screen.findByText('Account updated')).toBeInTheDocument();
+    const saved = getDb().users.find((u) => u.user_id === HEAD_OF_DEPARTMENT);
+    expect(saved).toMatchObject({ email: 'arifa.bhutto@usindh.edu.pk', name: 'Dr. Arifa Bhutto' });
+    expect(saved?.password).toBe('Chronos2026');
+  });
+
+  it('refuses an email that another account already uses', async () => {
+    const user = userEvent.setup();
+    await openPage();
+    await user.click(await screen.findByRole('button', { name: 'Edit Dr. Arifa Bhutto' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Edit account' }));
+    await user.clear(dialog.getByLabelText('Email'));
+    await user.type(dialog.getByLabelText('Email'), 'admin@usindh.edu.pk');
+    await user.click(dialog.getByRole('button', { name: 'Save changes' }));
+    expect(await dialog.findByText('Another account already uses this email.')).toBeVisible();
+    expect(getDb().users.find((u) => u.user_id === HEAD_OF_DEPARTMENT)?.email).toBe(
+      'hod.cs@usindh.edu.pk',
+    );
+  });
+
+  it('has no department for Administrators', async () => {
+    const user = userEvent.setup();
+    await openPage();
+    await user.click(await screen.findByRole('button', { name: 'Edit Admin Office' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Edit account' }));
+    expect(dialog.queryByLabelText('Department')).not.toBeInTheDocument();
+  });
+});
