@@ -415,3 +415,57 @@ def test_generation_with_the_nfr02_dataset_within_60_seconds(api, db: Session) -
     body = response.json()
     assert len(body["entries"]) == 150
     assert body["conflicts"]["conflicts"] == []
+
+
+# ---------------------------------------------------------------- semester cohort (FR-33)
+
+
+def test_courses_without_enrollments_never_overlap_the_semester(  # type: ignore[no-untyped-def]
+    api, db: Session, hod: User, semester: Department
+) -> None:
+    """A course whose enrollments were not entered yet is taken by the whole semester: it must
+    not be placed at the same time as the semester's other classes (the reported bug)."""
+    dep = semester.department_id
+    db.add_all(
+        [
+            Course(department_id=dep, course_code="SE-518", course_title="Mobile App Development",
+                   semester=6, teacher_id="T-003", weekly_sessions=2),
+            Course(department_id=dep, course_code="SE-519", course_title="Mobile App Lab",
+                   semester=6, teacher_id="T-003", weekly_sessions=1, requires_lab=True),
+        ]
+    )  # fmt: skip
+    db.flush()
+
+    response = generate(api, hod, semester)
+    assert response.status_code == 201
+    body = response.json()
+    assert body["conflicts"]["conflicts"] == []
+    slots: dict[tuple[str, str], list[str]] = {}
+    for entry in body["entries"]:
+        slots.setdefault((entry["day"], entry["start_time"]), []).append(entry["course_code"])
+    together = {slot: codes for slot, codes in slots.items() if len(codes) > 1}
+    assert together == {}, f"Semester 6 classes at the same time: {together}"
+    assert {"SE-518", "SE-519"} <= {e["course_code"] for e in body["entries"]}
+
+
+def test_conflict_check_reports_a_semester_overlap(  # type: ignore[no-untyped-def]
+    api, db: Session, hod: User, semester: Department
+) -> None:
+    """Moving a no-enrollment course onto another class of the semester is refused."""
+    dep = semester.department_id
+    db.add(Course(department_id=dep, course_code="SE-518", course_title="Mobile App Development",
+                  semester=6, teacher_id="T-003", weekly_sessions=1))  # fmt: skip
+    db.flush()
+    entries = generate(api, hod, semester).json()["entries"]
+    mobile = next(e for e in entries if e["course_code"] == "SE-518")
+    other = next(e for e in entries if e["course_code"] != "SE-518" and e["teacher_id"] != "T-003")
+    moved = api(hod).patch(
+        f"/api/timetable-entries/{mobile['entry_id']}",
+        json={
+            "date": other["date"],
+            "start_time": other["start_time"],
+            "end_time": other["end_time"],
+        },
+    )
+    assert moved.status_code == 409
+    assert any(c["conflict_type"] == "STUDENT" for c in moved.json()["conflicts"])

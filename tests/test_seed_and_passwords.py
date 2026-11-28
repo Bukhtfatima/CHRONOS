@@ -51,8 +51,8 @@ def test_seed_creates_the_demo_data_once(db: Session) -> None:
 
     assert count(User) == 8
     assert count(Student) == 120
-    assert count(Course) == 6
-    assert count(Enrollment) == 720
+    assert count(Course) == 7  # SE-361 theory and SE-361L lab are separate courses
+    assert count(Enrollment) == 840
     assert [
         s.name for s in db.scalars(select(AcademicSession).order_by(AcademicSession.start_date))
     ] == [

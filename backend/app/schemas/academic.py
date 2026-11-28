@@ -13,7 +13,9 @@ from backend.app.schemas.common import ApiModel, Code, StrictModel, Text, Time24
 
 # Institutional IDs: letters, digits and dashes, e.g. S-0001, T-001, R-112, LAB-2.
 RecordId = Code(r"^[A-Z0-9][A-Z0-9-]{0,19}$", "Use letters, digits and dashes only (e.g. S-0001).")
-CourseCode = Code(r"^[A-Z]{2,4}-\d{3}[A-Z]?$", "Use a course code like SE-361.")
+CourseCode = Code(
+    r"^[A-Z]{2,4}-\d{3}[A-Z]?$", "Use a course code like SE-361, or SE-361L for a lab."
+)
 Semester = Annotated[int, Field(ge=1, le=8)]
 DepartmentId = Annotated[int, Field(ge=1)]
 # Enums arrive as JSON strings ("MONDAY", "LAB"): allow that while numbers stay strict.

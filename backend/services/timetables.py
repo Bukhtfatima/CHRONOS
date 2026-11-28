@@ -7,7 +7,7 @@ timetables of their own department; drafts are invisible to them (FR-53).
 from collections import defaultdict
 from collections.abc import Sequence
 
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select, text, tuple_
 from sqlalchemy.orm import Session, selectinload
 
 from backend.app.models import (
@@ -16,6 +16,7 @@ from backend.app.models import (
     Course,
     Enrollment,
     Role,
+    Student,
     Teacher,
     TeacherAvailability,
     Timetable,
@@ -58,6 +59,13 @@ def timetable_name(timetable: Timetable) -> str:
 
 
 def enrolled_students(db: Session, course_ids: Sequence[int]) -> dict[int, frozenset[str]]:
+    """Students of each course, for the student-clash rule (FR-27, FR-33, BR-01).
+
+    A course without enrollments is taken by its whole semester cohort: every student of that
+    department and semester. Otherwise a course whose enrollments were not entered yet could be
+    placed at the same time as the semester's other classes. If the semester has no students in
+    the system at all, one placeholder still keeps that semester's classes apart.
+    """
     students: dict[int, set[str]] = defaultdict(set)
     if course_ids:
         for course_id, student_id in db.execute(
@@ -66,6 +74,28 @@ def enrolled_students(db: Session, course_ids: Sequence[int]) -> dict[int, froze
             )
         ):
             students[course_id].add(student_id)
+
+    missing = [course_id for course_id in course_ids if not students.get(course_id)]
+    if missing:
+        semester_of = {
+            course_id: (department_id, semester)
+            for course_id, department_id, semester in db.execute(
+                select(Course.course_id, Course.department_id, Course.semester).where(
+                    Course.course_id.in_(missing)
+                )
+            )
+        }
+        cohorts: dict[tuple[int, int], set[str]] = defaultdict(set)
+        for department_id, semester, student_id in db.execute(
+            select(Student.department_id, Student.semester, Student.student_id).where(
+                tuple_(Student.department_id, Student.semester).in_(set(semester_of.values()))
+            )
+        ):
+            cohorts[department_id, semester].add(student_id)
+        for course_id in missing:
+            key = semester_of.get(course_id)
+            if key is not None:
+                students[course_id] = cohorts.get(key) or {f"semester-{key[0]}-{key[1]}"}
     return {course_id: frozenset(students.get(course_id, ())) for course_id in course_ids}
 
 

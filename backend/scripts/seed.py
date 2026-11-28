@@ -52,7 +52,9 @@ TEACHERS = [
 
 # (code, title, teacher_id, weekly_sessions, requires_lab) – Semester 6 of Software Engineering.
 COURSES = [
-    ("SE-361", "Software Construction", "T-001", 4, True),
+    # One teacher, theory and lab: separate courses with their own codes.
+    ("SE-361", "Software Construction", "T-001", 3, False),
+    ("SE-361L", "Software Construction Lab", "T-001", 1, True),
     ("CS-363", "Database Systems", "T-002", 3, False),
     ("SE-365", "Web Engineering", "T-003", 3, False),
     ("SE-362", "Project Management", "T-004", 3, False),
@@ -224,7 +226,7 @@ def main() -> int:
             return 1
 
     print(
-        "Demo data loaded: 3 departments, 8 accounts, 6 courses, 6 rooms, 2 sessions, 120 students."
+        "Demo data loaded: 3 departments, 8 accounts, 7 courses, 6 rooms, 2 sessions, 120 students."
     )
     print("Passwords are shown ONCE. Store them safely; they are not saved anywhere.\n")
     width = max(len(email) for email in passwords)

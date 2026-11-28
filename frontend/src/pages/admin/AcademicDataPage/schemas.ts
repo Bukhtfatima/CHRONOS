@@ -39,7 +39,8 @@ export const RECORD_ID_PATTERN = /^[A-Z]{1,3}-?\d{3,6}$/;
 /** Roll numbers such as 2023-SE-001. */
 export const ROLL_NUMBER_PATTERN = /^[A-Z0-9][A-Z0-9-]{2,29}$/;
 /** Course codes such as SE-361. */
-export const COURSE_CODE_PATTERN = /^[A-Z]{2,4}-\d{3}$/;
+/** Course codes such as SE-361, with an optional letter for a separate lab course: SE-361L. */
+export const COURSE_CODE_PATTERN = /^[A-Z]{2,4}-\d{3}[A-Z]?$/;
 
 const DIGITS = /^\d+$/;
 
@@ -161,7 +162,7 @@ export const courseSchema = z.object({
     .trim()
     .toUpperCase()
     .min(1, 'Enter the course code.')
-    .regex(COURSE_CODE_PATTERN, 'Use a course code like SE-361.'),
+    .regex(COURSE_CODE_PATTERN, 'Use a course code like SE-361, or SE-361L for a lab.'),
   course_title: text('Enter the course title.', 150, 2),
   department_id: department(),
   semester: semester(),

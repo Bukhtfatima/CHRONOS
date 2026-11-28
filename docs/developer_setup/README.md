@@ -95,7 +95,7 @@ backend\.venv\Scripts\python -m backend.scripts.seed
 ```
 
 The seed refuses to run when `ENV=production` and only works on an empty database. It loads 3
-departments (all demo people and courses are in Software Engineering), 120 students, 6 courses,
+departments (all demo people and courses are in Software Engineering), 120 students, 7 courses (SE-361 theory and SE-361L lab share one teacher),
 6 rooms, 2 sessions (Fall 2026, Spring 2027), enrollments and these demo accounts:
 
 | Role | Email |

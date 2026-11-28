@@ -159,10 +159,14 @@ describe('courseSchema', () => {
     expect(errors.requires_lab).toBe('Choose whether the course needs a lab.');
   });
 
+  it('accepts a lab course code with a letter, e.g. SE-361L', () => {
+    expect(courseSchema.parse({ ...course, course_code: 'se-361l' }).course_code).toBe('SE-361L');
+  });
+
   it('rejects other code formats', () => {
     for (const code of ['SE361', 'S-361', 'SE-36', 'SOFTW-361']) {
       expect(errorsOf(courseSchema, { ...course, course_code: code }).course_code).toBe(
-        'Use a course code like SE-361.',
+        'Use a course code like SE-361, or SE-361L for a lab.',
       );
     }
   });
