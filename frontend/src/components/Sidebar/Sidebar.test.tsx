@@ -64,7 +64,7 @@ describe('Sidebar', () => {
   });
 
   it('never shows Generate Timetable to a teacher', () => {
-    renderSidebar({ role: 'TEACHER', userName: 'Dr. Rabia Abro' }, PATHS.teacher.myTimetable);
+    renderSidebar({ role: 'TEACHER', userName: 'Engr. Amir Mal' }, PATHS.teacher.myTimetable);
     expect(screen.queryByText('Generate Timetable')).not.toBeInTheDocument();
   });
 

@@ -25,7 +25,7 @@ function entry(overrides: Partial<TimetableEntry>): TimetableEntry {
     end_time: '10:00',
     course_code: 'SE-361',
     course_title: 'Software Construction',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     room_name: 'Lab 2',
     ...overrides,
   };
@@ -95,7 +95,7 @@ describe('timetableGridUtils', () => {
   it('builds accessible slot names', () => {
     const slot = { start: '08:30', end: '10:00' };
     expect(slotAccessibleName('MONDAY', slot, entry({}), { showTeacher: true })).toBe(
-      'Monday 08:30 – 10:00: SE-361 Software Construction, Dr. Rabia Abro, Lab 2',
+      'Monday 08:30 – 10:00: SE-361 Software Construction, Engr. Amir Mal, Lab 2',
     );
     expect(slotAccessibleName('MONDAY', slot, entry({}))).toBe(
       'Monday 08:30 – 10:00: SE-361 Software Construction, Lab 2',

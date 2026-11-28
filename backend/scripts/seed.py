@@ -42,7 +42,7 @@ STAFF = [
 
 # (teacher_id, name, email, designation)
 TEACHERS = [
-    ("T-001", "Dr. Rabia Abro", "rabia.abro@usindh.edu.pk", "Associate Professor"),
+    ("T-001", "Engr. Amir Mal", "amir.mal@usindh.edu.pk", "Associate Professor"),
     ("T-002", "Engr. Imran Chandio", "imran.chandio@usindh.edu.pk", "Lecturer"),
     ("T-003", "Dr. Sana Memon", "sana.memon@usindh.edu.pk", "Assistant Professor"),
     ("T-004", "Ms. Hina Soomro", "hina.soomro@usindh.edu.pk", "Lecturer"),
@@ -84,7 +84,7 @@ LAST = ["Siddiqui", "Khoso", "Jatoi", "Panhwar", "Mangi", "Memon", "Shaikh", "Ab
 WEEKDAYS = [Weekday.MONDAY, Weekday.TUESDAY, Weekday.WEDNESDAY, Weekday.THURSDAY, Weekday.FRIDAY]
 SLOTS = [(time(8, 30), time(10, 0)), (time(10, 0), time(11, 30)),
          (time(12, 0), time(13, 30)), (time(13, 30), time(15, 0))]  # fmt: skip
-# Dr. Rabia Abro is busy on Thursday 12:00 and 13:30 (18 of 20 slots available).
+# Engr. Amir Mal is busy on Thursday 12:00 and 13:30 (18 of 20 slots available).
 BUSY = {("T-001", Weekday.THURSDAY, time(12, 0)), ("T-001", Weekday.THURSDAY, time(13, 30))}
 
 STUDENT_COUNT = 120

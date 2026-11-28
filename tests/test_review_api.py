@@ -290,7 +290,7 @@ def test_teacher_asks_about_own_published_entry(api, db: Session, world: World) 
     assert (body["status"], body["teacher_id"], body["teacher_name"]) == (
         "PENDING",
         "T-001",
-        "Dr. Rabia Abro",
+        "Engr. Amir Mal",
     )
     assert body["entry_label"] == "SE-361 · Monday 08:30 – 10:00"
 

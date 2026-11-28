@@ -69,7 +69,7 @@ describe('PublicTimetablesPage', () => {
       await within(card).findByText('Version 3 · Published Mon 10:42 · Read-only'),
     ).toBeInTheDocument();
     expect(within(card).getByText('Published')).toBeInTheDocument();
-    expect(within(card).getAllByText('Dr. Rabia Abro').length).toBeGreaterThan(0);
+    expect(within(card).getAllByText('Engr. Amir Mal').length).toBeGreaterThan(0);
     expect(within(card).getAllByText('Engr. Imran Chandio').length).toBeGreaterThan(0);
     // Read-only: grid entries are not buttons.
     expect(within(card).queryByRole('button')).not.toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('PublicTimetablesPage', () => {
     const courses = screen.getByRole('region', { name: 'Courses this semester' });
     const rows = within(courses).getAllByRole('listitem');
     expect(rows).toHaveLength(6);
-    expect(rows[0]).toHaveTextContent('SE-361Software ConstructionDr. Rabia Abro');
+    expect(rows[0]).toHaveTextContent('SE-361Software ConstructionEngr. Amir Mal');
     expect(rows[5]).toHaveTextContent('HU-366Technical WritingMs. Nida Rajput');
     // The chip uses the same colour as the grid (SE-361 is c1, HU-366 is c6).
     expect(within(rows[0] as HTMLElement).getByText('SE-361')).toHaveClass('pub-chip--c1');

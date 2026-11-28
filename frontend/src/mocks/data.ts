@@ -6,7 +6,7 @@
  * Mock sign-in accounts (password for all: Chronos2026):
  *   hod.cs@usindh.edu.pk     – Dr. Arifa Bhutto, Department Head
  *   admin@usindh.edu.pk      – Admin Office, Administrator
- *   rabia.abro@usindh.edu.pk – Dr. Rabia Abro, Teacher
+ *   amir.mal@usindh.edu.pk – Engr. Amir Mal, Teacher
  */
 import type {
   AcademicSession,
@@ -50,7 +50,7 @@ export const SLOTS: Array<{ start: Time24; end: Time24 }> = [
 const users: MockUser[] = [
   { user_id: 1, name: 'Dr. Arifa Bhutto', email: 'hod.cs@usindh.edu.pk', role: 'DEPARTMENT_HEAD' },
   { user_id: 2, name: 'Admin Office', email: 'admin@usindh.edu.pk', role: 'ADMINISTRATOR' },
-  { user_id: 3, name: 'Dr. Rabia Abro', email: 'rabia.abro@usindh.edu.pk', role: 'TEACHER' },
+  { user_id: 3, name: 'Engr. Amir Mal', email: 'amir.mal@usindh.edu.pk', role: 'TEACHER' },
   {
     user_id: 4,
     name: 'Engr. Imran Chandio',
@@ -182,7 +182,7 @@ const enrollments: Enrollment[] = students.flatMap((s, si) =>
   })),
 );
 
-/** Dr. Rabia Abro is busy on Thursday 12:00 and 13:30 (18 of 20 slots available). */
+/** Engr. Amir Mal is busy on Thursday 12:00 and 13:30 (18 of 20 slots available). */
 const RABIA_BUSY = new Set(['THURSDAY-12:00', 'THURSDAY-13:30']);
 const availability: Availability[] = teachers
   .flatMap((t) =>
@@ -414,7 +414,7 @@ const correctionRequests: CorrectionRequest[] = [
   {
     request_id: 1,
     teacher_id: 'T-001',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     entry_id: 207,
     change_type: 'DAY_OR_TIME',
     entry_label: 'SE-361 · Tuesday 10:00 – 11:30',
@@ -454,7 +454,7 @@ const correctionRequests: CorrectionRequest[] = [
   {
     request_id: 4,
     teacher_id: 'T-001',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     entry_id: 113,
     change_type: 'ROOM',
     entry_label: 'SE-361 · Wednesday 12:00 – 13:30',
@@ -467,7 +467,7 @@ const correctionRequests: CorrectionRequest[] = [
   {
     request_id: 5,
     teacher_id: 'T-001',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     entry_id: 118,
     change_type: 'DAY_OR_TIME',
     entry_label: 'SE-361 · Friday 13:30 – 15:00',

@@ -98,7 +98,7 @@ describe('buildAttentionItems', () => {
       },
       {
         title: '3 teacher correction requests',
-        detail: 'Newest from Dr. Rabia Abro',
+        detail: 'Newest from Engr. Amir Mal',
         to: '/hod/review?id=2#correction-requests',
       },
     ]);

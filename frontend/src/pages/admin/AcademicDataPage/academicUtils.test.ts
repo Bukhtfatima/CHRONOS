@@ -108,7 +108,7 @@ describe('buildLookups', () => {
         user_id: 3,
         department_id: 1,
         designation: 'Lecturer',
-        name: 'Dr. Rabia Abro',
+        name: 'Engr. Amir Mal',
       },
     ],
   );
@@ -117,7 +117,7 @@ describe('buildLookups', () => {
     expect(lookups.departmentName(1)).toBe('Software Engineering');
     expect(lookups.courseCode(1)).toBe('SE-361');
     expect(lookups.courseLabel(1)).toBe('SE-361 Software Construction');
-    expect(lookups.teacherName('T-001')).toBe('Dr. Rabia Abro');
+    expect(lookups.teacherName('T-001')).toBe('Engr. Amir Mal');
   });
 
   it('falls back to the id for records it does not know', () => {

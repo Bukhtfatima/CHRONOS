@@ -39,7 +39,7 @@ function renderHarness() {
 
 describe('useMyTimetable', () => {
   it("returns only the signed-in teacher's classes in the latest published version", async () => {
-    setMockSession(3); // Dr. Rabia Abro, T-001
+    setMockSession(3); // Engr. Amir Mal, T-001
     renderHarness();
     const list = await screen.findByRole('list', { name: 'My classes' });
     await waitFor(() => expect(list.querySelectorAll('li')).toHaveLength(4));

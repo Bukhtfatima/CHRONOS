@@ -7,7 +7,7 @@ import { DEFAULT_DAYS, DEFAULT_TIME_SLOTS } from './timetableGridUtils';
 
 /** Same data as the TT / C constants in docs/chronos.html. */
 const COURSES: Record<string, [title: string, teacher: string]> = {
-  'SE-361': ['Software Construction', 'Dr. Rabia Abro'],
+  'SE-361': ['Software Construction', 'Engr. Amir Mal'],
   'CS-363': ['Database Systems', 'Engr. Imran Chandio'],
   'SE-365': ['Web Engineering', 'Dr. Sana Memon'],
   'SE-362': ['Project Management', 'Ms. Hina Soomro'],
@@ -120,7 +120,7 @@ describe('TimetableGrid', () => {
     });
     expect(cell).toHaveTextContent('SE-361');
     expect(cell).toHaveTextContent('Software Construction');
-    expect(cell).not.toHaveTextContent('Dr. Rabia Abro');
+    expect(cell).not.toHaveTextContent('Engr. Amir Mal');
     expect(
       screen.getByRole('cell', {
         name: 'Thursday 10:00 – 11:30: HU-366 Technical Writing, Room 301',
@@ -146,12 +146,12 @@ describe('TimetableGrid', () => {
 
   it('shows teacher names only when showTeacher is set', () => {
     const { rerender } = render(<TimetableGrid entries={ENTRIES} />);
-    expect(screen.queryByText('Dr. Rabia Abro')).not.toBeInTheDocument();
+    expect(screen.queryByText('Engr. Amir Mal')).not.toBeInTheDocument();
     rerender(<TimetableGrid entries={ENTRIES} showTeacher />);
-    expect(screen.getAllByText('Dr. Rabia Abro')).toHaveLength(4);
+    expect(screen.getAllByText('Engr. Amir Mal')).toHaveLength(4);
     expect(
       screen.getByRole('cell', {
-        name: 'Monday 08:30 – 10:00: SE-361 Software Construction, Dr. Rabia Abro, Lab 2',
+        name: 'Monday 08:30 – 10:00: SE-361 Software Construction, Engr. Amir Mal, Lab 2',
       }),
     ).toBeInTheDocument();
   });

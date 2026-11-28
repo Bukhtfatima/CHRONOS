@@ -195,14 +195,14 @@ def test_teacher_update_search_and_delete(
     changed = a.patch(
         "/api/teachers/T-001",
         json={
-            "name": "Dr. Rabia Abro",
+            "name": "Engr. Amir Mal",
             "designation": "Professor",
-            "email": "rabia.abro@usindh.edu.pk",
+            "email": "amir.mal@usindh.edu.pk",
         },
     )
     assert changed.json()["designation"] == "Professor"
     assert (
-        a.get("/api/teachers", params={"search": "rabia"}).json()["items"][0]["teacher_id"]
+        a.get("/api/teachers", params={"search": "amir"}).json()["items"][0]["teacher_id"]
         == "T-001"
     )
     assert a.delete("/api/teachers/T-001").status_code == 204

@@ -49,7 +49,7 @@ def test_head_exports_excel(api, db: Session, world: World) -> None:  # type: ig
         "08:30 – 10:00",
         "SE-361",
         "Software Construction",
-        "Dr. Rabia Abro",
+        "Engr. Amir Mal",
         "Room 112",
     )
     assert len(rows) == 5

@@ -59,7 +59,7 @@ def test_seed_creates_the_demo_data_once(db: Session) -> None:
         "Fall 2026",
         "Spring 2027",
     ]
-    # 6 teachers x 20 slots, minus Dr. Rabia Abro's two busy Thursday slots.
+    # 6 teachers x 20 slots, minus Engr. Amir Mal's two busy Thursday slots.
     assert count(TeacherAvailability) == 118
 
     hod = db.scalar(select(User).where(User.role == Role.DEPARTMENT_HEAD))

@@ -56,7 +56,7 @@ function entry(overrides: Partial<TimetableEntry>): TimetableEntry {
     end_time: '10:00',
     course_code: 'SE-361',
     course_title: 'Software Construction',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     room_name: 'Lab 2',
     ...overrides,
   };
@@ -203,7 +203,7 @@ describe('summarizeCourses', () => {
       {
         code: 'SE-361',
         title: 'Software Construction',
-        teachers: 'Dr. Rabia Abro, Dr. Sana Memon',
+        teachers: 'Engr. Amir Mal, Dr. Sana Memon',
         color: 1,
       },
       { code: 'CS-363', title: 'Database Systems', teachers: 'Engr. Imran Chandio', color: 2 },

@@ -60,19 +60,19 @@ describe('UsersPage', () => {
     const user = userEvent.setup();
     await openPage();
     await user.click(
-      await screen.findByRole('button', { name: 'Set a new password for Dr. Rabia Abro' }),
+      await screen.findByRole('button', { name: 'Set a new password for Engr. Amir Mal' }),
     );
     const dialog = within(await screen.findByRole('dialog', { name: 'Set a new password' }));
-    await user.type(dialog.getByLabelText('New password'), 'Rabia-2026x');
-    await user.type(dialog.getByLabelText('Repeat the password'), 'Rabia-2026y');
+    await user.type(dialog.getByLabelText('New password'), 'Amir-2026x');
+    await user.type(dialog.getByLabelText('Repeat the password'), 'Amir-2026y');
     await user.click(dialog.getByRole('button', { name: 'Set password' }));
     expect(await dialog.findByText('The passwords do not match.')).toBeVisible();
 
     await user.clear(dialog.getByLabelText('Repeat the password'));
-    await user.type(dialog.getByLabelText('Repeat the password'), 'Rabia-2026x');
+    await user.type(dialog.getByLabelText('Repeat the password'), 'Amir-2026x');
     await user.click(dialog.getByRole('button', { name: 'Set password' }));
     expect(await screen.findByText('Password changed')).toBeInTheDocument();
-    expect(getDb().users.find((u) => u.user_id === 3)?.password).toBe('Rabia-2026x');
+    expect(getDb().users.find((u) => u.user_id === 3)?.password).toBe('Amir-2026x');
   });
 
   it('deactivates an account', async () => {

@@ -150,7 +150,7 @@ def hod(db: Session, department):  # type: ignore[no-untyped-def]
 @pytest.fixture
 def teacher(db: Session, department):  # type: ignore[no-untyped-def]
     return make_teacher(
-        db, "T-001", "rabia@usindh.edu.pk", department.department_id, "Dr. Rabia Abro"
+        db, "T-001", "rabia@usindh.edu.pk", department.department_id, "Engr. Amir Mal"
     )
 
 

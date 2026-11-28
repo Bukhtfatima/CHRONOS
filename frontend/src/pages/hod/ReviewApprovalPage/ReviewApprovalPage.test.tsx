@@ -335,23 +335,23 @@ describe('Teacher correction requests', () => {
     const decisions = spyOn('post', '/correction-requests/:id/decision');
     const user = await openReview('?id=2');
     const card = region('Teacher correction requests');
-    expect(await within(card).findByText('Dr. Rabia Abro')).toBeInTheDocument();
+    expect(await within(card).findByText('Engr. Amir Mal')).toBeInTheDocument();
     expect(within(card).getByText('Mr. Zeeshan Leghari')).toBeInTheDocument();
     expect(within(card).getByText('Ms. Hina Soomro')).toBeInTheDocument();
 
-    const accept = within(card).getByRole('button', { name: 'Accept request from Dr. Rabia Abro' });
+    const accept = within(card).getByRole('button', { name: 'Accept request from Engr. Amir Mal' });
     await user.click(accept);
     expect(await within(card).findByText('Add a remark before deciding.')).toBeInTheDocument();
     expect(decisions).toHaveLength(0);
 
     await user.type(
-      within(card).getByLabelText('Response remark for Dr. Rabia Abro'),
+      within(card).getByLabelText('Response remark for Engr. Amir Mal'),
       'Moved to Thursday 10:00',
     );
     await user.click(accept);
     expect(await screen.findByText('Request accepted')).toBeInTheDocument();
     expect(decisions).toEqual([{ status: 'ACCEPTED', response: 'Moved to Thursday 10:00' }]);
-    await waitFor(() => expect(within(card).queryByText('Dr. Rabia Abro')).not.toBeInTheDocument());
+    await waitFor(() => expect(within(card).queryByText('Engr. Amir Mal')).not.toBeInTheDocument());
     expect(within(card).getByText('Mr. Zeeshan Leghari')).toBeInTheDocument();
 
     // Scenario 6: the accepted request's entry (207, SE-361 Tuesday 10:00) is opened.
@@ -470,10 +470,10 @@ describe('Review page – focus and loading', () => {
   it('keeps focus in the requests card after a decision', async () => {
     const user = await openReview('?id=2');
     const card = region('Teacher correction requests');
-    await within(card).findByText('Dr. Rabia Abro');
-    await user.type(within(card).getByLabelText('Response remark for Dr. Rabia Abro'), 'Done');
+    await within(card).findByText('Engr. Amir Mal');
+    await user.type(within(card).getByLabelText('Response remark for Engr. Amir Mal'), 'Done');
     await user.click(
-      within(card).getByRole('button', { name: 'Reject request from Dr. Rabia Abro' }),
+      within(card).getByRole('button', { name: 'Reject request from Engr. Amir Mal' }),
     );
     expect(await screen.findByText('Request rejected')).toBeInTheDocument();
     await waitFor(() =>

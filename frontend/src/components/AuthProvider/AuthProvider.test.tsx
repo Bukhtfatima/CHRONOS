@@ -59,7 +59,7 @@ describe('AuthProvider', () => {
   it('restores the session from /auth/me', async () => {
     setMockSession(3);
     renderAuth();
-    await waitFor(() => expect(screen.getByTestId('name')).toHaveTextContent('Dr. Rabia Abro'));
+    await waitFor(() => expect(screen.getByTestId('name')).toHaveTextContent('Engr. Amir Mal'));
     expect(screen.getByTestId('status')).toHaveTextContent('authenticated');
   });
 

@@ -7,7 +7,7 @@ import { server } from '@/mocks/server';
 import type { ReplaceAvailabilityRequest } from '@/types';
 import { renderApp } from '@/test/utils';
 
-const RABIA = 3; // Dr. Rabia Abro, TEACHER, T-001
+const RABIA = 3; // Engr. Amir Mal, TEACHER, T-001
 const SUBMIT = 'Submit availability';
 
 const region = (name: string) => screen.getByRole('region', { name });
@@ -301,7 +301,7 @@ describe('AvailabilityPage – availability grid', () => {
   });
 
   it("ignores other teachers' rows even if the server returns them", async () => {
-    // Every other teacher is available on Thursday afternoon; Dr. Rabia Abro is not.
+    // Every other teacher is available on Thursday afternoon; Engr. Amir Mal is not.
     server.use(
       http.get(apiUrl('/availability'), () => {
         const items = getDb().availability;
@@ -554,8 +554,8 @@ describe('AvailabilityPage – account without a teacher record', () => {
       http.get(apiUrl('/auth/me'), () =>
         HttpResponse.json({
           user_id: 3,
-          name: 'Dr. Rabia Abro',
-          email: 'rabia.abro@usindh.edu.pk',
+          name: 'Engr. Amir Mal',
+          email: 'amir.mal@usindh.edu.pk',
           role: 'TEACHER',
           teacher_id: null,
         }),

@@ -31,7 +31,7 @@ const lookups = buildLookups(
       user_id: 3,
       department_id: 1,
       designation: 'Associate Professor',
-      name: 'Dr. Rabia Abro',
+      name: 'Engr. Amir Mal',
     },
   ],
 );
@@ -85,7 +85,7 @@ describe('tab configs', () => {
   it('send a teacher email on edit only when one was entered', () => {
     const values = {
       teacher_id: 'T-001',
-      name: 'Dr. Rabia Abro',
+      name: 'Engr. Amir Mal',
       email: '',
       password: '',
       department_id: '1',
@@ -155,7 +155,7 @@ describe('tab configs', () => {
       end_time: '10:00',
     };
     expect(AVAILABILITY_TAB.columns.map((c) => c.value(period, lookups))).toEqual([
-      'Dr. Rabia Abro',
+      'Engr. Amir Mal',
       'Monday',
       '08:30 – 10:00',
     ]);

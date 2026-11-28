@@ -49,7 +49,7 @@ function entry(overrides: Partial<TimetableEntry>): TimetableEntry {
     end_time: '10:00',
     course_code: 'SE-361',
     course_title: 'Software Construction',
-    teacher_name: 'Dr. Rabia Abro',
+    teacher_name: 'Engr. Amir Mal',
     room_name: 'Lab 2',
     ...overrides,
   };

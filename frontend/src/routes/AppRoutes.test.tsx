@@ -52,7 +52,7 @@ describe('protected routes', () => {
     const user = userEvent.setup();
     renderApp('/hod/generate');
     await screen.findByRole('heading', { name: 'Sign in' });
-    await user.type(screen.getByLabelText('Email'), 'rabia.abro@usindh.edu.pk');
+    await user.type(screen.getByLabelText('Email'), 'amir.mal@usindh.edu.pk');
     await user.type(screen.getByLabelText('Password'), MOCK_PASSWORD);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     await waitFor(() => expect(location()).toHaveTextContent('/teacher/timetable'));

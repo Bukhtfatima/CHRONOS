@@ -96,7 +96,7 @@ describe('DashboardPage', () => {
     expect(conflicts).toHaveAttribute('href', '/hod/review?id=5#conflict-report');
 
     const requests = within(card).getByRole('link', { name: /3 teacher correction requests/ });
-    expect(requests).toHaveTextContent('Newest from Dr. Rabia Abro');
+    expect(requests).toHaveTextContent('Newest from Engr. Amir Mal');
     expect(requests).toHaveAttribute('href', '/hod/review?id=2#correction-requests');
   });
 

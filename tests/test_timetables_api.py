@@ -107,7 +107,7 @@ def semester(db: Session, department: Department, teacher: User) -> Department:
         for n in range(1, 41)
         for c in db.scalars(select(Course))
     )
-    # Dr. Rabia Abro (T-001) can only teach Monday to Wednesday.
+    # Engr. Amir Mal (T-001) can only teach Monday to Wednesday.
     db.add_all(
         TeacherAvailability(
             teacher_id="T-001", day=day, start_time=clock(8, 30), end_time=clock(15, 0)
@@ -173,7 +173,7 @@ def test_generate_class_timetable(api, db: Session, hod: User, semester: Departm
         "WEDNESDAY",
     }
     assert (
-        next(e["teacher_name"] for e in entries if e["teacher_id"] == "T-001") == "Dr. Rabia Abro"
+        next(e["teacher_name"] for e in entries if e["teacher_id"] == "T-001") == "Engr. Amir Mal"
     )
 
     history = db.scalar(

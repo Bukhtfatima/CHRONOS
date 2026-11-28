@@ -242,7 +242,7 @@ describe('AcademicDataPage – tabs', () => {
     await user.click(tab(/Teachers/));
     expect(tab(/Teachers/)).toHaveAttribute('aria-selected', 'true');
     expect(tab(/Students/)).toHaveAttribute('aria-selected', 'false');
-    expect(await screen.findByRole('cell', { name: 'Dr. Rabia Abro' })).toBeInTheDocument();
+    expect(await screen.findByRole('cell', { name: 'Engr. Amir Mal' })).toBeInTheDocument();
     expect(columnHeaders()).toEqual(['Teacher ID', 'Name', 'Department', 'Designation', 'Actions']);
     // A new tab starts with an empty search.
     expect(searchBox()).toHaveValue('');
@@ -273,7 +273,7 @@ describe('AcademicDataPage – tabs', () => {
     await user.keyboard('{End}');
     expect(tab(/Availability/)).toHaveFocus();
     expect(columnHeaders()).toEqual(['Teacher', 'Day', 'Time', 'Actions']);
-    expect((await screen.findAllByRole('cell', { name: 'Dr. Rabia Abro' })).length).toBeGreaterThan(
+    expect((await screen.findAllByRole('cell', { name: 'Engr. Amir Mal' })).length).toBeGreaterThan(
       0,
     );
     expect(screen.getAllByRole('cell', { name: '08:30 – 10:00' }).length).toBeGreaterThan(0);
@@ -495,7 +495,7 @@ describe('AcademicDataPage – add and edit', () => {
 
   it('needs the availability end time after the start time', async () => {
     const user = await openPage('?tab=availability');
-    await screen.findAllByRole('cell', { name: 'Dr. Rabia Abro' });
+    await screen.findAllByRole('cell', { name: 'Engr. Amir Mal' });
     const before = getDb().availability.length;
     await user.click(screen.getByRole('button', { name: 'Add record' }));
     const dialog = await screen.findByRole('dialog', { name: 'Add availability period' });

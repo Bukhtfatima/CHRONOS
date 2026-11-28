@@ -146,15 +146,15 @@ describe('LoginPage – signing in', () => {
         await delay(150);
         return HttpResponse.json({
           user_id: 3,
-          name: 'Dr. Rabia Abro',
-          email: 'rabia.abro@usindh.edu.pk',
+          name: 'Engr. Amir Mal',
+          email: 'amir.mal@usindh.edu.pk',
           role: 'TEACHER',
           teacher_id: 'T-001',
         });
       }),
     );
     await openLogin();
-    await user.type(email(), 'rabia.abro@usindh.edu.pk');
+    await user.type(email(), 'amir.mal@usindh.edu.pk');
     await user.type(password(), MOCK_PASSWORD);
     await user.click(screen.getByLabelText('Keep me signed in on this device'));
     await user.click(submit());
@@ -169,7 +169,7 @@ describe('LoginPage – signing in', () => {
       expect(screen.getByTestId('location')).toHaveTextContent('/teacher/timetable'),
     );
     expect(body).toEqual({
-      email: 'rabia.abro@usindh.edu.pk',
+      email: 'amir.mal@usindh.edu.pk',
       password: MOCK_PASSWORD,
       remember_me: true,
     });
@@ -182,7 +182,7 @@ describe('LoginPage – signing in', () => {
   it.each([
     ['hod.cs@usindh.edu.pk', '/hod/dashboard'],
     ['admin@usindh.edu.pk', '/admin/academic-data'],
-    ['rabia.abro@usindh.edu.pk', '/teacher/timetable'],
+    ['amir.mal@usindh.edu.pk', '/teacher/timetable'],
   ])('%s lands on %s', async (account, home) => {
     const user = userEvent.setup();
     await openLogin();

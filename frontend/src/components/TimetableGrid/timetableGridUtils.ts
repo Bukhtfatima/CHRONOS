@@ -118,7 +118,7 @@ export function breakText(item: TimetableBreak): string {
 
 /**
  * Accessible name for one slot, e.g.
- * "Monday 08:30 – 10:00: SE-361 Software Construction, Dr. Rabia Abro, Lab 2"
+ * "Monday 08:30 – 10:00: SE-361 Software Construction, Engr. Amir Mal, Lab 2"
  * or "Monday 10:00 – 11:30: Free".
  */
 export function slotAccessibleName(

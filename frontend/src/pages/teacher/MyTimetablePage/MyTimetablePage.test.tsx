@@ -7,7 +7,7 @@ import { getDb, setMockSession } from '@/mocks/mockServer';
 import { server } from '@/mocks/server';
 import { renderApp } from '@/test/utils';
 
-const TEACHER = 3; // Dr. Rabia Abro, T-001
+const TEACHER = 3; // Engr. Amir Mal, T-001
 
 /** The stat card whose label is `label` (rendered as a description list). */
 function stat(label: string) {

@@ -25,7 +25,7 @@ const [S1, S2, S3, S4] = SLOTS as [
 
 const row = (day: Weekday, start_time: string, end_time: string) => ({ day, start_time, end_time });
 
-/** Every slot of the week except Thursday 12:00 and 13:30 (Dr. Rabia Abro in the mock). */
+/** Every slot of the week except Thursday 12:00 and 13:30 (Engr. Amir Mal in the mock). */
 const RABIA_ROWS = DAYS.flatMap((day) =>
   SLOTS.filter((s) => !(day === 'THURSDAY' && (s.start === '12:00' || s.start === '13:30'))).map(
     (s) => row(day, s.start, s.end),

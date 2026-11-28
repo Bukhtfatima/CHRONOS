@@ -32,7 +32,7 @@ const entry = (id: number, day: Weekday, start: string, room = 'Lab 2'): Timetab
   end_time: '15:00',
   course_code: 'SE-361',
   course_title: 'Software Construction',
-  teacher_name: 'Dr. Rabia Abro',
+  teacher_name: 'Engr. Amir Mal',
   room_name: room,
 });
 

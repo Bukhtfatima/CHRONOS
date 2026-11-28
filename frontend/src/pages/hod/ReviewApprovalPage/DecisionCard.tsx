@@ -54,12 +54,21 @@ export function DecisionCard({
 
   // A successful decision unmounts the button that opened the dialog, so the dialog cannot
   // return focus to it. Move focus to the next control (Publish) or the new state instead.
+  // The new status can arrive a render after the dialog closes; a disabled Publish button
+  // cannot take focus, so keep waiting until it is enabled.
+  const { status } = timetable;
   useEffect(() => {
     if (dialog !== null || focusAfterClose.current === null) return;
-    const target = focusAfterClose.current === 'publish' ? publishRef.current : stateRef.current;
+    if (focusAfterClose.current === 'publish') {
+      const button = publishRef.current;
+      if (!button || button.disabled) return;
+      focusAfterClose.current = null;
+      button.focus();
+      return;
+    }
     focusAfterClose.current = null;
-    target?.focus();
-  }, [dialog]);
+    stateRef.current?.focus();
+  }, [dialog, status]);
 
   const approve = useApproveTimetable();
   const reject = useRejectTimetable();
@@ -78,7 +87,7 @@ export function DecisionCard({
     reValidateMode: 'onChange',
   });
 
-  const { status, timetable_id: id, version } = timetable;
+  const { timetable_id: id, version } = timetable;
   const deciding = status === 'DRAFT' || status === 'PENDING_APPROVAL';
   const canApprove = status === 'PENDING_APPROVAL' && conflictCount === 0;
   const canPublish = status === 'APPROVED';

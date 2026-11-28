@@ -77,7 +77,7 @@ def test_student_conflict_when_courses_share_students() -> None:
 
 def test_teacher_conflict_and_availability() -> None:
     clash = check_entries(
-        [entry(1), entry(2, teacher_id="T-001", teacher_name="Dr. Rabia Abro")], context()
+        [entry(1), entry(2, teacher_id="T-001", teacher_name="Engr. Amir Mal")], context()
     )
     assert types(clash) == ["TEACHER"]
 

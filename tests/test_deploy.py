@@ -134,7 +134,7 @@ def test_demo_data_includes_a_published_timetable(db: Session, auth_settings: Se
     assert len(published) == 1 and published[0].semester == 6
     with TestClient(demo_app(db, auth_settings, demo=True)) as client:
         login = client.post(
-            "/api/auth/login", json={"email": "rabia.abro@usindh.edu.pk", "password": DEMO_PASSWORD}
+            "/api/auth/login", json={"email": "amir.mal@usindh.edu.pk", "password": DEMO_PASSWORD}
         )
         assert login.status_code == 200
         mine = client.get("/api/timetables/mine").json()
